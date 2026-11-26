@@ -16,8 +16,12 @@ const LocationPickerModal = dynamic(
 );
 import { getPackageCategoryList } from "@/lib/package-categories";
 import { localizedName } from "@/lib/offers";
-import { extractTelrRedirectUrl } from "@/lib/payment-api";
 import { persistReservationId } from "@/lib/checkout-storage";
+import { GTM_EVENTS, trackEvent } from "@/lib/gtm";
+import {
+  quickBookingPayPath,
+  saveQuickBookingCheckout,
+} from "@/lib/quick-booking-checkout";
 import BookingStepNav from "../booking-step-nav";
 
 /* ------------------------------------------------------------------ */
@@ -400,13 +404,43 @@ export default function Step1SpecialtySelection({
       setIsQuickBookingOpen(false);
       setQuickForm(initialQuickForm);
       resetLocationCascade();
-      persistReservationId(created.id);
-      const telrResponse = await ClientAPI.payReservationWithTelr(
-        created.id,
-        locale,
-      );
 
-      router.push(extractTelrRedirectUrl(telrResponse));
+      persistReservationId(created.id);
+      saveQuickBookingCheckout({
+        reservationId: created.id,
+        created,
+        guest: {
+          name: quickForm.guest_info.name,
+          email: quickForm.guest_info.email,
+          mobile: quickForm.guest_info.mobile,
+          address: quickForm.guest_info.address,
+          city: quickForm.guest_info.city,
+          country: quickForm.guest_info.country,
+          nationality: quickForm.guest_info.nationality,
+          nationality_id: nationalityId,
+          date_of_birth: quickForm.guest_info.date_of_birth,
+          gender: quickForm.guest_info.gender as "male" | "female",
+          national_id: quickForm.guest_info.national_id,
+          blood_group: quickForm.guest_info.blood_group,
+        },
+        location: {
+          address: quickForm.guest_info.address,
+          city: quickForm.address_city || quickForm.guest_info.city,
+          country: quickForm.address_country || quickForm.guest_info.country,
+          state: quickForm.address_state,
+          link: quickForm.address_link,
+        },
+        healthInfo: {
+          painLocation: quickForm.pain_location,
+          notes: quickForm.notes,
+        },
+        updatedAt: Date.now(),
+      });
+      trackEvent(GTM_EVENTS.RESERVATION_CREATED, {
+        reservation_id: created.id,
+        source: "quick_booking",
+      });
+      router.push(quickBookingPayPath(locale, created.id));
     } catch (err) {
       console.error(err);
       toast.error(

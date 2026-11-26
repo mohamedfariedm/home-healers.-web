@@ -135,6 +135,16 @@ export async function isMissingPage(pathname: string): Promise<boolean> {
     return false
   }
 
+  // Quick booking payment: /booking/quick-pay/:reservationId
+  if (
+    parts[0] === "booking" &&
+    parts[1] === "quick-pay" &&
+    parts.length === 3 &&
+    /^\d+$/.test(parts[2])
+  ) {
+    return false
+  }
+
   if (parts.length === 1) return landingPageMissing(locale, parts[0])
 
   return true

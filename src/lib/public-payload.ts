@@ -53,6 +53,7 @@ export function slimCategoryCard(category: any) {
     id: category.id,
     name: category.name,
     slug: category.slug,
+    icon: slimImage(category.icon),
     image: slimImage(category.image),
     services: services.map((service: { id?: number; active?: unknown }) => ({
       id: service.id,

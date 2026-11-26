@@ -46,6 +46,8 @@ const CategoriesGrid = ({
             <div className="relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-[#eff6fe] ring-1 ring-[#d7e7fb]">
               <Image
                 src={
+                  toSecureMediaUrl(category.icon?.[0]?.original) ||
+                  toSecureMediaUrl(category.icon?.[0]?.thumbnail) ||
                   toSecureMediaUrl(category.image?.[0]?.thumbnail) ||
                   toSecureMediaUrl(category.image?.[0]?.original) ||
                   "/assets/images/doctorMale.webp"

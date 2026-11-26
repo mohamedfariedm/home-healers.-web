@@ -262,6 +262,11 @@ export default function OfferPaymentPanel({
   };
 
   const invoiceTotal = bookingData.pricing.total;
+  const offerLabel =
+    bookingData.selectedPackage?.name ||
+    bookingData.selectedDoctor?.name ||
+    localizedName(bookingData.selectedCategory?.name, locale) ||
+    "";
 
   return (
     <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:gap-6">
@@ -333,15 +338,12 @@ export default function OfferPaymentPanel({
           ) : null}
         </div>
         <dl className="space-y-3 text-sm">
-          <div className="flex justify-between gap-3">
-            <dt className="text-[#4a5568]">{t("booking.offer")}</dt>
-            <dd className="font-medium text-[#1e1e1e]">
-              {bookingData.selectedPackage?.name ||
-                bookingData.selectedDoctor?.name ||
-                localizedName(bookingData.selectedCategory?.name, locale) ||
-                "—"}
-            </dd>
-          </div>
+          {offerLabel ? (
+            <div className="flex justify-between gap-3">
+              <dt className="text-[#4a5568]">{t("booking.offer")}</dt>
+              <dd className="font-medium text-[#1e1e1e]">{offerLabel}</dd>
+            </div>
+          ) : null}
           <div className="flex justify-between gap-3">
             <dt className="text-[#4a5568]">{t("step5.baseAmount", { ns: "booking" })}</dt>
             <dd>
