@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { TFunction } from "i18next";
 import Link from "next/link";
-import { blogHref, getBlogSlug, getNewsTitle } from "@/lib/slugs";
-import { toSecureMediaUrl } from "@/lib/image-url";
+import { blogLinkAnchorProps, blogLinkHref, getNewsTitle } from "@/lib/slugs";
+import { getLocalizedImageUrl } from "@/lib/image-url";
 
 interface ArticleData {
   id: any;
@@ -10,6 +10,7 @@ interface ArticleData {
   description: string;
   image: any;
   slug?: string | { en?: string; ar?: string };
+  redirect_url?: { en: string | null; ar: string | null } | string | null;
 }
 function Blogs({
   t,
@@ -24,19 +25,18 @@ function Blogs({
     <div className="relative z-[4] flex w-full flex-wrap items-center justify-center gap-[24px] xl:w-[1152px]">
       {data?.map((article, index) => {
         const src =
-          toSecureMediaUrl(article.image?.[0]?.thumbnail) ||
-          toSecureMediaUrl(article.image?.[0]?.original) ||
+          getLocalizedImageUrl(article.image, locale, {
+            preferThumbnail: true,
+          }) ||
+          getLocalizedImageUrl(article.image, locale) ||
           "/assets/images/doctorMale.webp";
         return (
           <Link
-            href={blogHref(
-              locale,
-              getBlogSlug(article, locale) || String(article?.id || ""),
-            )}
+            {...blogLinkAnchorProps(blogLinkHref(locale, article))}
             key={index}
             className="group relative z-[5] flex w-full shrink-0 flex-col items-start overflow-hidden xs:h-[465px] xs:w-[368px]"
           >
-            <div className="relative z-[6] h-[250px] w-full shrink-0 overflow-hidden xs:w-[368px]">
+            <div className="relative z-[6] aspect-[4/3] w-full shrink-0 overflow-hidden xs:w-[368px]">
               <Image
                 src={src}
                 alt={getNewsTitle(article, locale) || ""}

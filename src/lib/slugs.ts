@@ -181,20 +181,69 @@ export function blogHref(locale: string, blogSlug: string): string {
 
 const UNSAFE_REDIRECT_PROTOCOL = /^(javascript|data|vbscript):/i;
 
-/**
- * Normalize blog `redirect_url` from the API.
- * Returns null when empty/unsafe. Accepts absolute http(s) or a site path.
- */
-export function getBlogRedirectUrl(
-  news: { redirect_url?: string | null } | null | undefined,
-): string | null {
-  const raw = news?.redirect_url;
+export type BlogRedirectUrl = {
+  en: string | null;
+  ar: string | null;
+};
+
+function normalizeRedirectTarget(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const target = raw.trim();
   if (!target || UNSAFE_REDIRECT_PROTOCOL.test(target)) return null;
   if (/^https?:\/\//i.test(target)) return target;
   if (target.startsWith("/")) return target;
   return null;
+}
+
+/**
+ * Pick blog `redirect_url` for the active locale.
+ * API shape is `{ en, ar }` (legacy plain string still accepted).
+ * No cross-locale fallback — if the active locale is null, treat as no redirect.
+ */
+export function getBlogRedirectUrl(
+  news:
+    | { redirect_url?: BlogRedirectUrl | string | null }
+    | null
+    | undefined,
+  locale: string,
+): string | null {
+  const raw = news?.redirect_url;
+  if (raw == null) return null;
+  if (typeof raw === "string") return normalizeRedirectTarget(raw);
+  if (typeof raw === "object") {
+    const record = raw as Record<string, string | null | undefined>;
+    return normalizeRedirectTarget(record[locale] ?? null);
+  }
+  return null;
+}
+
+/** Prefer locale `redirect_url` when set; otherwise the normal blog detail href. */
+export function blogLinkHref(
+  locale: string,
+  blog:
+    | {
+        slug?: unknown;
+        id?: number | string;
+        redirect_url?: BlogRedirectUrl | string | null;
+      }
+    | null
+    | undefined,
+): string {
+  const redirect = getBlogRedirectUrl(blog, locale);
+  if (redirect) return redirect;
+  return blogHref(locale, getBlogSlug(blog, locale) || String(blog?.id ?? ""));
+}
+
+/** External absolute redirect targets open in a new tab. */
+export function blogLinkAnchorProps(href: string): {
+  href: string;
+  target?: "_blank";
+  rel?: string;
+} {
+  if (/^https?:\/\//i.test(href)) {
+    return { href, target: "_blank", rel: "noopener noreferrer" };
+  }
+  return { href };
 }
 
 export function serviceFromCategory(

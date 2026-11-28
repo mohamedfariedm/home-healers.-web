@@ -11,6 +11,7 @@ import {
 import { createArticleSchema, renderJsonLd } from "@/lib/structured-data";
 import { getCachedBlogs, getCachedSettings, getCachedSingleBlog } from "@/lib/cached-api";
 import { hydrateRelatedBlogs } from "@/lib/public-payload";
+import { getLocalizedImageUrl } from "@/lib/image-url";
 import {
   getBlogRedirectUrl,
   getNewsTitle,
@@ -64,9 +65,7 @@ export async function generateMetadata({
     "Home Healers";
   const description = localizedMeta(data?.meta_description, locale);
 
-  const image =
-    (data?.image as { original?: string }[] | undefined)?.[0]?.original ||
-    undefined;
+  const image = getLocalizedImageUrl(data?.image, locale) || undefined;
   const baseMeta = createMetadata(
     seo,
     locale,
@@ -90,7 +89,7 @@ export async function generateMetadata({
       description: description || baseMeta.description,
       url: canonical,
       images: image
-        ? [{ url: image, width: 1200, height: 630, alt: title }]
+        ? [{ url: image, width: 800, height: 600, alt: title }]
         : baseMeta.openGraph?.images,
     },
     twitter: {
@@ -118,13 +117,11 @@ async function page({
     notFound();
   }
 
-  const redirectTarget = getBlogRedirectUrl(loaded.data);
+  const redirectTarget = getBlogRedirectUrl(loaded.data, locale);
   const blogSlug = loaded.requested;
 
   const articleTitle = getNewsTitle(loaded.data, locale);
-  const articleImage = (
-    loaded.data?.image as { original?: string }[] | undefined
-  )?.[0]?.original;
+  const articleImage = getLocalizedImageUrl(loaded.data?.image, locale) || undefined;
   const publisher = loaded.data?.publisher as { name?: string } | undefined;
   const articleSchema = createArticleSchema({
     headline: articleTitle || "Home Healers",

@@ -95,6 +95,9 @@ function AboutApp({
                       <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#eff6fe] ring-1 ring-[#d7e7fb]">
                         <img
                           src={
+                            toSecureMediaUrl(category.icon?.[0]?.original) ||
+                            toSecureMediaUrl(category.icon?.[0]?.thumbnail) ||
+                            toSecureMediaUrl(category.image?.[0]?.thumbnail) ||
                             toSecureMediaUrl(category.image?.[0]?.original) ||
                             "/assets/images/homehellers/Injury.svg"
                           }

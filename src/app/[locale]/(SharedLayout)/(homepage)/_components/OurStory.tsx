@@ -7,12 +7,12 @@ import Link from "next/link";
 import { parseCmsHtml } from "@/lib/parse-cms-html";
 import { ShowMore } from "@/components/Animations/ShowMore";
 import {
-  blogHref,
+  blogLinkAnchorProps,
+  blogLinkHref,
   formatApiDate,
-  getBlogSlug,
   getNewsTitle,
 } from "@/lib/slugs";
-import { toSecureMediaUrl } from "@/lib/image-url";
+import { getLocalizedImageUrl } from "@/lib/image-url";
 
 export default function OurStory({
   locale,
@@ -75,7 +75,7 @@ export default function OurStory({
       {featuredArticle && (
         <Link
           className="hover:scale-105 transition-all duration-500 block"
-          href={blogHref(locale, getBlogSlug(featuredArticle, locale))}
+          {...blogLinkAnchorProps(blogLinkHref(locale, featuredArticle))}
           data-gtm-event="blog_click"
           data-gtm-location="homepage_featured_article"
           data-gtm-label={getNewsTitle(featuredArticle, locale)}
@@ -88,10 +88,10 @@ export default function OurStory({
           >
             {/* Image */}
             <div
-              className="w-full lg:w-[360px] h-[260px] lg:h-[360px] bg-cover bg-center rounded-2xl"
+              className="aspect-[4/3] w-full shrink-0 bg-cover bg-center rounded-2xl lg:w-[360px]"
               style={{
                 backgroundImage: `url(${
-                  toSecureMediaUrl(featuredArticle.image?.[0]?.original) ||
+                  getLocalizedImageUrl(featuredArticle.image, locale) ||
                   "/assets/images/placeholder.jpg"
                 })`,
               }}
@@ -119,7 +119,7 @@ export default function OurStory({
           <Link
             className="hover:scale-105 transition-all duration-500"
             key={article.id}
-            href={blogHref(locale, getBlogSlug(article, locale))}
+            {...blogLinkAnchorProps(blogLinkHref(locale, article))}
             data-gtm-event="blog_click"
             data-gtm-location="homepage_article_card"
             data-gtm-label={getNewsTitle(article, locale)}
@@ -132,10 +132,10 @@ export default function OurStory({
               transition={{ duration: 0.4, delay: index * 0.1 }}
             >
               <div
-                className="w-full h-[200px] bg-cover bg-center rounded-xl mb-4"
+                className="mb-4 aspect-[4/3] w-full rounded-xl bg-cover bg-center"
                 style={{
                   backgroundImage: `url(${
-                    toSecureMediaUrl(article.image?.[0]?.original) ||
+                    getLocalizedImageUrl(article.image, locale) ||
                     "/assets/images/placeholder.jpg"
                   })`,
                 }}

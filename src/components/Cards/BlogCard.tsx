@@ -13,7 +13,7 @@ import { TFunction } from "i18next";
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowUpRight } from "react-icons/fi";
-import { blogHref, getBlogSlug } from "@/lib/slugs";
+import { blogLinkAnchorProps, blogLinkHref } from "@/lib/slugs";
 
 export default function BlogCard({
   blog,
@@ -28,7 +28,7 @@ export default function BlogCard({
 }) {
   return (
     <Link
-      href={blogHref(locale, getBlogSlug(blog, locale) || String(blog?.id || ""))}
+      {...blogLinkAnchorProps(blogLinkHref(locale, blog))}
       data-gtm-event="blog_click"
       data-gtm-location="blog_card"
       data-gtm-label={blog.title}

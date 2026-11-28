@@ -15,8 +15,8 @@ import { parseCmsHtml } from "@/lib/parse-cms-html";
 import FaqAnswer from "@/components/ui/FaqAnswer";
 import { getFaqText } from "@/utils/faq-helpers";
 import {
-  blogHref,
-  getBlogSlug,
+  blogLinkAnchorProps,
+  blogLinkHref,
   getCategorySlug,
   getNewsTitle,
   getServiceSlug,
@@ -229,7 +229,7 @@ export default function LandingSlider({
         );
 
       case "blogs": {
-        const blogSlug = getBlogSlug(item, locale) || String(item.id || "");
+        const blogHrefTarget = blogLinkHref(locale, item);
         const blogTitle = getNewsTitle(item, locale) || item.title || "";
         
         // Get and clean description (strip HTML tags for preview)
@@ -267,7 +267,7 @@ export default function LandingSlider({
         return (
           <SwiperSlide key={item.id || index}>
             <Link
-              href={blogHref(locale, blogSlug)}
+              {...blogLinkAnchorProps(blogHrefTarget)}
               className="group flex flex-col bg-gradient-to-br from-white via-gray-50/50 to-white rounded-2xl shadow-lg hover:shadow-2xl overflow-hidden transition-all duration-500 h-full"
             >
               {/* Image Container with Overlay */}

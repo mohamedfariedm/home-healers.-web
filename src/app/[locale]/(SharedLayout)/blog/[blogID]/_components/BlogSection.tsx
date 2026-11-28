@@ -13,8 +13,13 @@ import { toast } from "sonner";
 import Link from "next/link";
 import Image from "next/image";
 import { demoteH1, normalizeCmsHtml, stripCanonicalLinks } from "@/lib/parse-cms-html";
-import { blogHref, formatApiDate, getBlogSlug, getNewsTitle } from "@/lib/slugs";
-import { toSecureMediaUrl } from "@/lib/image-url";
+import {
+  blogLinkAnchorProps,
+  blogLinkHref,
+  formatApiDate,
+  getNewsTitle,
+} from "@/lib/slugs";
+import { getLocalizedImageUrl } from "@/lib/image-url";
 
 // ---- Simple i18n dictionary ----
 const dict = {
@@ -76,25 +81,8 @@ type Locale = keyof typeof dict;
 
 const FALLBACK_IMAGE = "/assets/images/homehellers/guidance_physical-therapy.svg";
 
-function resolveBlogImage(source: unknown): string {
-  if (!source) return FALLBACK_IMAGE;
-  if (typeof source === "string") {
-    return toSecureMediaUrl(source) || FALLBACK_IMAGE;
-  }
-  const first = Array.isArray(source) ? source[0] : source;
-  if (!first) return FALLBACK_IMAGE;
-  if (typeof first === "string") {
-    return toSecureMediaUrl(first) || FALLBACK_IMAGE;
-  }
-  return (
-    toSecureMediaUrl(
-      first.original ||
-        first.thumbnail ||
-        first.converted ||
-        first.url ||
-        "",
-    ) || FALLBACK_IMAGE
-  );
+function resolveBlogImage(source: unknown, locale?: string): string {
+  return getLocalizedImageUrl(source, locale) || FALLBACK_IMAGE;
 }
 
 export default function BlogRelatedSection({
@@ -131,8 +119,8 @@ export default function BlogRelatedSection({
         getNewsTitle(blog, locale) ||
         (isRTL ? "عنوان غير متوفر" : "Untitled"),
       date: formatDate(blog.date),
-      image: resolveBlogImage(blog.image),
-      slug: getBlogSlug(blog, locale),
+      image: resolveBlogImage(blog.image, locale),
+      href: blogLinkHref(locale, blog),
     })) ?? [];
 
   // Tags (support both plain strings or localized objects)
@@ -227,21 +215,21 @@ export default function BlogRelatedSection({
         }}
       >
         <motion.div
-          className="relative h-[220px] w-full overflow-hidden rounded-[24px] bg-[#eff6fe] shadow-[0_16px_40px_rgba(20,48,135,0.1)] sm:h-[320px] md:h-[420px] lg:h-[456px]"
+          className="relative aspect-[4/3] w-full max-w-[800px] overflow-hidden rounded-[24px] bg-[#eff6fe] shadow-[0_16px_40px_rgba(20,48,135,0.1)]"
           initial={{ scale: 0.95, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <Image
-            src={resolveBlogImage(data?.image)}
+            src={resolveBlogImage(data?.image, locale)}
             alt={
               (isRTL ? "صورة المقال " : "Article image ") +
               getNewsTitle(data, locale)
             }
             fill
             priority
-            sizes="(max-width: 1024px) 100vw, 800px"
-            className="object-cover"
+            sizes="(max-width: 800px) 100vw, 800px"
+            className="object-cover object-center"
           />
         </motion.div>
 
@@ -308,13 +296,13 @@ export default function BlogRelatedSection({
                 title,
                 date,
                 image,
-                slug,
-              }: { title: string; date: string; image: string; slug: string },
+                href,
+              }: { title: string; date: string; image: string; href: string },
               index: number
             ) => (
               <Link
-                href={blogHref(locale, slug)}
-                key={`${slug}-${index}`}
+                {...blogLinkAnchorProps(href)}
+                key={`${href}-${index}`}
               >
                 <motion.div
                   className="flex min-w-0 cursor-pointer items-center gap-3 rounded-2xl border border-transparent p-2 pb-4 sm:gap-4"
@@ -328,11 +316,13 @@ export default function BlogRelatedSection({
                   }}
                   transition={{ delay: index * 0.15 }}
                 >
-                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-[#eff6fe] sm:h-[88px] sm:w-[88px]">
+                  <div className="relative aspect-[4/3] h-20 w-[107px] shrink-0 overflow-hidden rounded-xl bg-[#eff6fe] sm:h-[88px] sm:w-[117px]">
                     <img
                       src={image}
                       alt={title}
-                      className="h-full w-full object-cover"
+                      width={800}
+                      height={600}
+                      className="h-full w-full object-cover object-center"
                     />
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col items-start gap-1 border-b border-[#d0d5dd] pb-3">

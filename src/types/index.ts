@@ -36,8 +36,8 @@ export interface IBlog {
   avatar: string;
   created_at: string;
   slug?: string | { en?: string; ar?: string };
-  /** When set, open/redirect to this URL instead of the blog detail page. */
-  redirect_url?: string | null;
+  /** Per-locale URL; open/redirect instead of the blog detail page when set for the active locale. */
+  redirect_url?: { en: string | null; ar: string | null } | string | null;
 }
 
 export interface PageProps {

@@ -5,7 +5,13 @@ import React, { useMemo, useState } from "react";
 import { ShowMore } from "../Animations/ShowMore";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { blogHref, formatApiDate, getBlogSlug, getNewsTitle } from "@/lib/slugs";
+import { getLocalizedImageUrl } from "@/lib/image-url";
+import {
+  blogLinkAnchorProps,
+  blogLinkHref,
+  formatApiDate,
+  getNewsTitle,
+} from "@/lib/slugs";
 
 // ===== Settings =====
 const ITEMS_PER_PAGE = 9;
@@ -103,13 +109,14 @@ const BlogAnimationSection = ({
           }`}
         >
           {currentCards.map((card: any) => {
-            const href = blogHref(locale, getBlogSlug(card, locale));
+            const href = blogLinkHref(locale, card);
             const title = getNewsTitle(card, locale);
             const img =
-              card?.image?.[0]?.original || "/assets/images/placeholder.jpg";
+              getLocalizedImageUrl(card?.image, locale) ||
+              "/assets/images/placeholder.jpg";
             return (
               <Link
-                href={href}
+                {...blogLinkAnchorProps(href)}
                 key={card.id}
                 className="min-w-0 rounded-[24px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#62a0f6]"
               >
@@ -122,7 +129,7 @@ const BlogAnimationSection = ({
                   whileTap="tap"
                 >
                   <div
-                    className="mx-3 mt-3 h-[180px] rounded-[20px] bg-cover bg-center bg-no-repeat sm:mx-4 sm:mt-4 sm:h-[220px] md:h-[248px]"
+                    className="mx-3 mt-3 aspect-[4/3] rounded-[20px] bg-cover bg-center bg-no-repeat sm:mx-4 sm:mt-4"
                     style={{
                       backgroundImage: `url(${img})`,
                     }}

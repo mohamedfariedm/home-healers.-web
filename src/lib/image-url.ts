@@ -3,7 +3,51 @@ type ImageAttachment = {
   thumbnail?: string;
   converted?: string;
   url?: string;
+  lang?: string;
 };
+
+/** Pick media whose `lang` matches the locale (`ar` / `en`); fall back to first item. */
+export function pickLocalizedImage(
+  image: unknown,
+  locale?: string,
+): ImageAttachment | string | null {
+  if (!image) return null;
+  if (typeof image === "string") return image;
+
+  const list = Array.isArray(image) ? image : [image];
+  if (!list.length) return null;
+
+  const lang = locale === "ar" || locale === "en" ? locale : undefined;
+  if (lang) {
+    const match = list.find(
+      (item) =>
+        item &&
+        typeof item === "object" &&
+        (item as ImageAttachment).lang === lang,
+    );
+    if (match) return match as ImageAttachment;
+  }
+
+  const first = list[0];
+  return (first as ImageAttachment | string) ?? null;
+}
+
+/** Resolve a secure original/thumbnail URL for the locale-matched image. */
+export function getLocalizedImageUrl(
+  image: unknown,
+  locale?: string,
+  options?: { preferThumbnail?: boolean },
+): string {
+  const picked = pickLocalizedImage(image, locale);
+  if (!picked) return "";
+  if (typeof picked === "string") return toSecureMediaUrl(picked);
+
+  const preferred = options?.preferThumbnail
+    ? picked.thumbnail || picked.converted || picked.original || picked.url
+    : picked.original || picked.converted || picked.url || picked.thumbnail;
+
+  return toSecureMediaUrl(preferred || "");
+}
 
 const INSECURE_MEDIA_HOSTS = [
   "backend.home-healers.com",
