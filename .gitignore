@@ -34,3 +34,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local QA backups / generated QA artifacts (permanent tests under tests/ or e2e/ are NOT ignored)
+.env.local.bak-*
+/test-results/
+/playwright-report/
+/playwright/.cache/
+/qa-artifacts/

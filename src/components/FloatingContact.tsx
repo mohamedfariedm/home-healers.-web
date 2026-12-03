@@ -4,7 +4,7 @@ import { MessagesSquare, Phone } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { openTawkLiveChat } from "@/lib/tawk";
+import SupportChatProvider, { useSupportChatContext } from "@/components/SupportChat/SupportChatProvider";
 import { buildWhatsAppUrl, formatWhatsAppNumber } from "@/constants/whatsapp";
 import { GTM_EVENTS } from "@/lib/gtm";
 
@@ -35,10 +35,19 @@ const labels = {
   },
 };
 
-export default function FloatingContact({
+export default function FloatingContact(props: FloatingContactProps) {
+  return (
+    <SupportChatProvider locale={props.locale ?? "ar"}>
+      <FloatingContactButtons {...props} />
+    </SupportChatProvider>
+  );
+}
+
+function FloatingContactButtons({
   settings,
   locale = "ar",
 }: FloatingContactProps) {
+  const { chat } = useSupportChatContext();
   const pathname = usePathname();
   const onBooking = isBookingRoute(pathname);
   const isArabic = locale === "ar" || locale.startsWith("ar");
@@ -70,7 +79,8 @@ export default function FloatingContact({
     {
       id: "chat",
       label: t.chat,
-      onClick: openTawkLiveChat,
+      onClick: () => chat.setOpen(true),
+      badge: chat.unreadBadge,
       gtmEvent: GTM_EVENTS.LIVE_CHAT_CLICK,
       className: "bg-teal-500 hover:bg-teal-600",
       icon: <MessagesSquare className={iconClass} aria-hidden />,
@@ -87,7 +97,10 @@ export default function FloatingContact({
 
   return (
     <div
-      className={`fixed end-2 z-[60] flex flex-col items-center gap-2 sm:end-4 sm:gap-3 ${
+      className={`fixed end-2 z-[60] flex-col items-center gap-2 sm:end-4 sm:gap-3 ${
+        /* Full-screen chat on phones: hide the stack while it is open. */
+        chat.open ? "hidden sm:flex" : "flex"
+      } ${
         /* Booking sticky nav is taller on very narrow viewports; keep FABs clear of Next/Back. */
         onBooking ? "bottom-36 sm:bottom-32" : "bottom-[10%]"
       }`}
@@ -116,12 +129,24 @@ export default function FloatingContact({
             <button
               type="button"
               onClick={action.onClick}
-              aria-label={action.label}
+              aria-label={
+                "badge" in action && typeof action.badge === "number" && action.badge > 0
+                  ? `${action.label} (${action.badge})`
+                  : action.label
+              }
               data-gtm-event={action.gtmEvent}
               data-gtm-location="floating_contact"
               className={`${btnClass} ${action.className}`}
             >
               {action.icon}
+              {"badge" in action && typeof action.badge === "number" && action.badge > 0 && (
+                <span
+                  className="absolute -end-1 -top-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-red-600 px-1 text-[11px] font-bold leading-none text-white ring-2 ring-white"
+                  aria-hidden
+                >
+                  {action.badge > 9 ? "9+" : action.badge}
+                </span>
+              )}
             </button>
           )}
         </div>
