@@ -178,44 +178,69 @@ export function clearAllClaimOfferStorage() {
 }
 
 /** Soft-match a coupon row from ClientAPI.getCoupons list. */
+export type MatchedCoupon = {
+  id: string;
+  code: string;
+  /** Backend coupon type, e.g. "free_service", "percentage", "fixed". */
+  type?: string;
+  /**
+   * Services the coupon is limited to. A `free_service` coupon only zeroes a
+   * reservation whose `service_id` is one of these, so the claim flow must send
+   * one of them when creating the reservation.
+   */
+  serviceIds: number[];
+};
+
+function toIdList(value: unknown): number[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((v) => Number(typeof v === "object" && v ? (v as { id?: unknown }).id : v))
+    .filter((n) => Number.isFinite(n) && n > 0);
+}
+
 export function matchCouponInList(
   list: unknown[],
   opts: { code?: string; couponId?: string | null },
-): { id: string; code: string } | null {
+): MatchedCoupon | null {
   const code = (opts.code || "").trim().toLowerCase();
   const couponId = opts.couponId != null ? String(opts.couponId) : "";
 
-  for (const item of list) {
-    const row = item as {
-      id?: string | number;
-      code?: string;
-      coupon_code?: string;
-      name?: string;
+  const toMatch = (row: {
+    id?: string | number;
+    code?: string;
+    coupon_code?: string;
+    name?: string;
+    type?: string;
+    free_service_ids?: unknown;
+    service_ids?: unknown;
+  }): MatchedCoupon => {
+    const freeIds = toIdList(row.free_service_ids);
+    return {
+      id: String(row.id),
+      code: String(row.code ?? row.coupon_code ?? row.name ?? opts.code ?? ""),
+      type: row.type ? String(row.type) : undefined,
+      serviceIds: freeIds.length ? freeIds : toIdList(row.service_ids),
     };
+  };
+
+  for (const item of list) {
+    const row = item as Parameters<typeof toMatch>[0];
     if (!row?.id) continue;
-    if (couponId && String(row.id) === couponId) {
-      return {
-        id: String(row.id),
-        code: String(row.code ?? row.coupon_code ?? row.name ?? opts.code ?? ""),
-      };
-    }
+    if (couponId && String(row.id) === couponId) return toMatch(row);
     const candidate = String(
       row.code ?? row.coupon_code ?? row.name ?? "",
     )
       .trim()
       .toLowerCase();
-    if (code && candidate === code) {
-      return {
-        id: String(row.id),
-        code: String(row.code ?? row.coupon_code ?? row.name ?? opts.code ?? ""),
-      };
-    }
+    if (code && candidate === code) return toMatch(row);
   }
   return null;
 }
 
 export function buildClaimReservationPayload(input: {
   categoryId: number;
+  /** Service the offer coupon is limited to (required for free-session coupons). */
+  serviceId?: number | null;
   doctorId: number;
   sessionPrice: number;
   notes: string;
@@ -241,7 +266,7 @@ export function buildClaimReservationPayload(input: {
 
   return {
     type: "reservation",
-    service_id: null,
+    service_id: input.serviceId ?? null,
     category_id: input.categoryId,
     doctor_id: input.doctorId,
     sessions_count: 1,

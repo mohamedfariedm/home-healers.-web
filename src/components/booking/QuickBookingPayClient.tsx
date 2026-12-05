@@ -250,7 +250,7 @@ export default function QuickBookingPayClient({
   if (!ready || !bookingData) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center">
-        <Loader2 className="size-8 animate-spin text-[#0d7377]" />
+        <Loader2 className="size-8 animate-spin text-[#143087]" />
       </div>
     );
   }

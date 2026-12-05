@@ -99,13 +99,13 @@ export default function ClaimSpecialtyDoctorPicker({
     filteredDoctors.find((d) => Number(d.id) === selectedDoctorId) ?? null;
 
   return (
-    <section className="mb-5 overflow-hidden rounded-[28px] border border-[#d9ecee] bg-white shadow-[0_12px_40px_rgba(13,115,119,0.06)]">
-      <div className="border-b border-[#e8f3f4] bg-[linear-gradient(180deg,#f3fbfb_0%,#ffffff_100%)] px-5 py-5 sm:px-6">
+    <section className="mb-5 overflow-hidden rounded-[28px] border border-[#e8eef8] bg-white shadow-[0_12px_40px_rgba(20,48,135,0.06)]">
+      <div className="border-b border-[#eef2fa] bg-[linear-gradient(180deg,#f4f7ff_0%,#ffffff_100%)] px-5 py-5 sm:px-6">
         <div className="mb-1 flex items-center gap-2">
-          <span className="flex size-9 items-center justify-center rounded-2xl bg-[#0d7377]/10 text-[#0d7377]">
+          <span className="flex size-9 items-center justify-center rounded-2xl bg-[#143087]/10 text-[#143087]">
             <Stethoscope className="size-4" aria-hidden />
           </span>
-          <h2 className="text-lg font-bold text-[#0d7377]">
+          <h2 className="text-lg font-bold text-[#143087]">
             {t("claim.pickerTitle")}
           </h2>
         </div>
@@ -153,8 +153,8 @@ export default function ClaimSpecialtyDoctorPicker({
                   className={cn(
                     "group flex min-w-[9.5rem] max-w-[11rem] shrink-0 flex-col items-start gap-2 rounded-2xl border px-3 py-3 text-start transition",
                     active
-                      ? "border-[#0d7377] bg-[#0d7377] text-white shadow-[0_10px_24px_rgba(13,115,119,0.28)]"
-                      : "border-[#e4ebf0] bg-[#f7fafb] text-[#1e1e1e] hover:border-[#0d7377]/35 hover:bg-white",
+                      ? "border-[#143087] bg-[#143087] text-white shadow-[0_10px_24px_rgba(20,48,135,0.28)]"
+                      : "border-[#e4ebf7] bg-[#f8faff] text-[#1e1e1e] hover:border-[#143087]/35 hover:bg-white",
                   )}
                 >
                   <span
@@ -175,7 +175,7 @@ export default function ClaimSpecialtyDoctorPicker({
                       <Stethoscope
                         className={cn(
                           "size-4",
-                          active ? "text-white" : "text-[#0d7377]",
+                          active ? "text-white" : "text-[#143087]",
                         )}
                       />
                     )}
@@ -210,7 +210,7 @@ export default function ClaimSpecialtyDoctorPicker({
               </p>
             </div>
             {selectedDoctor ? (
-              <span className="rounded-xl bg-[#e7f6f7] px-3 py-1.5 text-xs font-semibold text-[#0d7377]">
+              <span className="rounded-xl bg-[#eaf1fe] px-3 py-1.5 text-xs font-semibold text-[#143087]">
                 {t("claim.selected")}: {selectedDoctor.name}
               </span>
             ) : null}
@@ -244,12 +244,12 @@ export default function ClaimSpecialtyDoctorPicker({
                       className={cn(
                         "relative flex gap-3 rounded-2xl border p-3.5 text-start transition",
                         active
-                          ? "border-[#0d7377] bg-[#eef9f9] shadow-[0_10px_28px_rgba(13,115,119,0.12)] ring-1 ring-[#0d7377]/20"
-                          : "border-[#e5edf0] bg-white hover:border-[#0d7377]/35 hover:bg-[#f8fcfc]",
+                          ? "border-[#143087] bg-[#f0f5ff] shadow-[0_10px_28px_rgba(20,48,135,0.12)] ring-1 ring-[#143087]/20"
+                          : "border-[#e4ebf7] bg-white hover:border-[#143087]/35 hover:bg-[#f8faff]",
                       )}
                     >
                       {active ? (
-                        <span className="absolute end-3 top-3 flex size-6 items-center justify-center rounded-full bg-[#0d7377] text-white">
+                        <span className="absolute end-3 top-3 flex size-6 items-center justify-center rounded-full bg-[#143087] text-white">
                           <Check className="size-3.5" strokeWidth={3} />
                         </span>
                       ) : null}
@@ -288,7 +288,7 @@ export default function ClaimSpecialtyDoctorPicker({
                           ) : null}
                         </span>
 
-                        {/* <span className="mt-2 block text-sm font-bold text-[#0d7377]">
+                        {/* <span className="mt-2 block text-sm font-bold text-[#143087]">
                           {formatOfferPrice(price, "SAR", locale)}
                           <span className="ms-1 text-[11px] font-medium text-[#7a8899]">
                             {t("claim.perSession")}
@@ -310,7 +310,7 @@ export default function ClaimSpecialtyDoctorPicker({
                       type="button"
                       disabled={disabled || page <= 1}
                       onClick={() => setPage((p) => Math.max(1, p - 1))}
-                      className="inline-flex size-10 items-center justify-center rounded-xl border border-[#e5edf0] bg-white text-[#0d7377] transition hover:border-[#0d7377]/40 disabled:opacity-35"
+                      className="inline-flex size-10 items-center justify-center rounded-xl border border-[#e4ebf7] bg-white text-[#143087] transition hover:border-[#143087]/40 disabled:opacity-35"
                       aria-label={t("claim.prev")}
                     >
                       <ChevronRight
@@ -347,8 +347,8 @@ export default function ClaimSpecialtyDoctorPicker({
                                 className={cn(
                                   "inline-flex size-9 items-center justify-center rounded-xl text-xs font-semibold transition",
                                   p === page
-                                    ? "bg-[#0d7377] text-white"
-                                    : "bg-[#f4f8f9] text-[#4a5b68] hover:bg-[#e7f6f7]",
+                                    ? "bg-[#143087] text-white"
+                                    : "bg-[#f4f8f9] text-[#4a5b68] hover:bg-[#eaf1fe]",
                                 )}
                               >
                                 {p}
@@ -363,7 +363,7 @@ export default function ClaimSpecialtyDoctorPicker({
                       onClick={() =>
                         setPage((p) => Math.min(totalPages, p + 1))
                       }
-                      className="inline-flex size-10 items-center justify-center rounded-xl border border-[#e5edf0] bg-white text-[#0d7377] transition hover:border-[#0d7377]/40 disabled:opacity-35"
+                      className="inline-flex size-10 items-center justify-center rounded-xl border border-[#e4ebf7] bg-white text-[#143087] transition hover:border-[#143087]/40 disabled:opacity-35"
                       aria-label={t("claim.next")}
                     >
                       <ChevronLeft

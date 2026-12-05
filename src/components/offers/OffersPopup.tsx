@@ -478,7 +478,7 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
           <X className="h-4 w-4" />
         </button>
 
-        <div className="bg-gradient-to-br from-[#0d7377] to-[#14919b] px-5 pb-6 pt-5 text-white">
+        <div className="bg-[linear-gradient(135deg,#62a0f6_0%,#2f6fd6_55%,#143087_100%)] px-5 pb-6 pt-5 text-white">
           {badge ? (
             <span className="mb-3 inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-medium">
               {badge}
@@ -522,7 +522,7 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
                 <button
                   type="button"
                   onClick={() => close("success")}
-                  className="mt-5 rounded-xl bg-[#0d7377] px-5 py-2.5 text-sm font-semibold text-white"
+                  className="mt-5 rounded-xl bg-[#143087] px-5 py-2.5 text-sm font-semibold text-white"
                 >
                   {locale === "ar" ? "حسناً" : "OK"}
                 </button>
@@ -562,7 +562,7 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
                     placeholder={
                       locale === "ar" ? "اكتب اسمك" : "Enter your name"
                     }
-                    className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-3 text-sm outline-none focus:border-[#0d7377]"
+                    className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-3 text-sm outline-none focus:border-[#143087]"
                   />
                   {errors.name ? (
                     <p className="mt-1 text-xs text-red-500">{errors.name}</p>
@@ -599,7 +599,7 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
                     onChange={(e) =>
                       setForm((p) => ({ ...p, service: e.target.value }))
                     }
-                    className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-3 text-sm outline-none focus:border-[#0d7377]"
+                    className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-3 text-sm outline-none focus:border-[#143087]"
                   >
                     <option value="">
                       {locale === "ar" ? "اختر الخدمة" : "Select a service"}
@@ -625,7 +625,7 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
                       onChange={(e) =>
                         setForm((p) => ({ ...p, consent: e.target.checked }))
                       }
-                      className="mt-0.5 accent-[#0d7377]"
+                      className="mt-0.5 accent-[#143087]"
                     />
                     <span>
                       {locale === "ar"
@@ -646,7 +646,7 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full rounded-xl bg-[#0d7377] py-3 text-sm font-semibold text-white disabled:opacity-60"
+                className="w-full rounded-xl bg-[linear-gradient(135deg,#62a0f6_0%,#2f6fd6_55%,#143087_100%)] py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(47,111,214,0.28)] transition hover:brightness-105 disabled:opacity-60"
               >
                 {submitting
                   ? locale === "ar"

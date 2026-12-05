@@ -13,6 +13,7 @@ import OfferBookingForm, {
 } from "@/components/offers/booking/OfferBookingForm";
 import OfferPaymentPanel from "@/components/offers/booking/OfferPaymentPanel";
 import ClaimSpecialtyDoctorPicker from "@/components/offers/claim/ClaimSpecialtyDoctorPicker";
+import FreeSessionPanel from "@/components/offers/claim/FreeSessionPanel";
 import { useLocalStorage } from "@/Hooks/use-local-storage";
 import { isClientApiError } from "@/lib/client-api-error";
 import {
@@ -29,6 +30,7 @@ import {
   saveClaimFormDraft,
   savePendingClaim,
   type ClaimCheckoutState,
+  type MatchedCoupon,
   type PendingOfferClaim,
 } from "@/lib/claim-offer";
 import {
@@ -233,6 +235,8 @@ export default function ClaimOfferClient({
   );
   const sessionPrice = Number(selectedDoctor?.session_price) || 0;
 
+  const isFreeOffer = claim?.discountType === "free_session";
+
   const discountDisplay = useMemo(() => {
     if (!claim?.discountType) return null;
     return formatDiscountDisplay(
@@ -345,6 +349,17 @@ export default function ClaimOfferClient({
     setClaimReady(true);
   }, [locale]);
 
+  // Scroll to the top after the step has rendered. Scrolling before the
+  // re-render lands on the footer because the long form disappears mid-scroll.
+  const lastPhaseRef = useRef<Phase | null>(null);
+  useEffect(() => {
+    if (!claimReady) return;
+    if (lastPhaseRef.current && lastPhaseRef.current !== phase) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    lastPhaseRef.current = phase;
+  }, [claimReady, phase]);
+
   // Persist in-progress form so refresh does not reset the claim cycle.
   useEffect(() => {
     if (!claimReady || phase !== "form" || !claim?.couponCode) return;
@@ -448,6 +463,9 @@ export default function ClaimOfferClient({
   }, [savedLocations, selectedAddressId]);
 
   useEffect(() => {
+    // Wait for the draft restore; otherwise the first run (category still
+    // null) wipes the restored doctor and refresh loses the selection.
+    if (!claimReady) return;
     if (!selectedCategoryId) {
       setSelectedDoctorId(null);
       return;
@@ -461,7 +479,7 @@ export default function ClaimOfferClient({
     setSelectedDoctorId(
       filteredDoctors.length === 1 ? Number(filteredDoctors[0].id) : null,
     );
-  }, [selectedCategoryId, filteredDoctors, selectedDoctorId]);
+  }, [claimReady, selectedCategoryId, filteredDoctors, selectedDoctorId]);
 
   const persistCheckoutBooking = useCallback((next: BookingData) => {
     if (typeof window === "undefined") return;
@@ -516,7 +534,7 @@ export default function ClaimOfferClient({
 
   const resolveCouponId = async (
     source?: Pick<PendingOfferClaim, "couponCode" | "couponId"> | null,
-  ): Promise<{ id: string; code: string } | null> => {
+  ): Promise<MatchedCoupon | null> => {
     const target = source || claim;
     if (!target) return null;
 
@@ -556,7 +574,7 @@ export default function ClaimOfferClient({
     }
 
     if (couponId) {
-      return { id: couponId, code: code || couponId };
+      return { id: couponId, code: code || couponId, serviceIds: [] };
     }
     return null;
   };
@@ -564,8 +582,9 @@ export default function ClaimOfferClient({
   const applyClaimCoupon = async (
     reservationIdToUse: number,
     source?: Pick<PendingOfferClaim, "couponCode" | "couponId"> | null,
+    resolved?: MatchedCoupon | null,
   ) => {
-    const matchedCoupon = await resolveCouponId(source);
+    const matchedCoupon = resolved ?? (await resolveCouponId(source));
     if (!matchedCoupon?.id) {
       throw new Error(t("claim.errors.couponApplyFailed"));
     }
@@ -623,8 +642,18 @@ export default function ClaimOfferClient({
     submittingRef.current = true;
     setSubmitting(true);
     try {
+      // Resolve the coupon before creating the reservation: service-limited
+      // coupons (e.g. free_service) only apply when the reservation carries
+      // one of the coupon's service ids.
+      const resolvedCoupon = await resolveCouponId(claim);
+      if (!resolvedCoupon?.id) {
+        throw new Error(t("claim.errors.couponApplyFailed"));
+      }
+      const couponServiceId = resolvedCoupon.serviceIds[0] ?? null;
+
       const payload = buildClaimReservationPayload({
         categoryId: Number(selectedCategory.id),
+        serviceId: couponServiceId,
         doctorId: Number(selectedDoctor.id),
         sessionPrice,
         notes,
@@ -685,7 +714,11 @@ export default function ClaimOfferClient({
         updatedAt: Date.now(),
       });
 
-      const matchedCoupon = await applyClaimCoupon(created.id, claim);
+      const matchedCoupon = await applyClaimCoupon(
+        created.id,
+        claim,
+        resolvedCoupon,
+      );
       const appliedCouponCode = matchedCoupon.code;
       const appliedCouponId = matchedCoupon.id;
 
@@ -756,6 +789,13 @@ export default function ClaimOfferClient({
         console.error("Failed to load payment summary:", summaryError);
       }
 
+      // A free-session offer must never fall through to a paid checkout.
+      if (isFreeOffer && nextBooking.pricing.total > 0) {
+        clearClaimCheckout();
+        setReservationId(null);
+        throw new Error(t("claim.errors.freeNotApplied"));
+      }
+
       const checkoutState: ClaimCheckoutState = {
         reservationId: created.id,
         phase: "payment",
@@ -799,7 +839,11 @@ export default function ClaimOfferClient({
 
       setPhase("payment");
       window.scrollTo({ top: 0, behavior: "smooth" });
-      toast.success(t("claim.createdWithCoupon"));
+      toast.success(
+        nextBooking.pricing.total <= 0
+          ? t("claim.freeReady")
+          : t("claim.createdWithCoupon"),
+      );
     } catch (error: unknown) {
       const message =
         (isClientApiError(error) && error.message) ||
@@ -1038,10 +1082,58 @@ export default function ClaimOfferClient({
     }
   };
 
+  /**
+   * Free session (total 0): no payment method is shown. The backend has no
+   * dedicated "free" endpoint, so the reservation is confirmed through the
+   * cash endpoint with a 0 SAR balance.
+   */
+  const handleConfirmFree = async () => {
+    if (!reservationId || paying) return;
+    setPaying(true);
+    try {
+      await ClientAPI.payReservationWithCash(reservationId, locale);
+      updateBookingData({ paymentMethod: "cash", paymentStatus: "cash_pending" });
+      clearAllClaimOfferStorage();
+      clearCheckoutStorage();
+      trackEvent(GTM_EVENTS.RESERVATION_PAYMENT, {
+        reservation_id: reservationId,
+        payment_method: "free_session",
+        source: "claim_offer",
+      });
+      toast.success(t("claim.freeConfirmed"));
+      setPhase("done");
+      saveClaimCheckout({
+        reservationId,
+        phase: "done",
+        couponCode: bookingData.couponCode,
+        couponId: bookingData.couponId,
+        offerTitle: claim?.offerTitle,
+        discountType: claim?.discountType,
+        discountValue: claim?.discountValue,
+        popupId: claim?.popupId,
+        updatedAt: Date.now(),
+      });
+    } catch (error: unknown) {
+      toast.error(
+        (isClientApiError(error) && error.message) ||
+          (error instanceof Error
+            ? error.message
+            : t("booking.errors.paymentFailed")),
+      );
+    } finally {
+      setPaying(false);
+    }
+  };
+
+  const isFreeCheckout =
+    reservationId != null &&
+    (bookingData.pricing?.total ?? 0) <= 0 &&
+    ((bookingData.pricing?.subTotal ?? 0) > 0 || isFreeOffer);
+
   if (!claimReady) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center">
-        <Loader2 className="size-8 animate-spin text-[#0d7377]" />
+        <Loader2 className="size-8 animate-spin text-[#143087]" />
       </div>
     );
   }
@@ -1049,13 +1141,13 @@ export default function ClaimOfferClient({
   if (!claim && phase === "form" && !reservationId) {
     return (
       <div className="mx-auto w-full max-w-xl px-4 py-16 text-center">
-        <h1 className="mb-3 text-2xl font-bold text-[#0d7377]">
+        <h1 className="mb-3 text-2xl font-bold text-[#143087]">
           {t("claim.unavailableTitle")}
         </h1>
         <p className="mb-8 text-[#4a5568]">{t("claim.unavailableBody")}</p>
         <Link
           href={localePath(locale, "/")}
-          className="inline-flex h-12 items-center rounded-xl bg-[#0d7377] px-6 font-semibold text-white"
+          className="inline-flex h-12 items-center rounded-xl bg-[#143087] px-6 font-semibold text-white"
         >
           {t("booking.goHome")}
         </Link>
@@ -1069,7 +1161,7 @@ export default function ClaimOfferClient({
         <div className="mx-auto mb-6 flex size-20 items-center justify-center rounded-full bg-emerald-50">
           <CheckCircle className="size-10 text-emerald-600" />
         </div>
-        <h1 className="mb-3 text-2xl font-bold text-[#0d7377]">
+        <h1 className="mb-3 text-2xl font-bold text-[#143087]">
           {t("booking.confirmedTitle")}
         </h1>
         <p className="mb-6 text-[#4a5568]">{t("booking.confirmedBody")}</p>
@@ -1080,7 +1172,7 @@ export default function ClaimOfferClient({
         ) : null}
         <Link
           href={localePath(locale, "/")}
-          className="inline-flex h-12 items-center rounded-xl bg-[#0d7377] px-6 font-semibold text-white"
+          className="inline-flex h-12 items-center rounded-xl bg-[#143087] px-6 font-semibold text-white"
         >
           {t("booking.goHome")}
         </Link>
@@ -1092,8 +1184,8 @@ export default function ClaimOfferClient({
 
   return (
     <div className="mx-auto w-full min-w-0 max-w-[1280px] px-4 pb-32 pt-4 sm:px-6 sm:pt-8 lg:px-8">
-      <section className="mb-5 overflow-hidden rounded-[28px] border border-[#d7ecee] bg-white shadow-[0_12px_40px_rgba(13,115,119,0.08)]">
-        <div className="bg-gradient-to-br from-[#0d7377] to-[#14919b] px-5 py-6 text-white sm:px-8">
+      <section className="mb-5 overflow-hidden rounded-[28px] border border-[#e8eef8] bg-white shadow-[0_12px_40px_rgba(20,48,135,0.08)]">
+        <div className="bg-[linear-gradient(135deg,#62a0f6_0%,#2f6fd6_55%,#143087_100%)] px-5 py-6 text-white sm:px-8">
           <p className="mb-2 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
             <Tag className="size-3.5" />
             {t("claim.badge")}
@@ -1197,11 +1289,30 @@ export default function ClaimOfferClient({
             type="button"
             onClick={handleBackToEdit}
             disabled={paying}
-            className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-sm font-semibold text-[#0d7377] shadow-sm ring-1 ring-[#d7ecee] transition hover:bg-[#f3fbfb] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-sm font-semibold text-[#143087] shadow-sm ring-1 ring-[#e8eef8] transition hover:bg-[#f4f7ff] disabled:opacity-50"
           >
             <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden />
             {t("claim.backToEdit")}
           </button>
+          {isFreeCheckout ? (
+            <FreeSessionPanel
+              locale={locale}
+              offerTitle={claim?.offerTitle || t("claim.defaultTitle")}
+              subTotal={bookingData.pricing.subTotal}
+              discount={
+                bookingData.pricing.couponDiscount ||
+                bookingData.pricing.subTotal
+              }
+              onConfirm={handleConfirmFree}
+              isConfirming={paying}
+            />
+          ) : isFreeOffer ? (
+            <section className="rounded-[28px] border border-amber-200 bg-amber-50 p-6 text-center">
+              <p className="font-semibold text-amber-900">
+                {t("claim.errors.freeNotApplied")}
+              </p>
+            </section>
+          ) : (
           <OfferPaymentPanel
             locale={locale}
             reservationId={reservationId}
@@ -1210,6 +1321,7 @@ export default function ClaimOfferClient({
             onPay={handlePay}
             isPaying={paying}
             customerEmail={guest.email.trim() || null}
+            offerTitle={claim?.offerTitle || t("claim.defaultTitle")}
             onHostedTelrPay={async () => {
               setPaying(true);
               try {
@@ -1240,6 +1352,7 @@ export default function ClaimOfferClient({
             }}
             onSeamlessPaid={handleSeamlessPaid}
           />
+          )}
         </div>
       ) : null}
 
@@ -1248,10 +1361,19 @@ export default function ClaimOfferClient({
           <div className="mx-auto flex w-full max-w-[1280px] items-center gap-3 lg:px-4">
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm text-[#4a5568]">
-                {selectedDoctor?.name || t("claim.completeDetails")}
-              </p>
-              <p className="font-bold text-[#0d7377]">
                 {selectedDoctor
+                  ? claim?.offerTitle || t("claim.defaultTitle")
+                  : t("claim.completeDetails")}
+              </p>
+              <p className="font-bold text-[#143087]">
+                {selectedDoctor && isFreeOffer ? (
+                  <>
+                    <span className="me-2 text-sm font-medium text-[#94a3b8] line-through">
+                      {formatOfferPrice(sessionPrice, "SAR", locale)}
+                    </span>
+                    {t("claim.free")}
+                  </>
+                ) : selectedDoctor
                   ? formatOfferPrice(sessionPrice, "SAR", locale)
                   : couponLabel
                     ? `${t("claim.codeShort")}: ${couponLabel}`
@@ -1262,10 +1384,12 @@ export default function ClaimOfferClient({
               type="button"
               onClick={handleConfirm}
               disabled={submitting}
-              className="inline-flex h-12 min-w-[9rem] items-center justify-center rounded-xl bg-[#0d7377] px-5 text-sm font-semibold text-white disabled:opacity-60"
+              className="inline-flex h-12 min-w-[9rem] items-center justify-center rounded-xl bg-[#143087] px-5 text-sm font-semibold text-white disabled:opacity-60"
             >
               {submitting ? (
                 <Loader2 className="size-5 animate-spin" />
+              ) : isFreeOffer ? (
+                t("claim.continueFree")
               ) : (
                 t("claim.continueToPayment")
               )}

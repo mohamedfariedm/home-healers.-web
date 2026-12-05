@@ -50,6 +50,8 @@ type OfferPaymentPanelProps = {
     reservationId: number;
   }) => void;
   customerEmail?: string | null;
+  /** Shown in the invoice "offer" row. The doctor's name is never shown. */
+  offerTitle?: string | null;
 };
 
 export default function OfferPaymentPanel({
@@ -63,6 +65,7 @@ export default function OfferPaymentPanel({
   onTamaraPay,
   onSeamlessPaid,
   customerEmail,
+  offerTitle,
 }: OfferPaymentPanelProps) {
   const { t } = useTranslation(["offers", "booking"]);
   const [isSummaryLoading, setIsSummaryLoading] = useState(false);
@@ -263,8 +266,8 @@ export default function OfferPaymentPanel({
 
   const invoiceTotal = bookingData.pricing.total;
   const offerLabel =
+    offerTitle?.trim() ||
     bookingData.selectedPackage?.name ||
-    bookingData.selectedDoctor?.name ||
     localizedName(bookingData.selectedCategory?.name, locale) ||
     "";
 

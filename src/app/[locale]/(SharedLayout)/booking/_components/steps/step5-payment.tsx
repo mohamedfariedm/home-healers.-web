@@ -546,12 +546,6 @@ export default function Step5Payment({
             </div>
             <div className="flex justify-between">
               <span className="font-medium">
-                {bookingData.selectedDoctor?.name || t("step5.doctor")}
-              </span>
-              <span className="text-gray-600">{t("step5.selectedDoctor")}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="font-medium">
                 {bookingData.healthInfo.painLocation || t("step5.notSpecified")}
               </span>
               <span className="text-gray-600">{t("step5.healthIssue")}</span>

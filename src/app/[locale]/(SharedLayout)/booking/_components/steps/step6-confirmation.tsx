@@ -148,10 +148,6 @@ const ReceiptDocument = ({ bookingData, reservationId }: Step6Props) => {
             <Text style={styles.label}>اسم المريض:</Text>
           </View>
           <View style={styles.row}>
-            <Text style={styles.value}>{bookingData.selectedDoctor?.name || "غير محدد"}</Text>
-            <Text style={styles.label}>الطبيب المعالج:</Text>
-          </View>
-          <View style={styles.row}>
             <Text style={styles.value}>{specialtyLabel}</Text>
             <Text style={styles.label}>التخصص:</Text>
           </View>
@@ -330,12 +326,6 @@ export default function Step6Confirmation({ bookingData, reservationId }: Step6P
                 {bookingData.selectedPatients?.map((p) => p.name).join(", ") || t("step5.notSpecified")}
               </span>
               <span className="text-gray-600">{t("step5.patientName")}</span>
-            </div>
-            <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-              <span className="font-medium">
-                {bookingData.selectedDoctor?.name || t("step5.notSpecified")}
-              </span>
-              <span className="text-gray-600">{t("step6.treatingDoctor")}</span>
             </div>
             <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
               <span className="font-medium">{specialtyLabel}</span>

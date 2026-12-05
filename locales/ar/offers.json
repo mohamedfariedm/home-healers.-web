@@ -138,8 +138,18 @@
     "errors": {
       "specialtyRequired": "من فضلك اختر التخصص",
       "doctorRequired": "من فضلك اختر المعالج",
-      "couponApplyFailed": "تعذر تطبيق كود الخصم"
-    }
+      "couponApplyFailed": "تعذر تطبيق كود الخصم",
+      "freeNotApplied": "تعذر تطبيق الجلسة المجانية على هذا الحجز. لم يتم تحصيل أي مبلغ، تواصل معنا أو حاول مرة أخرى."
+    },
+    "free": "مجاناً",
+    "continueFree": "متابعة للجلسة المجانية",
+    "freeTitle": "جلستك مجانية",
+    "freeHint": "لا تحتاج للدفع، فقط أكّد حجزك.",
+    "freeDiscount": "خصم الجلسة المجانية",
+    "freeTotal": "الإجمالي",
+    "confirmFree": "تأكيد الجلسة المجانية",
+    "freeReady": "تم تطبيق الجلسة المجانية، أكّد حجزك",
+    "freeConfirmed": "تم تأكيد جلستك المجانية"
   },
   "booking": {
     "fastCheckout": "حجز سريع للعرض",

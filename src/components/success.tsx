@@ -288,12 +288,6 @@ export default function PaymentSuccess({ orderRef }: PaymentSuccessProps) {
                 </span>
                 <span className="text-gray-600">{t("step5.patientName")}</span>
               </div>
-              <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                <span className="font-medium">
-                  {bookingData.selectedDoctor?.name || t("step5.notSpecified")}
-                </span>
-                <span className="text-gray-600">{t("step6.treatingDoctor")}</span>
-              </div>
             </div>
           </div>
 

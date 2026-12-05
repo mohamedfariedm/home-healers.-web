@@ -138,8 +138,18 @@
     "errors": {
       "specialtyRequired": "Please select a specialty",
       "doctorRequired": "Please select a doctor",
-      "couponApplyFailed": "Could not apply the discount code"
-    }
+      "couponApplyFailed": "Could not apply the discount code",
+      "freeNotApplied": "We could not apply the free session to this booking. Nothing was charged; please contact us or try again."
+    },
+    "free": "Free",
+    "continueFree": "Continue to free session",
+    "freeTitle": "Your session is free",
+    "freeHint": "No payment needed, just confirm your booking.",
+    "freeDiscount": "Free session discount",
+    "freeTotal": "Total",
+    "confirmFree": "Confirm free session",
+    "freeReady": "Free session applied. Confirm your booking.",
+    "freeConfirmed": "Your free session is confirmed"
   },
   "booking": {
     "fastCheckout": "Quick offer booking",

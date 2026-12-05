@@ -95,7 +95,7 @@ export default async function RootLayout({
   });
 
   return (
-    <html lang={htmlLang(locale)} dir={dir(locale)}>
+    <html lang={htmlLang(locale)} dir={dir(locale)} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://backend.home-healers.com" />
         <link rel="dns-prefetch" href="https://backend.home-healers.com" />
