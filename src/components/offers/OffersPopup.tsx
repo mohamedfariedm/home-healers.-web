@@ -361,12 +361,21 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
       const serviceLabel =
         SERVICE_OPTIONS.find((s) => s.key === form.service)?.[locale] ||
         form.service;
+      // Same shape as the blog lead form (BlogLeadForm): "Service: X" line
+      // first, then the lead source, then the offer details.
+      const serviceLine = serviceLabel
+        ? `${locale === "ar" ? "الخدمة" : "Service"}: ${serviceLabel}`
+        : "";
+      const sourceLine =
+        locale === "ar"
+          ? `طلب من عرض منبثق: ${title}`
+          : `Lead from offer popup: ${title}`;
       const notes = [
+        serviceLine,
+        sourceLine,
         `Offer popup: ${active.name}`,
-        `Offer: ${title}`,
         `Discount: ${active.discount_type} ${active.discount_value ?? ""}`,
         active.coupon_code ? `Coupon: ${active.coupon_code}` : "",
-        serviceLabel ? `Service: ${serviceLabel}` : "",
         `Page: ${typeof window !== "undefined" ? window.location.href : pathname}`,
         `Device: ${isMobile ? "mobile" : "desktop"}`,
         `Trigger: ${triggerFired}`,
@@ -389,7 +398,7 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
               ? toStoredMobile(form.mobile)
               : "0500000000",
             notes,
-            type: "seo",
+            type: "popupoffer",
           },
           locale,
         );
