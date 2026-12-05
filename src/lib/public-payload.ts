@@ -10,21 +10,45 @@ function previewText(value: unknown, limit = TEXT_PREVIEW): string {
   return plain.length > limit ? `${plain.slice(0, limit)}…` : plain;
 }
 
-function slimImage(image: unknown) {
-  if (!image) return [];
-  const first = Array.isArray(image) ? image[0] : image;
-  if (!first) return [];
-  if (typeof first === "string") {
-    const src = toSecureMediaUrl(first);
-    return src ? [{ original: src, thumbnail: src }] : [];
+type SlimImage = { original: string; thumbnail: string; lang?: string };
+
+function slimImageItem(item: any): SlimImage | null {
+  if (!item) return null;
+  if (typeof item === "string") {
+    const src = toSecureMediaUrl(item);
+    return src ? { original: src, thumbnail: src } : null;
   }
   const original = toSecureMediaUrl(
-    first.original || first.converted || first.url || first.thumbnail || "",
+    item.original || item.converted || item.url || item.thumbnail || "",
   );
   const thumbnail = toSecureMediaUrl(
-    first.thumbnail || first.converted || first.original || first.url || "",
+    item.thumbnail || item.converted || item.original || item.url || "",
   );
-  return original ? [{ original, thumbnail: thumbnail || original }] : [];
+  if (!original) return null;
+  const lang = item.lang === "ar" || item.lang === "en" ? item.lang : undefined;
+  return { original, thumbnail: thumbnail || original, ...(lang ? { lang } : {}) };
+}
+
+/**
+ * Keep one image per language (`ar` / `en`) with its `lang` tag, so
+ * `getLocalizedImageUrl` can still pick the right one on the client.
+ * The first item stays first, so callers that read `[0]` still get it.
+ */
+function slimImage(image: unknown): SlimImage[] {
+  if (!image) return [];
+  const list = Array.isArray(image) ? image : [image];
+  const out: SlimImage[] = [];
+  const seen = new Set<string>();
+  for (const item of list) {
+    const slim = slimImageItem(item);
+    if (!slim) continue;
+    const key = slim.lang ?? "default";
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(slim);
+    if (out.length >= 3) break;
+  }
+  return out;
 }
 
 /** Footer + floating contact only need business/social links, not full SEO/banners. */
