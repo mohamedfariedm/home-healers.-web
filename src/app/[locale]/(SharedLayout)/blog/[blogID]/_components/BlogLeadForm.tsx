@@ -119,7 +119,8 @@ export default function BlogLeadForm({ locale, blogTitle }: BlogLeadFormProps) {
           name: formData.name.trim(),
           mobile_phone: normalizeSaudiPhone(formData.mobile_phone),
           notes: `${t("leadForm.service")}: ${serviceLabel}\n${notesBody}`,
-          type: "seo",
+          type:"marketing",
+          lead_source: "website",
         },
         locale,
       );

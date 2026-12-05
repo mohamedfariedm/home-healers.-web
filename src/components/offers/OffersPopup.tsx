@@ -398,7 +398,8 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
               ? toStoredMobile(form.mobile)
               : "0500000000",
             notes,
-            type: "popupoffer",
+            type:"marketing",
+            lead_source: "website",
           },
           locale,
         );

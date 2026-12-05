@@ -584,6 +584,7 @@ const ClientAPI = {
       mobile_phone: string;
       notes: string;
       type?: string;
+      lead_source?: string;
     },
     locale: string,
   ) =>
