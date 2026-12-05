@@ -59,7 +59,7 @@ export default function PhoneForm({ locale, busy, initialPhone, initialName, sub
             aria-label={t("countryLabel")}
             value={countryCode}
             onChange={(e) => setCountryCode(e.target.value)}
-            className="w-[7.5rem] shrink-0 rounded-lg border border-gray-300 bg-white px-2 py-2.5 text-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30"
+            className="w-[7.5rem] shrink-0 rounded-lg border border-gray-300 bg-white px-2 py-2.5 text-sm focus:border-[#2f6fd6] focus:outline-none focus:ring-2 focus:ring-[#2f6fd6]/30"
           >
             {COUNTRIES.map((c) => (
               <option key={c.code} value={c.code}>
@@ -77,7 +77,7 @@ export default function PhoneForm({ locale, busy, initialPhone, initialName, sub
             placeholder={t("phonePlaceholder")}
             aria-invalid={!!errors.phone}
             aria-describedby={errors.phone ? `${phoneId}-error` : undefined}
-            className="min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30"
+            className="min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-[#2f6fd6] focus:outline-none focus:ring-2 focus:ring-[#2f6fd6]/30"
           />
         </div>
         {errors.phone && (
@@ -99,7 +99,7 @@ export default function PhoneForm({ locale, busy, initialPhone, initialName, sub
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder={t("namePlaceholder")}
-          className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30"
+          className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-[#2f6fd6] focus:outline-none focus:ring-2 focus:ring-[#2f6fd6]/30"
         />
         {errors.name && <p role="alert" className="mt-1 text-xs text-red-600">{errors.name}</p>}
       </div>
@@ -129,7 +129,7 @@ export default function PhoneForm({ locale, busy, initialPhone, initialName, sub
         <button
           type="submit"
           disabled={busy}
-          className="flex-1 rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex-1 rounded-lg bg-[#143087] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0f2468] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {busy ? t("starting") : t(submitLabel)}
         </button>

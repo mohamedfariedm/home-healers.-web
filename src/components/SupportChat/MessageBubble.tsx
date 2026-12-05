@@ -75,7 +75,7 @@ export function MessageBubble({
   if (systemEvent && systemEvent !== "welcome") return <SystemLine message={message} />;
 
   const location = message.type === "location" ? parseLocation(message.body) : null;
-  const bubble = mine ? "bg-teal-600 text-white rounded-ee-sm" : "bg-white text-gray-900 border border-gray-200 rounded-es-sm";
+  const bubble = mine ? "bg-[#143087] text-white rounded-ee-sm" : "bg-white text-gray-900 border border-gray-200 rounded-es-sm";
 
   return (
     <div className={`group flex flex-col ${mine ? "items-end" : "items-start"}`}>
@@ -125,7 +125,7 @@ export function MessageBubble({
           ) : (
             <span className="whitespace-pre-wrap break-words">{linkify(message.body ?? "")}</span>
           )}
-          <div className={`mt-1 flex items-center gap-1 text-[10px] ${mine ? "text-teal-100" : "text-gray-400"}`}>
+          <div className={`mt-1 flex items-center gap-1 text-[10px] ${mine ? "text-[#dbe6ff]" : "text-gray-400"}`}>
             <span>{formatTime(message.created_at, locale)}</span>
             {mine && !message.is_deleted &&
               (seen ? <CheckCheck className="h-3 w-3" aria-label={t("seen")} /> : <Check className="h-3 w-3" aria-hidden />)}
@@ -147,7 +147,7 @@ export function PendingBubble({
   return (
     <div className="flex flex-col items-end">
       <div className={`flex max-w-[85%] items-end gap-1 ${failed ? "" : "opacity-70"}`}>
-        <div className="rounded-2xl rounded-ee-sm bg-teal-600 px-3 py-2 text-sm text-white shadow-sm">
+        <div className="rounded-2xl rounded-ee-sm bg-[#143087] px-3 py-2 text-sm text-white shadow-sm">
           {pending.type === "image" && pending.previewUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={pending.previewUrl} alt={t("photo")} className="max-h-48 rounded-lg object-cover" />
@@ -167,7 +167,7 @@ export function PendingBubble({
         {failed ? (
           <>
             <span className="text-red-600">{t("failed")}</span>
-            <button type="button" onClick={() => onRetry(pending.localId)} className="inline-flex items-center gap-1 text-teal-700 hover:underline">
+            <button type="button" onClick={() => onRetry(pending.localId)} className="inline-flex items-center gap-1 text-[#143087] hover:underline">
               <RotateCw className="h-3 w-3" aria-hidden />
               {t("retry")}
             </button>

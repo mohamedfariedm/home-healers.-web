@@ -82,7 +82,7 @@ function FloatingContactButtons({
       onClick: () => chat.setOpen(true),
       badge: chat.unreadBadge,
       gtmEvent: GTM_EVENTS.LIVE_CHAT_CLICK,
-      className: "bg-teal-500 hover:bg-teal-600",
+      className: "bg-[#2f6fd6] hover:bg-[#143087]",
       icon: <MessagesSquare className={iconClass} aria-hidden />,
     },
     {

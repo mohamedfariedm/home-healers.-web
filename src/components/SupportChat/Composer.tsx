@@ -86,7 +86,7 @@ export default function Composer({ chat, locale }: { chat: SupportChatController
   const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
   const ss = String(seconds % 60).padStart(2, "0");
   const iconBtn =
-    "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-teal-700 disabled:opacity-40 disabled:hover:bg-transparent";
+    "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-[#143087] disabled:opacity-40 disabled:hover:bg-transparent";
 
   if (recording) {
     return (
@@ -102,7 +102,7 @@ export default function Composer({ chat, locale }: { chat: SupportChatController
           type="button"
           onClick={() => stopRecording(false)}
           aria-label={t("stopRecording")}
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-600 text-white hover:bg-teal-700"
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-[#143087] text-white hover:bg-[#0f2468]"
         >
           <Square className="h-4 w-4" aria-hidden />
         </button>
@@ -144,7 +144,7 @@ export default function Composer({ chat, locale }: { chat: SupportChatController
           disabled={!canSend}
           placeholder={t("composerPlaceholder")}
           aria-label={t("composerPlaceholder")}
-          className="max-h-28 min-h-[2.25rem] flex-1 resize-none rounded-2xl border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30 disabled:bg-gray-50"
+          className="max-h-28 min-h-[2.25rem] flex-1 resize-none rounded-2xl border border-gray-300 px-3 py-2 text-sm focus:border-[#2f6fd6] focus:outline-none focus:ring-2 focus:ring-[#2f6fd6]/30 disabled:bg-gray-50"
         />
         {text.trim() ? (
           <button
@@ -152,7 +152,7 @@ export default function Composer({ chat, locale }: { chat: SupportChatController
             onClick={submit}
             disabled={!canSend}
             aria-label={t("send")}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-600 text-white hover:bg-teal-700 disabled:opacity-40"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#143087] text-white hover:bg-[#0f2468] disabled:opacity-40"
           >
             <Send className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
           </button>

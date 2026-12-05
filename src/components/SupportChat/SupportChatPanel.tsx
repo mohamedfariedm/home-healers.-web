@@ -196,7 +196,7 @@ export default function SupportChatPanel({ chat, locale }: { chat: SupportChatCo
         expanded ? "sm:w-[560px] sm:h-[calc(100dvh-2rem)]" : "sm:w-[380px]"
       }`}
     >
-      <header className="flex items-center gap-2 bg-teal-600 px-3 py-3 text-white pt-[max(0.75rem,env(safe-area-inset-top))]">
+      <header className="flex items-center gap-2 bg-[linear-gradient(135deg,#62a0f6_0%,#2f6fd6_55%,#143087_100%)] px-3 py-3 text-white pt-[max(0.75rem,env(safe-area-inset-top))]">
         {showBack && (
           <button type="button" onClick={onBack} aria-label={t("back")} className="rounded-full p-1.5 hover:bg-white/15">
             <ArrowLeft className="h-5 w-5 rtl:-scale-x-100" aria-hidden />
@@ -204,7 +204,7 @@ export default function SupportChatPanel({ chat, locale }: { chat: SupportChatCo
         )}
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-sm font-semibold">{t("title")}</h2>
-          <p className="truncate text-xs text-teal-100">{subtitle}</p>
+          <p className="truncate text-xs text-[#dbe6ff]">{subtitle}</p>
         </div>
         <div className="relative flex items-center gap-0.5">
           {state.actor && view === "chat" && (
@@ -285,7 +285,7 @@ export default function SupportChatPanel({ chat, locale }: { chat: SupportChatCo
                   <button type="button" onClick={() => void chat.openArchive(item)} className="flex w-full flex-col gap-1 px-4 py-3 text-start hover:bg-white">
                     <span className="flex items-center justify-between gap-2">
                       <span className="text-sm font-medium text-gray-900">{t("ticketNo", { number: item.number })}</span>
-                      <span className={`rounded-full px-2 py-0.5 text-[11px] ${item.status === "open" ? "bg-teal-100 text-teal-800" : "bg-gray-200 text-gray-700"}`}>
+                      <span className={`rounded-full px-2 py-0.5 text-[11px] ${item.status === "open" ? "bg-[#eaf1fe] text-[#143087]" : "bg-gray-200 text-gray-700"}`}>
                         {item.status === "open" ? t("statusOpen") : t("statusClosed")}
                       </span>
                     </span>
@@ -313,7 +313,7 @@ export default function SupportChatPanel({ chat, locale }: { chat: SupportChatCo
                 type="button"
                 onClick={() => void chat.startNewChat()}
                 disabled={state.busy}
-                className="w-full rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-60"
+                className="w-full rounded-lg bg-[#143087] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0f2468] disabled:opacity-60"
               >
                 {t("startNew")}
               </button>
