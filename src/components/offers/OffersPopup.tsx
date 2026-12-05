@@ -508,6 +508,7 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
           ) : null}
         </div>
 
+
         <div className="space-y-3 bg-gray-50 px-5 py-5">
           {success ? (
             <div className="py-6 text-center">
