@@ -1,6 +1,6 @@
 import { cache } from "react";
 import ClientAPI from "@/app/api/api";
-import { slimBlogForHome } from "@/lib/public-payload";
+import { filterPublishedBlogs, slimBlogForHome } from "@/lib/public-payload";
 import { getCategorySlug, getServiceSlug, unwrapClientData } from "@/lib/slugs";
 
 export const getCachedHomeData = cache((locale: string) =>
@@ -41,14 +41,15 @@ export const getCachedBlogs = cache(async (locale: string) => {
   }
   return {
     ...res,
-    data: res.data.map(slimBlogForHome),
+    data: filterPublishedBlogs(res.data).map(slimBlogForHome),
   };
 });
 
 export const getCachedHomeBlogs = cache(async (locale: string) => {
+  // Fetch extra so that after dropping future-dated blogs we still have 4.
   const res = await ClientAPI.getAllBlogs(locale, {
     show_home: true,
-    limit: 4,
+    limit: 20,
     page: 1,
   });
   if (!res?.data) {
@@ -56,7 +57,7 @@ export const getCachedHomeBlogs = cache(async (locale: string) => {
   }
   return {
     ...res,
-    data: res.data.map(slimBlogForHome),
+    data: filterPublishedBlogs(res.data).slice(0, 4).map(slimBlogForHome),
   };
 });
 

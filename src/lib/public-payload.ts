@@ -102,6 +102,20 @@ export function slimHomeSection(section: any, maxPosts = 8) {
   };
 }
 
+/** True when the blog date is today or earlier (unparsable dates are kept). */
+export function isPublishedBlog(blog: any, now: Date = new Date()) {
+  if (!blog?.date) return true;
+  const time = new Date(blog.date).getTime();
+  if (Number.isNaN(time)) return true;
+  const endOfToday = new Date(now);
+  endOfToday.setHours(23, 59, 59, 999);
+  return time <= endOfToday.getTime();
+}
+
+export function filterPublishedBlogs<T>(blogs: T[] | undefined | null): T[] {
+  return (blogs ?? []).filter((blog) => isPublishedBlog(blog));
+}
+
 export function slimBlogForHome(blog: any) {
   return {
     id: blog.id,

@@ -10,6 +10,7 @@ import "swiper/css/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import ClientAPI from "@/app/api/api";
+import { filterPublishedBlogs } from "@/lib/public-payload";
 import { ArrowLeft } from "lucide-react";
 import { parseCmsHtml } from "@/lib/parse-cms-html";
 import FaqAnswer from "@/components/ui/FaqAnswer";
@@ -97,7 +98,7 @@ export default function LandingSlider({
               page: 1,
               limit: 24,
             });
-            fetchedData = blogsData?.data || [];
+            fetchedData = filterPublishedBlogs(blogsData?.data);
             if (selectedIds.length > 0) {
               fetchedData = fetchedData.filter((item: any) =>
                 selectedIds.includes(item.id)
