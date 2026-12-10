@@ -4,6 +4,7 @@ import { flushSync } from "react-dom";
 import Image from "next/image";
 import { Search, ArrowRight, Upload, X } from "lucide-react";
 import { toast } from "sonner";
+import { sortSaudiFirst } from "@/lib/saudi-nationality";
 import { useTranslation } from "react-i18next";
 import type { BookingData, Category, Service, Location } from "@/types/booking";
 import { useRouter } from "next/navigation";
@@ -102,12 +103,12 @@ export default function Step1SpecialtySelection({
     item.status === 1 ||
     item.status == null;
 
-  const nationalityOptions: { id: number; name: string }[] = normalizeList(
-    nationalitiesData,
-  ).map((n: any) => ({
-    id: n.id,
-    name: localizedName(n.name, locale) || (typeof n.name === "string" ? n.name : ""),
-  }));
+  const nationalityOptions: { id: number; name: string }[] = sortSaudiFirst(
+    normalizeList(nationalitiesData).map((n: any) => ({
+      id: n.id,
+      name: localizedName(n.name, locale) || (typeof n.name === "string" ? n.name : ""),
+    })),
+  );
 
   const geoLabel = (item: any) =>
     localizedName(item?.name, locale) ||

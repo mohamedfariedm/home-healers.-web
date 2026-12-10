@@ -2,6 +2,7 @@
 
 import type React from "react"
 import { useState } from "react"
+import { sortSaudiFirst } from "@/lib/saudi-nationality"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -95,7 +96,7 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
   const locale = "ar"
   
   // Safe-guard for nationalityOptions
-  const safeNationalityOptions = Array.isArray(nationalityOptions) ? nationalityOptions : [];
+  const safeNationalityOptions = Array.isArray(nationalityOptions) ? sortSaudiFirst(nationalityOptions) : [];
 
   const updateFormData = (field: keyof FormData | "name.en" | "name.ar", value: string | File[] | number[] | number) => {
     if (field === "name.en" || field === "name.ar") {

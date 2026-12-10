@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import { toast } from "sonner";
+import { sortSaudiFirst } from "@/lib/saudi-nationality";
 import type { Patient } from "@/types/booking";
 
 interface AddPatientModalProps {
@@ -47,7 +48,7 @@ export default function AddPatientModal({
   const nationalityChoices =
     nationalityOptions.length > 0
       ? nationalityOptions
-      : fallbackNationalities.map((name, index) => ({ id: index + 1, name }));
+      : sortSaudiFirst(fallbackNationalities.map((name, index) => ({ id: index + 1, name })));
 
   const bloodTypes = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 

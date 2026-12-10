@@ -41,6 +41,7 @@ import {
 } from "@/lib/tamara";
 import {
   resolveNationalityId,
+  sortSaudiFirst,
 } from "@/lib/saudi-nationality";
 import { GTM_EVENTS, trackEvent } from "@/lib/gtm";
 import {
@@ -659,7 +660,7 @@ export default function BookingFlow({
   const nationalityOptions: { id: number; name: string }[] = Array.isArray(
     nationalitiesData?.data
   )
-    ? nationalitiesData.data
+    ? sortSaudiFirst(nationalitiesData.data)
     : [];
 
   const getPatientNationalityContext = () => {

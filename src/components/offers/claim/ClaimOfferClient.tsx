@@ -71,7 +71,7 @@ import {
 } from "@/lib/tamara";
 import { applyReservationPricingFromApi } from "@/lib/reservation-pricing";
 import { GTM_EVENTS, trackEvent } from "@/lib/gtm";
-import { resolveNationalityId } from "@/lib/saudi-nationality";
+import { resolveNationalityId, sortSaudiFirst } from "@/lib/saudi-nationality";
 import type { BookingData, Category, Doctor, Location, Patient } from "@/types/booking";
 
 type Phase = "form" | "payment" | "done";
@@ -140,15 +140,17 @@ function normalizeNationalities(
   raw: unknown,
   locale: string,
 ): { id: number; name: string }[] {
-  return normalizeList(raw)
-    .map((item) => {
-      const record = item as { id?: number; name?: unknown };
-      return {
-        id: Number(record.id),
-        name: localizedName(record.name, locale),
-      };
-    })
-    .filter((item) => item.id && item.name);
+  return sortSaudiFirst(
+    normalizeList(raw)
+      .map((item) => {
+        const record = item as { id?: number; name?: unknown };
+        return {
+          id: Number(record.id),
+          name: localizedName(record.name, locale),
+        };
+      })
+      .filter((item) => item.id && item.name),
+  );
 }
 
 export default function ClaimOfferClient({

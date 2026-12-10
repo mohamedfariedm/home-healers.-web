@@ -82,7 +82,7 @@ import {
 } from "@/lib/tamara";
 import { applyReservationPricingFromApi } from "@/lib/reservation-pricing";
 import { GTM_EVENTS, trackEvent } from "@/lib/gtm";
-import { resolveNationalityId } from "@/lib/saudi-nationality";
+import { resolveNationalityId, sortSaudiFirst } from "@/lib/saudi-nationality";
 import type { BookingData, Location, Patient } from "@/types/booking";
 import type { OfferDetails } from "@/types/offers";
 
@@ -158,15 +158,17 @@ function normalizeNationalities(
     : Array.isArray((raw as { data?: unknown })?.data)
       ? ((raw as { data: unknown[] }).data)
       : [];
-  return list
-    .map((item) => {
-      const record = item as { id?: number; name?: unknown };
-      return {
-        id: Number(record.id),
-        name: localizedName(record.name, locale),
-      };
-    })
-    .filter((item) => item.id && item.name);
+  return sortSaudiFirst(
+    list
+      .map((item) => {
+        const record = item as { id?: number; name?: unknown };
+        return {
+          id: Number(record.id),
+          name: localizedName(record.name, locale),
+        };
+      })
+      .filter((item) => item.id && item.name),
+  );
 }
 
 export default function OfferBookingClient({

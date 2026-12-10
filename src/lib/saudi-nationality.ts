@@ -58,3 +58,10 @@ export function calculateNationalityFee(
   if (isSaudiNationality(nationalityId, nationalityName, nationalities)) return 0;
   return Math.round(subTotal * NATIONALITY_FEE_RATE);
 }
+
+/** Returns a copy of the list with Saudi Arabia first; other items keep their order. */
+export function sortSaudiFirst<T extends { name?: unknown }>(list: T[]): T[] {
+  const isSaudi = (item: T) =>
+    typeof item?.name === "string" && nameLooksSaudi(item.name);
+  return [...list.filter(isSaudi), ...list.filter((item) => !isSaudi(item))];
+}
