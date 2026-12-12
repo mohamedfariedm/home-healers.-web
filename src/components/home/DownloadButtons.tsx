@@ -1,24 +1,21 @@
 import React from "react";
 
-const APP_STORE_URL =
-  "https://apps.apple.com/sa/app/home-healers/id123456789";
-const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.homehealers.app";
+import type { AppLinks } from "@/lib/app-links";
 
-const DownloadButtons = ({ locale }: { locale: string }) => {
+const DownloadButtons = ({ locale, links }: { locale: string; links: AppLinks }) => {
   return (
     <div className="flex flex-col sm:flex-row gap-4 items-center justify-start w-full mt-6">
       <DownloadButton
         locale={locale}
         store="App Store"
         icon="/assets/images/homepage/download-app-store.svg"
-        href={APP_STORE_URL}
+        href={links.ios}
       />
       <DownloadButton
         locale={locale}
         store="Google Play"
         icon="/assets/images/homepage/download-google-play.svg"
-        href={PLAY_STORE_URL}
+        href={links.android}
       />
     </div>
   );

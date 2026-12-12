@@ -2,8 +2,9 @@
 import AppHeader from "./AppHeader";
 import AppRating from "./AppRating";
 import DownloadButtons from "./DownloadButtons";
+import type { AppLinks } from "@/lib/app-links";
 
-function DownloadApp({ section, locale }: { section: any; locale: string }) {
+function DownloadApp({ section, locale, links }: { section: any; locale: string; links: AppLinks }) {
 
   const post = section?.Posts?.[0];
 
@@ -15,7 +16,7 @@ function DownloadApp({ section, locale }: { section: any; locale: string }) {
           <div className="relative z-10 flex flex-col items-start gap-8">
             <AppHeader title={section?.title} description={post?.description} />
             <AppRating locale={locale} />
-            <DownloadButtons locale={locale} />
+            <DownloadButtons locale={locale} links={links} />
           </div>
         </div>
 

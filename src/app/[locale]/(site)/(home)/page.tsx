@@ -7,6 +7,7 @@ import { getHeroImageUrls } from "@/lib/image-url";
 import { createMetadata } from "@/lib/seo";
 import { createBreadcrumbSchema, renderJsonLd } from "@/lib/seo/structured-data";
 import { getCategories, getHomeData, getSettings } from "@/lib/cached-api";
+import { resolveAppLinks } from "@/lib/app-links";
 import { slimBanner, slimCategoryCard, slimHomeSection } from "@/lib/public-payload";
 
 
@@ -54,7 +55,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         section={slimHomeSection(section(1), 1)}
       />
       <BeCloser locale={locale} section={slimHomeSection(section(3), 6)} />
-      <DownloadApp section={slimHomeSection(section(4), 1)} locale={locale} />
+      <DownloadApp section={slimHomeSection(section(4), 1)} locale={locale} links={resolveAppLinks(settings)} />
       <Suspense fallback={null}>
         <DeferredOffers locale={locale} />
       </Suspense>

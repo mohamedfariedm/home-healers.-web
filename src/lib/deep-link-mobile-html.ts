@@ -1,7 +1,7 @@
 const PLAY_STORE =
   "https://play.google.com/store/apps/details?id=com.home.healers.app";
 const APP_STORE =
-  "https://apps.apple.com/sa/app/home-healers/id123456789";
+  "https://apps.apple.com/us/app/home-healers/id6756982513";
 
 import { DEEP_LINK_ROUTE_NAMES } from "./deep-link";
 

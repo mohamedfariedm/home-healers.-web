@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import CertificationSection from "./CertificationSection";
+import { resolveAppLinks } from "@/lib/app-links";
 import {
   Twitter,
   Facebook,
@@ -153,8 +154,7 @@ function Footer({ locale = "ar", section, settings }: FooterProps) {
   // Extract dynamic content from settings
   const settingsData = settings?.data?.[0]?.setting;
   const socialMedia = settingsData?.social || {};
-  const iosLink = settingsData?.ios_link;
-  const androidLink = settingsData?.android_link;
+  const { ios: iosLink, android: androidLink } = resolveAppLinks(settings);
   const businessInfo = settingsData?.business_info || {};
 
   // Get business info with fallbacks
@@ -451,8 +451,7 @@ function Footer({ locale = "ar", section, settings }: FooterProps) {
                   {/* Google Play Button */}
                   <a
                     href={
-                      androidLink ||
-                      "https://play.google.com/store/apps/details?id=com.homehealers.app"
+                      androidLink
                     }
                     target="_blank"
                     rel="noopener noreferrer"
@@ -476,8 +475,7 @@ function Footer({ locale = "ar", section, settings }: FooterProps) {
                   {/* App Store Button */}
                   <a
                     href={
-                      iosLink ||
-                      "https://apps.apple.com/sa/app/home-healers/id123456789"
+                      iosLink
                     }
                     target="_blank"
                     rel="noopener noreferrer"

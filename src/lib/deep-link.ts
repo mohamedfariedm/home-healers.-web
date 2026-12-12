@@ -17,7 +17,7 @@ export const APP_SCHEME = "homehealers";
 export const DEFAULT_PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.home.healers.app";
 export const DEFAULT_APP_STORE_URL =
-  "https://apps.apple.com/sa/app/home-healers/id123456789";
+  "https://apps.apple.com/us/app/home-healers/id6756982513";
 
 const ROUTE_QUERY_KEYS: Record<DeepLinkRoute, string | null> = {
   doctor: "doctorId",
