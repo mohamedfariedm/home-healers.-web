@@ -17,7 +17,7 @@ export const getOfferBySlug = cache((locale: string, slug: string) => ClientAPI.
  * limit and would be re-downloaded on every render. We skip the fetch cache for those calls and cache the
  * already-slimmed result instead (a few kB) with unstable_cache.
  */
-const slimBlogsCached = (locale: string, params: { page: number; limit: number; show_in_home_page?: 0 | 1 }, take?: number) =>
+const slimBlogsCached = (locale: string, params: { page: number; limit: number; show_in_home_page?: 0 | 1 }, take?: number, revalidate = 300) =>
   unstable_cache(
     async () => {
       const res = await ClientAPI.getAllBlogs(locale, params, { noCache: true });
@@ -27,12 +27,14 @@ const slimBlogsCached = (locale: string, params: { page: number; limit: number; 
       return { ...res, data: take ? items.slice(0, take) : items, catalog: (res.data as any[]).map(slimBlogForHome) };
     },
     ["blogs", locale, String(params.limit), String(params.page), String(params.show_in_home_page ?? "")],
-    { revalidate: 300, tags: ["blogs"] },
+    { revalidate, tags: ["blogs"] },
   )();
 
 export const getBlogs = cache((locale: string) => slimBlogsCached(locale, { page: 1, limit: 100 }));
-export const getHomeBlogs = cache((locale: string) => // The backend ignores `show_home`; the filter that works is `show_in_home_page=1` (flagged posts can be far down the full list).
-  slimBlogsCached(locale, { page: 1, limit: 8, show_in_home_page: 1 }, 4));
+// Home section = every post flagged "show on home page" (no cap). The backend ignores `show_home`; the filter that
+// works is `show_in_home_page=1`. Short cache (60s) so CMS flag changes show up quickly.
+export const getHomeBlogs = cache((locale: string) =>
+  slimBlogsCached(locale, { page: 1, limit: 100, show_in_home_page: 1 }, undefined, 60));
 
 export const getAboutUs = cache((locale: string) => ClientAPI.getAboutUs(locale));
 export const getDoctors = cache((locale: string) => ClientAPI.getDoctors(locale));

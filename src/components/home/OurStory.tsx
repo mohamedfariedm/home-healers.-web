@@ -10,6 +10,7 @@ import {
   getNewsTitle,
 } from "@/lib/slugs";
 import { getLocalizedImageUrl } from "@/lib/image-url";
+import { selectHomeBlogs } from "@/lib/home-blogs";
 
 export default function OurStory({
   locale,
@@ -21,7 +22,7 @@ export default function OurStory({
 
   const formatDate = (dateString: string) => formatApiDate(dateString, locale);
 
-  const visibleArticles = data?.filter((article) => article.show_in_home_page);
+  const visibleArticles = selectHomeBlogs(data);
 
   const featuredArticle = visibleArticles?.[0];
   const otherArticles = visibleArticles?.slice(1);

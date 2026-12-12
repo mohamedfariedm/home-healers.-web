@@ -4,6 +4,7 @@ import ClientReviewsSection from "./ClientReviewsSection";
 import ReservationReviewsSection from "./ReservationReviewsSection";
 import OffersTeaserRail from "@/components/offers/OffersTeaserRail";
 import { getHomeBlogs } from "@/lib/cached-api";
+import { selectHomeBlogs } from "@/lib/home-blogs";
 import {
   slimBlogForHome,
   slimClientReview,
@@ -13,10 +14,8 @@ import {
 
 export async function DeferredOurStory({ locale }: { locale: string }) {
   const blogData = await getHomeBlogs(locale).catch(() => null);
-  const posts = (blogData?.data || [])
-    .filter((item: { show_in_home_page?: boolean }) => item.show_in_home_page)
-    .slice(0, 4)
-    .map(slimBlogForHome);
+  // Only flagged posts, any count; no flagged posts => no section.
+  const posts = selectHomeBlogs(blogData?.data).map(slimBlogForHome);
   if (!posts.length) return null;
   return <OurStory data={posts} locale={locale} />;
 }
