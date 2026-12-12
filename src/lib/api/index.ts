@@ -34,7 +34,7 @@ const ClientAPI = {
     fetchData("client/reviews", l, { params, tags: ["reviews"] }),
   getNews: (l: string, params?: { show_in_homepage?: boolean }) => fetchData("client/news", l, { params, tags: ["blogs"] }),
   getNewsItem: (id: string | number, l: string) => fetchData(`client/news/${id}`, l, { tags: ["blogs"] }),
-  getAllBlogs: (l: string, params?: { page?: number; limit?: number; type?: string; show_home?: boolean }, opts?: { noCache?: boolean }) =>
+  getAllBlogs: (l: string, params?: { page?: number; limit?: number; type?: string; show_home?: boolean; show_in_home_page?: 0 | 1 }, opts?: { noCache?: boolean }) =>
     fetchData("client/news", l, { params, tags: ["blogs"], noCache: opts?.noCache }),
   getSingleBlog: (slug: string, l: string) => fetchData(`client/news-slug/${enc(slug)}`, l, { tags: ["blogs"] }),
   getLandingPageBySlug: (slug: string, l: string) => fetchData(`client/landing-pages/${slug}`, l, { tags: ["landing"] }),
