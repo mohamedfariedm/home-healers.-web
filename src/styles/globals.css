@@ -584,3 +584,40 @@ html {
 .category-prose :where(.ql-align-justify) {
   text-align: justify;
 }
+
+/* ---------- v2 motion primitives (replace framer-motion; zero JS) ---------- */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+/* Progressive enhancement: browsers without scroll-driven animations simply show the content. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slide-in-rtl { from { transform: translateX(-100%) } to { transform: none } }
+@keyframes slide-in-ltr { from { transform: translateX(100%) } to { transform: none } }
+
+/* Download-app section: same motion as the old site (shapes slide from the left, phone rises, stars pulse). */
+@keyframes slide-x-in { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes slide-y-in { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes star-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-x { animation: slide-x-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .reveal-y { animation: slide-y-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}

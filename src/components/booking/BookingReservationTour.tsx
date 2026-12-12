@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "@/lib/i18n/client";
 import { X, ChevronRight, ChevronLeft, Compass, Sparkles } from "lucide-react";
 import { markBookingTourCompleted } from "@/lib/booking-tour-storage";
 

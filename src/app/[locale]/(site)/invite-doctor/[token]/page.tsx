@@ -1,0 +1,33 @@
+import { getTranslations as initTranslations } from "@/lib/i18n";
+import { createNoIndexMetadata } from "@/lib/seo";
+import InviteDoctorHandler from "./_components/invite-doctor-handler";
+
+
+type Props = {
+  params: { locale: string; token: string };
+};
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; token: string }> }) {
+  const { locale, token } = await params;
+  const { t } = await initTranslations(locale, ["invite-doctor"]);
+
+  return createNoIndexMetadata(locale, `/invite-doctor/${token}`, {
+    title: t("meta.title"),
+    description: t("meta.description"),
+  });
+}
+
+async function InviteDoctorPage({ params }: { params: Promise<{ locale: string; token: string }> }) {
+  const { locale, token } = await params;
+  const { t } = await initTranslations(locale, ["common"]);
+
+  return (
+    <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white py-8 sm:py-12 px-4">
+      <div className="max-w-2xl mx-auto">
+        <InviteDoctorHandler token={token} locale={locale} />
+      </div>
+    </main>
+  );
+}
+
+export default InviteDoctorPage;

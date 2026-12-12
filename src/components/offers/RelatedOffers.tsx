@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import ClientAPI from "@/app/api/api";
+import { useTranslation } from "@/lib/i18n/client";
+import ClientAPI from "@/lib/api";
 import type { OfferCard as OfferCardType } from "@/types/offers";
 import { offerDisplayImage, offerHref, offerBookHref, formatOfferPrice } from "@/lib/offers";
 import Image from "next/image";

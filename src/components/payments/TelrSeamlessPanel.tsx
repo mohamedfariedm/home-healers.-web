@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CreditCard, Loader2, ShieldCheck } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "@/lib/i18n/client";
 import { toast } from "sonner";
-import ClientAPI from "@/app/api/api";
+import ClientAPI from "@/lib/api";
 import {
   Dialog,
   DialogContent,

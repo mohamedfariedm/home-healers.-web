@@ -1,7 +1,7 @@
 "use client";
+import Portal from "@/components/Portal";
 
 import React from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
   MapPin,
@@ -93,22 +93,10 @@ const DoctorModal: React.FC<DoctorModalProps> = ({
   };
 
   return (
-    <AnimatePresence>
+    <>
       {isOpen && (
-        <motion.div
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[1500] p-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-        >
-          <motion.div
-            className="max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
-            onClick={(e) => e.stopPropagation()}
-          >
+        <Portal><div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[1500] p-4" onClick={onClose}>
+          <div className="max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
             {/* Header */}
             <div className="relative bg-gradient-to-r from-[#62a0f6] to-[#4f8ae8] p-4 text-white sm:p-6">
               <button
@@ -304,26 +292,18 @@ const DoctorModal: React.FC<DoctorModalProps> = ({
               {/* Action Buttons */}
               <div className="sticky bottom-0 border-t bg-white p-4 sm:p-6">
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <motion.a
-                    href={`${locale === "ar" ? "" : "/en"}/booking?doctorId=${
+                  <a href={`${locale === "ar" ? "" : "/en"}/booking?doctorId=${
                       doctor.id
-                    }`}
-                    data-gtm-event="booking_click"
-                    data-gtm-location="doctor_modal"
-                    data-gtm-label={doctor.name}
-                    className="flex-1 rounded-xl bg-gradient-to-r from-[#62a0f6] to-[#4f8ae8] px-6 py-3 text-center font-semibold text-white shadow-lg transition-all duration-300 hover:shadow-xl sm:py-4"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
+                    }`} data-gtm-event="booking_click" data-gtm-location="doctor_modal" data-gtm-label={doctor.name} className="flex-1 rounded-xl bg-gradient-to-r from-[#62a0f6] to-[#4f8ae8] px-6 py-3 text-center font-semibold text-white shadow-lg transition-all duration-300 hover:shadow-xl sm:py-4 transition-transform duration-300 hover:scale-[1.03]">
                     {translations.bookAppointment}
-                  </motion.a>
+                  </a>
                 </div>
               </div>
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div></Portal>
       )}
-    </AnimatePresence>
+    </>
   );
 };
 

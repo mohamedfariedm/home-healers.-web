@@ -2,10 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "@/lib/i18n/client";
 import { toast } from "sonner";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import ClientAPI from "@/app/api/api";
+import ClientAPI from "@/lib/api";
 import type { Category } from "@/types/booking";
 import type {
   OfferCard as OfferCardType,

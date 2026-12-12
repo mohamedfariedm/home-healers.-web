@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "@/lib/i18n/client";
 import type { Category } from "@/types/booking";
 import type { OffersListQuery } from "@/types/offers";
 import { localizedName, toNumber } from "@/lib/offers";

@@ -11,8 +11,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea"
 import { Progress } from "@/components/ui/progress"
 import { ChevronLeft, ChevronRight, Upload, User, Briefcase, GraduationCap, FileText, MapPin, CheckCircle } from "lucide-react"
-import { useTranslation } from "react-i18next"
-import ClientAPI from "@/app/api/api"
+import { useTranslation } from "@/lib/i18n/client"
+import ClientAPI from "@/lib/api"
 import { GTM_EVENTS, trackEvent } from "@/lib/gtm"
 import { toast } from "sonner"
 

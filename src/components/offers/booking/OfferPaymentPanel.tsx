@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Banknote, CreditCard, Loader2 } from "lucide-react";
-import { useTranslation } from "react-i18next";
-import ClientAPI from "@/app/api/api";
+import { useTranslation } from "@/lib/i18n/client";
+import ClientAPI from "@/lib/api";
 import AcceptedCardBrands from "@/components/payments/AcceptedCardBrands";
 import TamaraLogo from "@/components/payments/TamaraLogo";
 import TabbyLogo from "@/components/payments/TabbyLogo";

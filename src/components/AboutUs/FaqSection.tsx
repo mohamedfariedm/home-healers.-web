@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { motion } from "framer-motion";
 import { AlertCircle, Search, Filter } from 'lucide-react';
 import type { FaqItem as FaqItemType, FaqSectionData, ContactInfo } from "@/types/faq";
 import { faqTranslations, type FaqTranslations } from "@/translations/faq";
@@ -9,7 +8,7 @@ import { formatFaqData, parseSubtitle } from "@/utils/faq-helpers";
 import { getPlainTextFromHtml } from "@/lib/parse-cms-html";
 import FaqItem from "./faq-item";
 import ContactCard from "./contact-card";
-import { formatWhatsAppNumber, WHATSAPP_DEFAULT_MESSAGE } from "@/constants/whatsapp";
+import { formatWhatsAppNumber, WHATSAPP_DEFAULT_MESSAGE } from "@/lib/whatsapp";
 
 interface FaqSectionProps {
   data?: FaqSectionData;
@@ -128,23 +127,11 @@ const FaqSection: React.FC<FaqSectionProps> = ({
     <section className="mx-auto mt-12 w-full max-w-screen-xl overflow-x-hidden px-4 py-6 sm:mt-16 sm:py-8 lg:mt-24">
       <div className="flex flex-col items-center gap-10 sm:gap-14 lg:gap-16">
         {/* Header Section */}
-          <motion.div
-            className="max-w-4xl text-center"
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45 }}
-          >
+          <div className="max-w-4xl text-center reveal">
             {/* Section Badge */}
-            <motion.div
-              className="mb-4 inline-block rounded-full bg-[#62a0f6] bg-opacity-10 px-4 py-2 text-sm font-semibold text-[#62a0f6]"
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.1 }}
-            >
+            <div className="mb-4 inline-block rounded-full bg-[#62a0f6] bg-opacity-10 px-4 py-2 text-sm font-semibold text-[#62a0f6] reveal">
               {data?.title || translations.sectionTitle}
-            </motion.div>
+            </div>
 
             {/* Main Title */}
             <h2 className="mb-4 text-[22px] font-bold leading-tight text-[#1e1e1e] sm:mb-6 sm:text-3xl">
@@ -152,13 +139,7 @@ const FaqSection: React.FC<FaqSectionProps> = ({
             {subtitleParts.highlight && (
               <span className="text-[#62a0f6] relative">
                 {subtitleParts.highlight}
-                <motion.div
-                  className="absolute -bottom-2 left-0 right-0 h-1 bg-[#62a0f6] opacity-30"
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, delay: 0.5 }}
-                />
+                <div className="absolute -bottom-2 left-0 right-0 h-1 bg-[#62a0f6] opacity-30 reveal" />
               </span>
             )}
             {subtitleParts.after && <span> {subtitleParts.after}</span>}
@@ -170,17 +151,11 @@ const FaqSection: React.FC<FaqSectionProps> = ({
               {data.Posts[0].description}
             </p>
           )}
-        </motion.div>
+        </div>
 
         {/* Search Bar */}
         {showSearch && (
-          <motion.div
-            className="w-full max-w-2xl"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
+          <div className="w-full max-w-2xl reveal">
             <div className="relative">
               <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#62a0f6] w-5 h-5" />
               <input
@@ -192,7 +167,7 @@ const FaqSection: React.FC<FaqSectionProps> = ({
                 dir={isRTL ? "rtl" : "ltr"}
               />
             </div>
-          </motion.div>
+          </div>
         )}
 
         {/* Main Content */}
@@ -211,12 +186,7 @@ const FaqSection: React.FC<FaqSectionProps> = ({
           {/* FAQ Items */}
           <div className="w-full xl:w-2/3">
             {formattedFaqs.length === 0 ? (
-              <motion.div
-                className="text-center py-16"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.5 }}
-              >
+              <div className="text-center py-16 reveal">
                 <div className="text-[#4a5568] text-lg mb-4">
                   {searchTerm ? `No results found for "${searchTerm}"` : translations.noQuestions}
                 </div>
@@ -228,7 +198,7 @@ const FaqSection: React.FC<FaqSectionProps> = ({
                     Clear search
                   </button>
                 )}
-              </motion.div>
+              </div>
             ) : (
               <div className="flex flex-col gap-4">
                 {formattedFaqs.map((item, index) => (

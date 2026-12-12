@@ -1,10 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
-import ClientAPI from "@/app/api/api";
+import ClientAPI from "@/lib/api";
 import { GTM_EVENTS, trackEvent } from "@/lib/gtm";
 
 interface LandingFormProps {
@@ -206,14 +205,7 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
 
     if (fieldType === "textarea") {
       return (
-        <motion.div
-          key={fieldId}
-          className="space-y-2"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: index * 0.1 }}
-        >
+        <div key={fieldId} className="space-y-2 reveal">
           <label
             htmlFor={fieldId}
             className="block text-start text-sm font-semibold text-[#1e1e1e] mb-2"
@@ -230,21 +222,14 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
             placeholder={placeholder}
             required={isRequired}
           />
-        </motion.div>
+        </div>
       );
     }
 
     // Special handling for phone fields
     if (isPhoneField) {
       return (
-        <motion.div
-          key={fieldId}
-          className="space-y-2"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: index * 0.1 }}
-        >
+        <div key={fieldId} className="space-y-2 reveal">
           <label
             htmlFor={fieldId}
             className="block text-start text-sm font-semibold text-[#1e1e1e] mb-2"
@@ -272,19 +257,12 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
               required={isRequired}
             />
           </div>
-        </motion.div>
+        </div>
       );
     }
 
     return (
-      <motion.div
-        key={fieldId}
-        className="space-y-2"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: index * 0.1 }}
-      >
+      <div key={fieldId} className="space-y-2 reveal">
         <label
           htmlFor={fieldId}
           className="block text-start text-sm font-semibold text-[#1e1e1e] mb-2"
@@ -302,7 +280,7 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
           placeholder={placeholder}
           required={isRequired}
         />
-      </motion.div>
+      </div>
     );
   };
 
@@ -314,36 +292,18 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
       ref={ref}
       className="w-full max-w-[1280px] mx-auto py-16 px-4 xl:px-0"
     >
-      <motion.div
-        className="flex flex-col lg:flex-row gap-14 items-start w-full"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-      >
+      <div className="flex flex-col lg:flex-row gap-14 items-start w-full reveal">
         {/* Form Container with Image Inside */}
-        <motion.div
-          className={`flex flex-col ${image ? "lg:flex-row" : ""} gap-8 bg-gradient-to-br from-white via-gray-50/50 to-white rounded-3xl border-2 border-gray-200/50 shadow-2xl backdrop-blur-sm p-6 md:p-12 relative overflow-hidden ${
+        <div className={`flex flex-col ${image ? "lg:flex-row" : ""} gap-8 bg-gradient-to-br from-white via-gray-50/50 to-white rounded-3xl border-2 border-gray-200/50 shadow-2xl backdrop-blur-sm p-6 md:p-12 relative overflow-hidden ${
             showContactInfo && !image ? "lg:w-1/2" : "w-full"
-          }`}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
+          } reveal`}>
           {/* Decorative background elements */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#143087]/5 to-transparent rounded-full blur-3xl -z-0" />
           <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-[#62a0f6]/5 to-transparent rounded-full blur-3xl -z-0" />
           
           {/* Image Section - Inside the form container */}
           {image && (
-            <motion.div
-              className="w-full lg:w-2/5 flex-shrink-0 relative z-10"
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            >
+            <div className="w-full lg:w-2/5 flex-shrink-0 relative z-10 reveal">
               <div className="relative w-full h-[400px] lg:h-full min-h-[500px] rounded-2xl overflow-hidden shadow-xl group">
                 {/* Beautiful gradient overlay with animation */}
                 <div className="absolute inset-0 bg-gradient-to-br from-[#143087]/20 via-[#62a0f6]/10 to-transparent z-10 group-hover:from-[#143087]/30 transition-all duration-500" />
@@ -372,7 +332,7 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
                 <div className="absolute top-4 right-4 w-20 h-20 bg-white/20 rounded-full blur-xl z-20" />
                 <div className="absolute bottom-4 left-4 w-32 h-32 bg-[#62a0f6]/20 rounded-full blur-2xl z-20" />
               </div>
-            </motion.div>
+            </div>
           )}
 
           {/* Form Content Section */}
@@ -380,13 +340,7 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
             image ? "lg:w-3/5" : "w-full"
           }`}>
             {(title || content) && (
-              <motion.div
-                className="text-center w-full"
-                initial={{ opacity: 0, y: -20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-              >
+              <div className="text-center w-full reveal">
                 {title && (
                   <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-[#1e1e1e] to-[#143087] bg-clip-text text-transparent mb-3">
                     {title}
@@ -395,7 +349,7 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
                 {content && (
                   <p className="text-base text-gray-600 leading-relaxed">{content}</p>
                 )}
-              </motion.div>
+              </div>
             )}
 
             <form
@@ -405,31 +359,21 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
               {formFields.map((field: any, index: number) => renderField(field, index))}
 
               {submitStatus.type && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className={`p-5 rounded-xl border-2 shadow-lg ${
+                <div className={`p-5 rounded-xl border-2 shadow-lg ${
                     submitStatus.type === "success"
                       ? "bg-gradient-to-r from-green-50 to-emerald-50 text-green-800 border-green-300"
                       : "bg-gradient-to-r from-red-50 to-rose-50 text-red-800 border-red-300"
-                  }`}
-                >
+                  } reveal`}>
                   <div className="flex items-center gap-3">
                     <div className={`w-2 h-2 rounded-full ${
                       submitStatus.type === "success" ? "bg-green-500" : "bg-red-500"
                     } animate-pulse`} />
                     <span className="font-medium">{submitStatus.message}</span>
                   </div>
-                </motion.div>
+                </div>
               )}
 
-              <motion.button
-                type="submit"
-                disabled={isSubmitting}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="w-full bg-gradient-to-r from-[#143087] to-[#0f245f] hover:from-[#0f245f] hover:to-[#143087] text-white py-4 rounded-xl flex justify-center items-center gap-3 shadow-xl hover:shadow-2xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed font-semibold text-lg relative overflow-hidden group"
-              >
+              <button type="submit" disabled={isSubmitting} className="w-full bg-gradient-to-r from-[#143087] to-[#0f245f] hover:from-[#0f245f] hover:to-[#143087] text-white py-4 rounded-xl flex justify-center items-center gap-3 shadow-xl hover:shadow-2xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed font-semibold text-lg relative overflow-hidden group transition-transform duration-300 hover:scale-[1.03]">
                 <span className="relative z-10 flex items-center gap-3">
                   {isSubmitting
                     ? locale === "ar"
@@ -440,22 +384,16 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
                 </span>
                 {/* Shine effect */}
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-              </motion.button>
+              </button>
             </form>
           </div>
-        </motion.div>
+        </div>
 
         {/* Contact Info - Only show if we have business info */}
         {showContactInfo && (
-          <motion.div
-            className={`flex flex-col gap-8 w-full ${
+          <div className={`flex flex-col gap-8 w-full ${
               image ? "lg:w-2/5 lg:max-w-[538px]" : "lg:w-1/2 lg:max-w-[538px]"
-            }`}
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
+            } reveal`}>
             {[
               businessAddress && {
                 icon: "/assets/images/shared/contact/contact-icon-address.svg",
@@ -475,18 +413,7 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
             ]
               .filter(Boolean)
               .map(({ icon, title, description }: any, i: number) => (
-                <motion.div
-                  key={i}
-                  className="flex gap-4 items-center bg-gradient-to-br from-[#143087] via-[#1a3fa0] to-[#0f245f] rounded-2xl p-6 lg:p-8 text-white cursor-pointer shadow-xl hover:shadow-2xl relative overflow-hidden group"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                  whileHover={{
-                    scale: 1.03,
-                    boxShadow: "0 12px 30px rgba(20, 48, 135, 0.4)",
-                  }}
-                >
+                <div key={i} className="flex gap-4 items-center bg-gradient-to-br from-[#143087] via-[#1a3fa0] to-[#0f245f] rounded-2xl p-6 lg:p-8 text-white cursor-pointer shadow-xl hover:shadow-2xl relative overflow-hidden group reveal transition-transform duration-300 hover:scale-[1.03]">
                   {/* Animated background gradient */}
                   <div className="absolute inset-0 bg-gradient-to-r from-[#62a0f6]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   
@@ -510,11 +437,11 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
                   
                   {/* Decorative corner element */}
                   <div className="absolute top-0 right-0 w-20 h-20 bg-white/5 rounded-bl-full" />
-                </motion.div>
+                </div>
               ))}
-          </motion.div>
+          </div>
         )}
-      </motion.div>
+      </div>
     </section>
   );
 }

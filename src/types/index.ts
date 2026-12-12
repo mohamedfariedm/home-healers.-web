@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 export interface SearchParams {
   [key: string]: string | string[] | undefined;
 }

@@ -13,7 +13,7 @@ import {
   Star,
 } from "lucide-react";
 import { arSA, enUS } from "react-day-picker/locale";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "@/lib/i18n/client";
 import type { Location } from "@/types/booking";
 import {
   NOTE_TAGS,

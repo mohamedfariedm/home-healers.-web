@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "@/lib/i18n/client";
 import { FiCheck, FiCopy } from "react-icons/fi";
 import { toast } from "sonner";
 function CopyToClipboard({

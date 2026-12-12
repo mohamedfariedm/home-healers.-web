@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { useLocalStorage } from "@/Hooks/use-local-storage";
 import { useRouter } from "next/navigation";
 import type { BookingData } from "@/types/booking";
-import ClientAPI from "@/app/api/api";
+import ClientAPI from "@/lib/api";
 import { extractTelrRedirectUrl } from "@/lib/payment-api";
 import {
   clearPendingPayment,
@@ -31,7 +31,7 @@ import {
   startTabbyHostedRedirect,
   verifyTelrReturnOutcome,
 } from "@/lib/telr-seamless";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "@/lib/i18n/client";
 
 type PaymentFailProps = {
   orderRef?: string;

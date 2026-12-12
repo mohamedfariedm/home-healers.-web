@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import type { Category } from "@/types/booking";
 import { categoryHrefFrom, getActiveServices } from "@/lib/slugs";
 import { toSecureMediaUrl } from "@/lib/image-url";
@@ -29,13 +28,7 @@ const CategoriesGrid = ({
       className={`grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4 ${className}`}
     >
       {categories.map((category, idx) => (
-        <motion.div
-          key={category.id}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: idx * 0.06 }}
-          viewport={{ once: true, amount: 0.2 }}
-        >
+        <div className="reveal" key={category.id}>
           <Link
             href={categoryHrefFrom(locale, category)}
             data-gtm-event="category_click"
@@ -69,7 +62,7 @@ const CategoriesGrid = ({
               </p>
             </div>
           </Link>
-        </motion.div>
+        </div>
       ))}
     </div>
   );

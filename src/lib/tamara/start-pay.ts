@@ -1,4 +1,4 @@
-import ClientAPI from "@/app/api/api";
+import ClientAPI from "@/lib/api";
 import {
   getPersistedPendingPayment,
   persistPendingPayment,

@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { MapPin, Clock } from "lucide-react";
 import type { Doctor } from "@/types/doctors";
 import { getDoctorImage, getExperienceText, getDoctorRating } from "@/utils/doctor-helpers";
@@ -29,27 +28,12 @@ const DoctorCard: React.FC<DoctorCardProps> = ({
   const cityName = getDoctorCityName(doctor, locale);
 
   return (
-    <motion.div
-      className="relative mx-auto h-[440px] w-full max-w-sm cursor-pointer group sm:h-[500px] lg:h-[520px]"
-      initial={{ opacity: 0, y: simplifyMotion ? 12 : 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: simplifyMotion ? 0.4 : 0.55, ease: "easeOut" }}
-      whileHover={simplifyMotion ? undefined : { scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      role="button"
-      tabIndex={0}
-      data-gtm-event="doctor_profile_click"
-      data-gtm-location="about_doctors"
-      data-gtm-label={doctor.name}
-      onClick={onClick}
-      onKeyDown={(e) => {
+    <div className="relative mx-auto h-[440px] w-full max-w-sm cursor-pointer group sm:h-[500px] lg:h-[520px] reveal transition-transform duration-300 hover:scale-[1.03]" role="button" tabIndex={0} data-gtm-event="doctor_profile_click" data-gtm-location="about_doctors" data-gtm-label={doctor.name} onClick={onClick} onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           onClick();
         }
-      }}
-    >
+      }}>
       {/* Doctor Image */}
       <div className="absolute top-0 left-1/2 z-10 h-[300px] w-[85%] -translate-x-1/2 sm:h-[360px] lg:h-[400px]">
         <div
@@ -122,7 +106,7 @@ const DoctorCard: React.FC<DoctorCardProps> = ({
           </span>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

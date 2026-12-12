@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -32,7 +31,6 @@ const getImageUrl = (section: any): string | null => {
 
 export default function LandingHero({ section, locale }: LandingHeroProps) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: false, margin: "-100px" });
 
   const title = section.title?.[locale] || "";
   const content = section.content?.[locale] || "";
@@ -52,40 +50,19 @@ export default function LandingHero({ section, locale }: LandingHeroProps) {
       className="w-full xl:max-w-[1280px] relative mx-auto pb-8 px-4 lg:px-0"
     >
       <div className={`flex relative ${image ? "flex-col-reverse xl:flex-row" : "flex-col"} gap-10 items-center`}>
-        <motion.div
-          className={`relative w-full ${image ? "xl:w-1/2" : "xl:w-full max-w-4xl"} flex flex-col gap-8 justify-center`}
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <motion.div
-            className="text-[#1e1e1e] text-2xl sm:text-3xl lg:text-4xl font-semibold leading-snug text-start relative z-10"
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ delay: 0.3 }}
-          >
+        <div className={`relative w-full ${image ? "xl:w-1/2" : "xl:w-full max-w-4xl"} flex flex-col gap-8 justify-center reveal`}>
+          <div className="text-[#1e1e1e] text-2xl sm:text-3xl lg:text-4xl font-semibold leading-snug text-start relative z-10 reveal">
             {title}
-          </motion.div>
+          </div>
 
           {content && (
-            <motion.div
-              className="text-[#1e1e1e] text-base sm:text-lg leading-relaxed text-start"
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ delay: 0.4 }}
-            >
+            <div className="text-[#1e1e1e] text-base sm:text-lg leading-relaxed text-start reveal">
               {content}
-            </motion.div>
+            </div>
           )}
 
           {buttons.length > 0 && (
-            <motion.div
-              className="flex flex-col sm:flex-row gap-4 items-center relative z-10"
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ delay: 0.5 }}
-            >
+            <div className="flex flex-col sm:flex-row gap-4 items-center relative z-10 reveal">
               {buttons.map((button: any, idx: number) => {
                 const buttonText = button.text?.[locale] || "";
                 let buttonLink = button.link || "#";
@@ -104,35 +81,25 @@ export default function LandingHero({ section, locale }: LandingHeroProps) {
                     rel={openInNewTab ? "noopener noreferrer" : undefined}
                     className="rounded-md"
                   >
-                    <motion.div
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      className={`flex items-center gap-3 px-5 py-3 rounded-2xl w-fit transition z-10 relative ${
+                    <div className={`flex items-center gap-3 px-5 py-3 rounded-2xl w-fit transition z-10 relative ${
                         isPrimary
                           ? "bg-[#143087] hover:bg-[#0f245f] text-white"
                           : "bg-transparent border-2 border-[#143087] text-[#143087] hover:bg-[#143087] hover:text-white"
-                      }`}
-                    >
+                      } transition-transform duration-300 hover:scale-[1.03]`}>
                       <span className="text-base sm:text-lg font-medium">
                         {buttonText}
                       </span>
                       <ArrowLeft className="w-6 h-6" />
-                    </motion.div>
+                    </div>
                   </Link>
                 );
               })}
-            </motion.div>
+            </div>
           )}
-        </motion.div>
+        </div>
 
         {image ? (
-          <motion.div
-            className="w-full xl:w-1/2 relative z-10 flex justify-center xl:justify-end"
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-          >
+          <div className="w-full xl:w-1/2 relative z-10 flex justify-center xl:justify-end reveal">
             <div 
               className="w-full max-w-[727px] h-[400px] sm:h-[500px] lg:h-[624px] relative bg-gray-100 rounded-lg overflow-hidden"
               style={{ minHeight: "400px" }}
@@ -152,7 +119,7 @@ export default function LandingHero({ section, locale }: LandingHeroProps) {
                 }}
               />
             </div>
-          </motion.div>
+          </div>
         ) : null}
       </div>
     </div>

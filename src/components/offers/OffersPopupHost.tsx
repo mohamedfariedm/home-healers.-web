@@ -1,4 +1,4 @@
-import { getCachedSettings } from "@/lib/cached-api";
+import { getSettings } from "@/lib/cached-api";
 import { extractOfferPopups } from "@/types/offer-popup";
 import OffersPopup from "./OffersPopup";
 
@@ -7,7 +7,7 @@ export default async function OffersPopupHost({
 }: {
   locale: string;
 }) {
-  const settings = await getCachedSettings(locale);
+  const settings = await getSettings(locale);
   const popups = extractOfferPopups(settings);
 
   if (!popups.length) return null;

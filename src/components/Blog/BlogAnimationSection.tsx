@@ -1,8 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import React, { useMemo, useState } from "react";
-import { ShowMore } from "../Animations/ShowMore";
+import { ShowMore } from "@/components/ShowMore";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { getLocalizedImageUrl } from "@/lib/image-url";
@@ -96,13 +95,7 @@ const BlogAnimationSection = ({
 
   return (
     <>
-      <motion.div
-        className="mx-auto max-w-screen-xl px-4 py-10 sm:px-6 sm:py-16"
-        initial="hidden"
-        animate="visible"
-        variants={containerVariants}
-        dir={isRTL ? "rtl" : "ltr"}
-      >
+      <div className="mx-auto max-w-screen-xl px-4 py-10 sm:px-6 sm:py-16 reveal" dir={isRTL ? "rtl" : "ltr"}>
         <div
           className={`grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 xl:grid-cols-3 xl:gap-10 ${
             isRTL ? "text-right" : "text-left"
@@ -120,14 +113,7 @@ const BlogAnimationSection = ({
                 key={card.id}
                 className="min-w-0 rounded-[24px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#62a0f6]"
               >
-                <motion.div
-                  className="relative mx-auto flex h-full w-full max-w-[400px] flex-col overflow-hidden rounded-[24px] border border-[#d7e4f8] bg-white shadow-[0_10px_30px_rgba(20,48,135,0.08)]"
-                  variants={cardVariants}
-                  initial="hidden"
-                  animate="visible"
-                  whileHover="hover"
-                  whileTap="tap"
-                >
+                <div className="relative mx-auto flex h-full w-full max-w-[400px] flex-col overflow-hidden rounded-[24px] border border-[#d7e4f8] bg-white shadow-[0_10px_30px_rgba(20,48,135,0.08)] reveal transition-transform duration-300 hover:scale-[1.03]">
                   <div
                     className="mx-3 mt-3 aspect-[4/3] rounded-[20px] bg-cover bg-center bg-no-repeat sm:mx-4 sm:mt-4"
                     style={{
@@ -153,37 +139,24 @@ const BlogAnimationSection = ({
                   </div>
 
                   <ShowMore locale={locale} />
-                </motion.div>
+                </div>
               </Link>
             );
           })}
         </div>
-      </motion.div>
+      </div>
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <motion.div
-          className="mt-8 mb-10 flex w-full justify-center px-4 sm:mt-12"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          dir={isRTL ? "rtl" : "ltr"}
-        >
+        <div className="mt-8 mb-10 flex w-full justify-center px-4 sm:mt-12 reveal" dir={isRTL ? "rtl" : "ltr"}>
           <div className="flex max-w-full flex-wrap items-center justify-center gap-3 select-none sm:gap-6">
-            <motion.button
-              onClick={goPrev}
-              disabled={activePage === 1}
-              aria-label={t.prev}
-              aria-disabled={activePage === 1}
-              className="p-2 rounded-full text-[#143087] disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 transition-transform"
-              type="button"
-            >
+            <button onClick={goPrev} disabled={activePage === 1} aria-label={t.prev} aria-disabled={activePage === 1} className="p-2 rounded-full text-[#143087] disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 transition-transform" type="button">
               {isRTL ? (
                 <ChevronRight size={28} strokeWidth={2} />
               ) : (
                 <ChevronLeft size={28} strokeWidth={2} />
               )}
-            </motion.button>
+            </button>
 
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
               {Array.from({ length: totalPages }, (_, i) => i + 1).map(
@@ -201,19 +174,9 @@ const BlogAnimationSection = ({
 
                   if (withinWindow) {
                     return (
-                      <motion.button
-                        key={page}
-                        onClick={() => setActivePage(page)}
-                        aria-current={isActive ? "page" : undefined}
-                        variants={pageVariants}
-                        initial="initial"
-                        animate={isActive ? "active" : "initial"}
-                        whileHover={!isActive ? "hover" : undefined}
-                        className="text-xs font-medium cursor-pointer"
-                        type="button"
-                      >
+                      <button key={page} onClick={() => setActivePage(page)} aria-current={isActive ? "page" : undefined} className="text-xs font-medium cursor-pointer reveal transition-transform duration-300 hover:scale-[1.03]" type="button">
                         {formatPage(page)}
-                      </motion.button>
+                      </button>
                     );
                   }
                   if (showEllipsisBefore || showEllipsisAfter) {
@@ -231,22 +194,15 @@ const BlogAnimationSection = ({
               )}
             </div>
 
-            <motion.button
-              onClick={goNext}
-              disabled={activePage === totalPages}
-              aria-label={t.next}
-              aria-disabled={activePage === totalPages}
-              className="p-2 rounded-full text-[#143087] disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 transition-transform"
-              type="button"
-            >
+            <button onClick={goNext} disabled={activePage === totalPages} aria-label={t.next} aria-disabled={activePage === totalPages} className="p-2 rounded-full text-[#143087] disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 transition-transform" type="button">
               {isRTL ? (
                 <ChevronLeft size={28} strokeWidth={2} />
               ) : (
                 <ChevronRight size={28} strokeWidth={2} />
               )}
-            </motion.button>
+            </button>
           </div>
-        </motion.div>
+        </div>
       )}
     </>
   );

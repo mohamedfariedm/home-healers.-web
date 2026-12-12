@@ -3,11 +3,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "@/lib/i18n/client";
 import { toast } from "sonner";
 import { ArrowLeft, CheckCircle, Loader2, Tag } from "lucide-react";
-import ClientAPI from "@/app/api/api";
-import LocationPickerModal from "@/app/[locale]/(SharedLayout)/booking/_components/modals/location-picker-modal";
+import ClientAPI from "@/lib/api";
+import LocationPickerModal from "@/app/[locale]/(site)/booking/_components/modals/location-picker-modal";
 import OfferBookingForm, {
   type OfferGuestForm,
 } from "@/components/offers/booking/OfferBookingForm";

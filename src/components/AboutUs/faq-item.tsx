@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Minus, HelpCircle } from 'lucide-react';
 import type { FaqTranslations } from "@/translations/faq";
 import FaqAnswer from "@/components/ui/FaqAnswer";
@@ -28,13 +27,7 @@ const FaqItem: React.FC<FaqItemProps> = ({
   const shouldTruncate = getPlainTextFromHtml(answer).length > 200;
 
   return (
-    <motion.div
-      className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#f8faff] to-[#e8eaf3] shadow-sm transition-shadow duration-300 hover:shadow-md"
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.25) }}
-    >
+    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#f8faff] to-[#e8eaf3] shadow-sm transition-shadow duration-300 hover:shadow-md reveal">
       <button
         className="w-full p-4 text-left focus:outline-none focus:ring-2 focus:ring-[#62a0f6] focus:ring-inset sm:p-6"
         onClick={onToggle}
@@ -57,17 +50,9 @@ const FaqItem: React.FC<FaqItemProps> = ({
             </h3>
             
             {/* Answer */}
-            <AnimatePresence>
+            
               {isOpen && (
-                <motion.div
-                  id={`faq-answer-${index}`}
-                  className="mt-4"
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
-                  style={{ overflow: "hidden" }}
-                >
+                <div id={`faq-answer-${index}`} className="mt-4 reveal" style={{ overflow: "hidden" }}>
                   <div className="text-[#4a5568] leading-relaxed">
                     <FaqAnswer
                       html={answer}
@@ -87,28 +72,24 @@ const FaqItem: React.FC<FaqItemProps> = ({
                       </button>
                     )}
                   </div>
-                </motion.div>
+                </div>
               )}
-            </AnimatePresence>
+            
           </div>
 
           {/* Toggle Icon */}
           <div className="flex-shrink-0">
-            <motion.div
-              className="w-8 h-8 bg-[#143087] rounded-full flex items-center justify-center"
-              animate={{ rotate: isOpen ? 180 : 0 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-            >
+            <div className="w-8 h-8 bg-[#143087] rounded-full flex items-center justify-center">
               {isOpen ? (
                 <Minus className="w-4 h-4 text-white" />
               ) : (
                 <Plus className="w-4 h-4 text-white" />
               )}
-            </motion.div>
+            </div>
           </div>
         </div>
       </button>
-    </motion.div>
+    </div>
   );
 };
 

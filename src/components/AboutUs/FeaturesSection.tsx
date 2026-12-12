@@ -2,33 +2,21 @@
 
 import React from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import { useIsMobile } from "@/Hooks/use-mobile";
 import { toSecureMediaUrl } from "@/lib/image-url";
 
 interface FeatureCardProps {
   icon: string;
   title: string;
   description: string;
-  simplifyMotion: boolean;
 }
 
 const FeatureCard: React.FC<FeatureCardProps> = ({
   icon,
   title,
   description,
-  simplifyMotion,
 }) => {
   return (
-    <motion.div
-      className="flex min-w-0 cursor-pointer items-start gap-4 sm:items-center sm:gap-6"
-      initial={{ opacity: 0, y: simplifyMotion ? 12 : 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: simplifyMotion ? 0.4 : 0.55, ease: "easeOut" }}
-      whileHover={simplifyMotion ? undefined : { scale: 1.03 }}
-      whileTap={{ scale: 0.98 }}
-    >
+    <div className="flex min-w-0 cursor-pointer items-start gap-4 sm:items-center sm:gap-6 reveal transition-transform duration-300 hover:scale-[1.03]">
       <div className="flex h-[84px] w-[68px] shrink-0 items-center justify-center rounded-[5px] bg-[#62A0F6] px-3 py-5 sm:h-[120px] sm:w-[96px] sm:px-[20px] sm:py-[32px]">
         <div className="relative h-10 w-10 sm:h-[52.5px] sm:w-[52.5px]">
           <Image
@@ -49,14 +37,11 @@ const FeatureCard: React.FC<FeatureCardProps> = ({
           {description}
         </span>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
 const FeaturesSection = ({ data, locale }: { data: any; locale: string }) => {
-  const isMobile = useIsMobile();
-  const prefersReducedMotion = useReducedMotion();
-  const simplifyMotion = isMobile || !!prefersReducedMotion;
 
   const features = (data?.Posts || [])
     .filter((post: any) => post.id !== 12)
@@ -102,7 +87,6 @@ const FeaturesSection = ({ data, locale }: { data: any; locale: string }) => {
             icon={feature.icon}
             title={feature.title}
             description={feature.description}
-            simplifyMotion={simplifyMotion}
           />
         ))}
       </div>

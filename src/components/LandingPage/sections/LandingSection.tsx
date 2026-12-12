@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -47,24 +46,12 @@ export default function LandingSection({
       ref={ref}
       className="w-full max-w-7xl mx-auto py-16 px-4 lg:px-0"
     >
-      <motion.div
-        className={`flex flex-col gap-8 items-center ${
+      <div className={`flex flex-col gap-8 items-center ${
           image ? "lg:flex-row lg:items-center lg:gap-12" : ""
-        }`}
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-50px" }}
-        transition={{ duration: 0.8 }}
-      >
+        } reveal`}>
         {/* Image Section - Left or Top */}
         {image && typeof image === "string" && image.trim() !== "" && (
-          <motion.div
-            className={`w-full ${image ? "lg:w-1/2" : ""} relative`}
-            initial={{ opacity: 0, x: image ? -40 : 0, y: image ? 0 : 40 }}
-            whileInView={{ opacity: 1, x: 0, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
+          <div className={`w-full ${image ? "lg:w-1/2" : ""} relative reveal`}>
             <div className="w-full h-[400px] lg:h-[500px] relative rounded-lg overflow-hidden bg-gray-100">
               {!imageError ? (
                 <Image
@@ -90,7 +77,7 @@ export default function LandingSection({
                 />
               )}
             </div>
-          </motion.div>
+          </div>
         )}
 
         {/* Content Section - Right or Bottom */}
@@ -127,27 +114,23 @@ export default function LandingSection({
                     rel={openInNewTab ? "noopener noreferrer" : undefined}
                     className="rounded-md"
                   >
-                    <motion.div
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      className={`flex items-center gap-3 px-5 py-3 rounded-2xl w-fit transition ${
+                    <div className={`flex items-center gap-3 px-5 py-3 rounded-2xl w-fit transition ${
                         isPrimary
                           ? "bg-[#143087] hover:bg-[#0f245f] text-white"
                           : "bg-transparent border-2 border-[#143087] text-[#143087] hover:bg-[#143087] hover:text-white"
-                      }`}
-                    >
+                      } transition-transform duration-300 hover:scale-[1.03]`}>
                       <span className="text-base sm:text-lg font-medium">
                         {buttonText}
                       </span>
                       <ArrowLeft className="w-6 h-6" />
-                    </motion.div>
+                    </div>
                   </Link>
                 );
               })}
             </div>
           )}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

@@ -27,7 +27,7 @@ import {
   tamaraResultPath,
 } from "@/lib/tamara";
 import { pollTelrReturnOutcome } from "@/lib/telr-seamless";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "@/lib/i18n/client";
 
 type PaymentSuccessProps = {
   orderRef?: string;

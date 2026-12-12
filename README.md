@@ -1,37 +1,38 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Home Healers website v2
 
-## Getting Started
+Next.js 15 (App Router, **server-rendered on demand**), React 19, TypeScript, Tailwind 3. Same design, routes and API contract as the previous site.
 
-First, run the development server:
-
+## Run
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # fill in values (never commit .env.local)
+npm ci
+npm run dev                  # development
+npm run build && npm start   # production (what the server must run)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment
+| Var | Purpose |
+|---|---|
+| `NEXT_PUBLIC_API_URL` | Backend API base, e.g. `https://backend.home-healers.com/api` |
+| `NEXT_PUBLIC_WEBSITE_URL` | Canonical site origin |
+| `NEXT_PUBLIC_GOOGLE_MAP_API_KEY` | Booking location picker + contact map |
+| `NEXT_PUBLIC_GTM_ID` / `_GA_ID` / `_CLARITY_ID` | Optional overrides (defaults match the old site) |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How it is fast
+- Pages are SSR; backend data is cached with `fetch` `revalidate` + tags, and oversized list payloads are slimmed then cached with `unstable_cache` (`src/lib/cached-api.ts`).
+- Middleware does **no network calls** (`src/middleware.ts`, `src/lib/routing.ts`).
+- No i18next / framer-motion / swiper in the browser; translations are per-route JSON via `src/lib/i18n`.
+- Heavy libs load on demand only: receipt PDF, invoice PDF (`html2canvas`/`jspdf`), maps, chat realtime, confetti.
+- Assets: `npm run images` converts fake-SVG rasters to WebP and runs SVGO; `scripts/sync-assets.sh` copies referenced assets from the legacy `public/`.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Cut-over checklist
+1. Set env vars on the host; deploy with the included `nixpacks.toml` (builds, then `next start`; health check `/api/health`).
+2. Smoke test: `/`, `/en`, `/booking`, `/offers`, `/blog`, `/robots.txt`, `/sitemap.xml`, one 410 (`/services`).
+3. Run a **sandbox** booking per payment method (card/Telr, Tabby, Tamara, cash) before switching traffic.
+4. Compare Search Console coverage after the switch; keep the old deployment available for rollback (DNS/proxy switch only).
+5. Rotate the secrets that were committed in the old repo (server password in `config`, `AUTH_SECRET`, Maps key).
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
-"# home-healers.-web" 
+## Known behaviour changes (intentional)
+- Missing blog/offer/category pages return 404 (page-level) instead of 410 from middleware. Pattern-based 410s (retired roots, numeric category ids) are unchanged.
+- Contact form now submits to `client/contact-messages/send`. Doctor-apply surfaces real API failures.
+- Invoice page title uses real strings (the old one printed a raw translation key).

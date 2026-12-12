@@ -35,6 +35,8 @@ Home Healers connects patients with licensed specialists for physical therapy, r
 - [Sitemap](${SITE_URL}/sitemap.xml)
 `;
 
+export const dynamic = "force-static";
+
 export function GET() {
   return new Response(LLMS_TXT, {
     status: 200,

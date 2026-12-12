@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "@/lib/i18n/client";
 import { toast } from "sonner";
 import { CheckCircle, Loader2 } from "lucide-react";
-import ClientAPI from "@/app/api/api";
+import ClientAPI from "@/lib/api";
 import OfferPaymentPanel from "@/components/offers/booking/OfferPaymentPanel";
 import { isClientApiError } from "@/lib/client-api-error";
 import {

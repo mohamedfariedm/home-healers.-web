@@ -1,19 +1,18 @@
+# Production build: compile once, run `next start` (the old config ran `yarn dev` in production).
 [phases.setup]
-nixPkgs = ["nodejs", "yarn"]
+nixPkgs = ["nodejs_22"]
 
 [phases.install]
-cmds = ["yarn install --frozen-lockfile"]
+cmds = ["npm ci"]
 
 [phases.build]
-# Skip build in dev mode
-cmds = []
+cmds = ["npm run build"]
 
 [start]
-cmd = "yarn dev -p 3000 -H 0.0.0.0"
+cmd = "npm run start -- -p ${PORT:-3000} -H 0.0.0.0"
 
 [healthcheck]
-# You can change path to /api/health if you add a route
-path = "/"
+path = "/api/health"
 port = 3000
 interval = 30
 timeout = 15

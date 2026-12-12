@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "@/lib/i18n/client";
 import type { OfferCard as OfferCardType } from "@/types/offers";
 import {
   offerBookHref,

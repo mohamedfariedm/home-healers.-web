@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { X } from "lucide-react";
-import ClientAPI from "@/app/api/api";
+import ClientAPI from "@/lib/api";
 import { isClientApiError } from "@/lib/client-api-error";
 import {
   matchCouponInList,

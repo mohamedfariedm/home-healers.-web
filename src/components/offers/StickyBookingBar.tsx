@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "@/lib/i18n/client";
 import { formatOfferPrice } from "@/lib/offers";
 import { cn } from "@/lib/utils";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { Gift, Loader2 } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "@/lib/i18n/client";
 import { formatOfferPrice } from "@/lib/offers";
 
 type FreeSessionPanelProps = {

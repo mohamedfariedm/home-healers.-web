@@ -1,10 +1,5 @@
-"use client";
-
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
-import type { Swiper as SwiperType } from "swiper";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
+import { getTranslations } from "@/lib/i18n";
+import ScrollCarousel from "@/components/ScrollCarousel";
 import type { OfferCard as OfferCardType } from "@/types/offers";
 import { localePath, OFFERS_WEBSITE_BASE_PATH } from "@/lib/offers";
 import OfferCard from "./OfferCard";
@@ -15,14 +10,12 @@ type OffersTeaserRailProps = {
   serverTime?: string;
 };
 
-export default function OffersTeaserRail({
+export default async function OffersTeaserRail({
   offers,
   locale,
   serverTime,
 }: OffersTeaserRailProps) {
-  const { t } = useTranslation("offers");
-  const [activeDot, setActiveDot] = useState(0);
-  const [swiper, setSwiper] = useState<SwiperType | null>(null);
+  const { t } = await getTranslations(locale, ["offers"]);
   if (!offers.length) return null;
 
   const items = offers.slice(0, 8);
@@ -50,48 +43,13 @@ export default function OffersTeaserRail({
       </div>
 
       <div className="md:hidden">
-        <Swiper
-          key={locale}
-          dir={locale === "ar" ? "rtl" : "ltr"}
-          spaceBetween={16}
-          slidesPerView={1.15}
-          onSwiper={setSwiper}
-          onSlideChange={(instance) => setActiveDot(instance.realIndex)}
-          breakpoints={{
-            480: { slidesPerView: 1.25, spaceBetween: 16 },
-            640: { slidesPerView: 1.6, spaceBetween: 18 },
-          }}
-          className="offers-teaser-swiper !overflow-visible"
-        >
+        <ScrollCarousel perView="[--spv:1.15] min-[480px]:[--spv:1.25] sm:[--spv:1.6]" gap={16} autoplayMs={0} dotsVariant="pill" label={t("title")}>
           {items.map((offer, index) => (
-            <SwiperSlide key={offer.id} className="!h-auto">
-              <div className="h-full pb-2 pt-3">
-                <OfferCard
-                  offer={offer}
-                  locale={locale}
-                  serverTime={serverTime}
-                  priority={index < 2}
-                  headingLevel="h3"
-                  compact
-                />
-              </div>
-            </SwiperSlide>
+            <div key={offer.id} className="h-full pb-2 pt-3">
+              <OfferCard offer={offer} locale={locale} serverTime={serverTime} priority={index < 2} headingLevel="h3" compact />
+            </div>
           ))}
-        </Swiper>
-        <div className="mt-5 flex justify-center gap-2" role="tablist">
-          {items.map((offer, index) => (
-            <button
-              key={offer.id}
-              type="button"
-              aria-label={`${index + 1}`}
-              aria-current={index === activeDot}
-              onClick={() => swiper?.slideTo(index)}
-              className={`h-2.5 rounded-full transition-all duration-300 ${
-                index === activeDot ? "w-6 bg-primary" : "w-2.5 bg-gray-300"
-              }`}
-            />
-          ))}
-        </div>
+        </ScrollCarousel>
       </div>
 
       <div className="hidden gap-4 pt-3 md:grid md:grid-cols-2 lg:grid-cols-4">

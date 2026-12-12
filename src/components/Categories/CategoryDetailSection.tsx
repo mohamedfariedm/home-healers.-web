@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowLeft, ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { isRichTextEmpty, localePath } from "@/lib/offers";
@@ -43,12 +42,7 @@ const CategoryDetailSection = ({
     "/assets/images/homehellers/Injury.svg";
 
   return (
-    <motion.div
-      className="mx-auto mb-16 mt-8 flex max-w-screen-xl flex-col gap-10 px-4 sm:mt-12"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
+    <div className="mx-auto mb-16 mt-8 flex max-w-screen-xl flex-col gap-10 px-4 sm:mt-12 reveal">
       <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-start">
         <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-3xl bg-[#eff6fe] ring-1 ring-[#d7e7fb]">
           <img src={image} alt={category.name} className="h-14 w-14 object-contain" />
@@ -108,12 +102,7 @@ const CategoryDetailSection = ({
                 : "";
 
               return (
-                <motion.div
-                  key={service.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: idx * 0.05 }}
-                >
+                <div className="reveal" key={service.id}>
                   <Link
                     href={href}
                     className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-[#e6eef8] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#62a0f6] hover:shadow-[0_18px_40px_rgba(20,48,135,0.12)]"
@@ -153,7 +142,7 @@ const CategoryDetailSection = ({
                       )}
                     </div>
                   </Link>
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -178,7 +167,7 @@ const CategoryDetailSection = ({
           <ArrowLeft className="w-4 h-4" />
         </Link>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

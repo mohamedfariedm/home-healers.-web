@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
 
@@ -33,10 +32,6 @@ export default function LandingBanner({
   locale,
 }: LandingBannerProps) {
   const bannerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(bannerRef, {
-    once: false,
-    amount: 0.3,
-  });
 
   const title = section.title?.[locale] || "";
   const content = section.content?.[locale] || "";
@@ -49,9 +44,7 @@ export default function LandingBanner({
 
   return (
     <div ref={bannerRef} className="w-full max-w-7xl mx-auto px-4 lg:px-0">
-      <motion.div
-        className="w-full h-[300px] my-14 rounded-[24px] overflow-hidden bg-center bg-cover relative flex items-center justify-center"
-        style={
+      <div className="w-full h-[300px] my-14 rounded-[24px] overflow-hidden bg-center bg-cover relative flex items-center justify-center reveal" style={
           image && typeof image === "string"
             ? {
                 backgroundImage: `url(${image})`,
@@ -59,17 +52,7 @@ export default function LandingBanner({
             : {
                 backgroundColor: "#143087",
               }
-        }
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        variants={bannerVariants}
-        transition={{
-          type: "spring",
-          stiffness: 50,
-          damping: 25,
-          delay: 0.3,
-        }}
-      >
+        }>
         {/* Overlay for better text readability */}
         <div className="absolute inset-0 bg-black/30" />
         
@@ -86,7 +69,7 @@ export default function LandingBanner({
             </p>
           )}
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

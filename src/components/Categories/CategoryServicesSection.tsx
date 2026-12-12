@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo } from "react";
-import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { parseCmsHtml } from "@/lib/parse-cms-html";
@@ -54,12 +53,7 @@ const CategoryServicesSection = ({
   const activeSlug = getServiceSlug(activeService, locale);
 
   return (
-    <motion.div
-      className="mx-auto mt-8 flex max-w-screen-xl flex-col gap-8 px-4 sm:mt-12"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
+    <div className="mx-auto mt-8 flex max-w-screen-xl flex-col gap-8 px-4 sm:mt-12 reveal">
       <div className="flex flex-col items-center gap-4 text-center">
         <div className="w-24 h-24 bg-[#eff6fe] rounded-full flex items-center justify-center overflow-hidden">
           <img
@@ -182,7 +176,7 @@ const CategoryServicesSection = ({
             : "No services in this category yet."}
         </p>
       )}
-    </motion.div>
+    </div>
   );
 };
 

@@ -1,11 +1,11 @@
 "use client";
 
 import { MessagesSquare, Phone } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import { WhatsAppIcon as FaWhatsapp } from "@/components/icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import SupportChatProvider, { useSupportChatContext } from "@/components/SupportChat/SupportChatProvider";
-import { buildWhatsAppUrl, formatWhatsAppNumber } from "@/constants/whatsapp";
+import { buildWhatsAppUrl, formatWhatsAppNumber } from "@/lib/whatsapp";
 import { GTM_EVENTS } from "@/lib/gtm";
 
 interface FloatingContactProps {

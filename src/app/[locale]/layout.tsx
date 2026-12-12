@@ -1,128 +1,63 @@
-import { i18nRouterConfig } from "@/i18nRouterConfig";
-import { dir } from "i18next";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Alexandria } from "next/font/google";
 import { notFound } from "next/navigation";
-import GlobalProvider from "../../Providers";
-import "../../styles/globals.css";
-import { Alexandria } from 'next/font/google';
+import "@/styles/globals.css";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
-import {
-  createOrganizationSchema,
-  createWebsiteSchema,
-  defaultOrganizationData,
-  renderJsonLd,
-} from "@/lib/structured-data";
+import { dirOf, isLocale } from "@/lib/i18n";
 import { htmlLang } from "@/lib/seo";
+import { createOrganizationSchema, createWebsiteSchema, defaultOrganizationData, renderJsonLd } from "@/lib/seo/structured-data";
 
 const alexandria = Alexandria({
-  subsets: ['arabic', 'latin'],
-  display: 'swap',
-  variable: '--font-alexandria',
-  preload: true,
+  subsets: ["arabic", "latin"],
+  display: "swap",
+  variable: "--font-alexandria",
   adjustFontFallback: true,
 });
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_WEBSITE_URL || "https://home-healers.com";
+const SITE_URL = process.env.NEXT_PUBLIC_WEBSITE_URL || "https://home-healers.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: "Home Healers",
-    template: "%s",
-  },
-  description:
-    "Home Healers — in-home physiotherapy and medical rehabilitation services in Saudi Arabia",
+  title: { default: "Home Healers", template: "%s" },
+  description: "Home Healers — in-home physiotherapy and medical rehabilitation services in Saudi Arabia",
   applicationName: "Home Healers",
   authors: [{ name: "Home Healers", url: SITE_URL }],
   creator: "Home Healers",
   publisher: "Home Healers",
   category: "healthcare",
-  icons: {
-    icon: "/assets/images/favicon.ico",
-    shortcut: "/assets/images/favicon.ico",
-    apple: "/assets/images/favicon.ico",
-  },
-  openGraph: {
-    type: "website",
-    siteName: "Home Healers",
-    locale: "ar_SA",
-    alternateLocale: ["en_SA"],
-  },
-  twitter: {
-    card: "summary_large_image",
-  },
+  icons: { icon: "/assets/images/favicon.ico", shortcut: "/assets/images/favicon.ico", apple: "/assets/images/favicon.ico" },
+  openGraph: { type: "website", siteName: "Home Healers", locale: "ar_SA", alternateLocale: ["en_SA"] },
+  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
 };
 
-export const dynamicParams = true;
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#143087" };
 
-export const viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#143087",
-};
+// True SSR: every request is rendered on the server (React Server Components). Speed comes from the
+// backend data cache (fetch revalidate + tags + unstable_cache), not from pre-built HTML files.
+export const dynamic = "force-dynamic";
 
-export default async function RootLayout({
-  children,
-  params,
-}: Readonly<{
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}>) {
+export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  if (!isLocale(locale)) notFound();
 
-  if (!i18nRouterConfig.locales.includes(locale as "ar" | "en")) {
-    notFound();
-  }
-
-  // Generate structured data schemas
-  const organizationSchema = createOrganizationSchema(defaultOrganizationData);
-  const websiteSchema = createWebsiteSchema({
-    name: "Home Healers",
-    url: "https://home-healers.com",
-    description: "Professional healthcare services at your doorstep",
-  });
+  const org = createOrganizationSchema(defaultOrganizationData);
+  const site = createWebsiteSchema({ name: "Home Healers", url: SITE_URL, description: "Professional healthcare services at your doorstep" });
 
   return (
-    <html lang={htmlLang(locale)} dir={dir(locale)} suppressHydrationWarning>
+    <html lang={htmlLang(locale)} dir={dirOf(locale)} className={alexandria.variable} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://backend.home-healers.com" />
-        <link rel="dns-prefetch" href="https://backend.home-healers.com" />
-        <link rel="preconnect" href="https://apis.home-healers.com" />
-        <link rel="dns-prefetch" href="https://apis.home-healers.com" />
-        <link
-          rel="preload"
-          as="image"
-          href="/assets/images/shared/hero-banner/hero-bg-main.webp"
-          fetchPriority="high"
-        />
       </head>
       <body className={alexandria.className}>
-        {/* Organization Schema - JSON-LD can be placed in body per Schema.org spec */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: renderJsonLd(organizationSchema) }}
-        />
-        {/* WebSite Schema */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: renderJsonLd(websiteSchema) }}
-        />
-        <main className="w-full">
-          <GlobalProvider locale={locale}>{children}</GlobalProvider>
-          <AnalyticsScripts />
-        </main>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: renderJsonLd(org) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: renderJsonLd(site) }} />
+        {children}
+        <AnalyticsScripts />
       </body>
     </html>
   );

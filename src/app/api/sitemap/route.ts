@@ -1,65 +1,24 @@
-import ClientAPI from "../api";
+import ClientAPI from "@/lib/api";
 import { buildCanonicalUrl } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+// Backend sitemap is the source of truth (blogs, offers, categories...). Cached for 1h at the data layer,
+// so crawlers never wait on the backend; static fallback keeps the sitemap valid if the backend is down.
+export const revalidate = 3600;
 
-const STATIC_PATHS = [
-  "",
-  "/about",
-  "/contact",
-  "/blog",
-  "/categories",
-  "/offers",
-  "/booking",
-  "/doctors-apply",
-  "/privacy",
-  "/terms",
-];
+const STATIC_PATHS = ["", "/about", "/contact", "/blog", "/categories", "/offers", "/booking", "/doctors-apply", "/privacy", "/terms"];
 
 function fallbackSitemap() {
-  const urls = STATIC_PATHS.flatMap((path) => {
-    const ar = buildCanonicalUrl("ar", path);
-    const en = buildCanonicalUrl("en", path);
-    return [ar, en]
-      .map(
-        (loc) => `  <url>
-    <loc>${loc}</loc>
-    <changefreq>daily</changefreq>
-    <priority>${path === "" ? "1.0" : "0.8"}</priority>
-  </url>`,
-      )
-      .join("\n");
-  }).join("\n");
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls}
-</urlset>`;
+  const urls = STATIC_PATHS.flatMap((path) =>
+    (["ar", "en"] as const).map(
+      (l) => `  <url>\n    <loc>${buildCanonicalUrl(l, path)}</loc>\n    <changefreq>daily</changefreq>\n    <priority>${path === "" ? "1.0" : "0.8"}</priority>\n  </url>`,
+    ),
+  ).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`;
 }
 
 export async function GET() {
-  try {
-    const response = await ClientAPI.getSiteMap("sitemaps/sitemap.xml");
-    const xml = typeof response === "string" ? response : JSON.stringify(response);
-
-    if (xml && xml.includes("<urlset")) {
-      return new Response(xml, {
-        status: 200,
-        headers: {
-          "Content-Type": "application/xml; charset=utf-8",
-          "Cache-Control": "no-store, must-revalidate",
-        },
-      });
-    }
-  } catch (error) {
-    console.error("Error generating sitemap:", error);
-  }
-
-  return new Response(fallbackSitemap(), {
-    status: 200,
-    headers: {
-      "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "no-store, must-revalidate",
-    },
+  const xml = await ClientAPI.getSiteMap("sitemaps/sitemap.xml");
+  return new Response(xml && xml.includes("<urlset") ? xml : fallbackSitemap(), {
+    headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400" },
   });
 }

@@ -1,15 +1,10 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Autoplay, Navigation } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/navigation";
+import ScrollCarousel from "@/components/ScrollCarousel";
 import Link from "next/link";
 import Image from "next/image";
-import ClientAPI from "@/app/api/api";
+import ClientAPI from "@/lib/api";
 import { filterPublishedBlogs } from "@/lib/public-payload";
 import { ArrowLeft } from "lucide-react";
 import { parseCmsHtml } from "@/lib/parse-cms-html";
@@ -164,7 +159,7 @@ export default function LandingSlider({
           : localePath(locale, "/categories");
 
         return (
-          <SwiperSlide key={item.id || index}>
+          <div key={item.id || index}>
             <Link
               href={href}
               className="relative bg-[#0077b7] rounded-3xl w-full h-[352px] px-2 py-10 hover:shadow-2xl hover:scale-105 transition-all duration-300 block mx-auto"
@@ -191,13 +186,13 @@ export default function LandingSlider({
                 </div>
               </div>
             </Link>
-          </SwiperSlide>
+          </div>
         );
       }
 
       case "doctors":
         return (
-          <SwiperSlide key={item.id || index} className="!h-auto">
+          <div key={item.id || index} className="h-auto">
             <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
               <div className="relative w-full h-64 bg-gray-100">
                 {item.image && (
@@ -226,7 +221,7 @@ export default function LandingSlider({
                 )}
               </div>
             </div>
-          </SwiperSlide>
+          </div>
         );
 
       case "blogs": {
@@ -266,7 +261,7 @@ export default function LandingSlider({
         }
         
         return (
-          <SwiperSlide key={item.id || index}>
+          <div key={item.id || index}>
             <Link
               {...blogLinkAnchorProps(blogHrefTarget)}
               className="group flex flex-col bg-gradient-to-br from-white via-gray-50/50 to-white rounded-2xl shadow-lg hover:shadow-2xl overflow-hidden transition-all duration-500 h-full"
@@ -332,7 +327,7 @@ export default function LandingSlider({
               {/* Hover Border Effect */}
               <div className="absolute inset-0 border-2 border-[#143087]/0 group-hover:border-[#143087]/20 rounded-2xl pointer-events-none transition-all duration-500" />
             </Link>
-          </SwiperSlide>
+          </div>
         );
       }
 
@@ -340,7 +335,7 @@ export default function LandingSlider({
       case "offers":
         const isProcessing = processingPackage === item.id;
         return (
-          <SwiperSlide key={item.id || index}>
+          <div key={item.id || index}>
             <div
               role="button"
               tabIndex={0}
@@ -438,7 +433,7 @@ export default function LandingSlider({
                 </div>
               </div>
             </div>
-          </SwiperSlide>
+          </div>
         );
 
       case "faqs": {
@@ -452,7 +447,7 @@ export default function LandingSlider({
         );
 
         return (
-          <SwiperSlide key={item.id || index}>
+          <div key={item.id || index}>
             <div className="group h-full bg-gradient-to-br from-white via-blue-50/30 to-white rounded-2xl p-6 lg:p-8 border-2 border-gray-200/50 hover:border-[#143087]/30 shadow-lg hover:shadow-2xl transition-all duration-500 relative overflow-hidden">
               {/* Decorative Background Elements */}
               <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#143087]/5 to-transparent rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -489,7 +484,7 @@ export default function LandingSlider({
               {/* Hover Border Effect */}
               <div className="absolute inset-0 border-2 border-[#143087]/0 group-hover:border-[#143087]/20 rounded-2xl pointer-events-none transition-all duration-500" />
             </div>
-          </SwiperSlide>
+          </div>
         );
       }
 
@@ -519,13 +514,7 @@ export default function LandingSlider({
       ref={ref}
       className="w-full max-w-7xl mx-auto py-16 px-4 lg:px-0"
     >
-      <motion.div
-        className="flex flex-col gap-6"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-50px" }}
-        transition={{ duration: 0.8 }}
-      >
+      <div className="flex flex-col gap-6 reveal">
         {(title || content) && (
           <div className="text-center">
             {title && (
@@ -541,24 +530,9 @@ export default function LandingSlider({
           </div>
         )}
 
-        <Swiper
-          modules={[Pagination, Autoplay, Navigation]}
-          spaceBetween={20}
-          slidesPerView={1}
-          autoplay={{ delay: 4000 }}
-          loop={data.length > 3}
-          dir={isRTL ? "rtl" : "ltr"}
-          onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-          breakpoints={{
-            640: { slidesPerView: 1, spaceBetween: 20 },
-            768: { slidesPerView: 2, spaceBetween: 25 },
-            1024: { slidesPerView: 3, spaceBetween: 30 },
-            1280: { slidesPerView: slideType === "packages" || slideType === "offers" ? 4 : 3, spaceBetween: 30 },
-          }}
-          className="w-full !pb-16"
-        >
+        <ScrollCarousel gap={25} autoplayMs={4000} perView={slideType === "packages" || slideType === "offers" ? "[--spv:1] md:[--spv:2] lg:[--spv:3] xl:[--spv:4]" : "[--spv:1] md:[--spv:2] lg:[--spv:3]"} className="pb-4">
           {data.map((item, index) => renderSlide(item, index))}
-        </Swiper>
+        </ScrollCarousel>
 
         {buttons.length > 0 && (
           <div className="flex flex-col sm:flex-row gap-4 items-center justify-center mt-4">
@@ -580,26 +554,22 @@ export default function LandingSlider({
                   rel={openInNewTab ? "noopener noreferrer" : undefined}
                   className="rounded-md"
                 >
-                  <motion.div
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className={`flex items-center gap-3 px-5 py-3 rounded-2xl w-fit transition ${
+                  <div className={`flex items-center gap-3 px-5 py-3 rounded-2xl w-fit transition ${
                       isPrimary
                         ? "bg-[#143087] hover:bg-[#0f245f] text-white"
                         : "bg-transparent border-2 border-[#143087] text-[#143087] hover:bg-[#143087] hover:text-white"
-                    }`}
-                  >
+                    } transition-transform duration-300 hover:scale-[1.03]`}>
                     <span className="text-base sm:text-lg font-medium">
                       {buttonText}
                     </span>
                     <ArrowLeft className="w-6 h-6" />
-                  </motion.div>
+                  </div>
                 </Link>
               );
             })}
           </div>
         )}
-      </motion.div>
+      </div>
     </section>
   );
 }

@@ -1,5 +1,5 @@
 import DeepLinkLanding from "@/components/DeepLink/DeepLinkLanding";
-import { getCachedSettings } from "@/lib/cached-api";
+import { getSettings } from "@/lib/cached-api";
 import {
   buildDeepLinkPath,
   buildWebsiteRedirectPath,
@@ -68,7 +68,7 @@ export default async function DeepLinkPage({
     redirect(buildWebsiteRedirectPath(locale, route, segments));
   }
 
-  const settings = await getCachedSettings(locale);
+  const settings = await getSettings(locale);
   const settingsData = settings?.data?.[0]?.setting;
 
   const path = buildDeepLinkPath(route, segments, queryId);
