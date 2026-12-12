@@ -114,10 +114,10 @@ const ClientAPI = {
 
   // ---- Leads ----
   getContactMessage: (payload: unknown, l: string) => fetchData("client/contact-messages/send", l, { method: "POST", body: payload }),
-  submitCustomerSupport: (payload: { name: string; mobile_phone: string; notes: string; type?: string; lead_source?: string }, l: string) =>
+  submitCustomerSupport: (payload: { name: string; mobile_phone: string; notes: string; type?: string; lead_source?: string; source?: string }, l: string) =>
     fetchData("client/customer-supports", l, {
       method: "POST",
-      body: { name: payload.name, mobile_phone: payload.mobile_phone, notes: payload.notes, type: payload.type || "seo" },
+      body: { name: payload.name, mobile_phone: payload.mobile_phone, notes: payload.notes, type: payload.type || "seo", lead_source: payload.lead_source, source: payload.source },
       ...strict,
     }),
 

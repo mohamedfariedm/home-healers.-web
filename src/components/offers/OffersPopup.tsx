@@ -400,6 +400,7 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
             notes,
             type:"marketing",
             lead_source: "website",
+            source:"offer_popup"
           },
           locale,
         );

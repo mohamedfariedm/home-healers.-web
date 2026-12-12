@@ -121,6 +121,7 @@ export default function BlogLeadForm({ locale, blogTitle }: BlogLeadFormProps) {
           notes: `${t("leadForm.service")}: ${serviceLabel}\n${notesBody}`,
           type:"marketing",
           lead_source: "website",
+          source:"blog_lead_form"
         },
         locale,
       );
