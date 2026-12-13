@@ -30,7 +30,7 @@ export function stripCanonicalLinks(html: string): string {
 
 /** Decode entity-escaped HTML from CMS text editors (e.g. &lt;p&gt; → <p>). */
 export function normalizeCmsHtml(html: string): string {
-  if (!html) return "";
+  if (!html || typeof html !== "string") return "";
 
   const trimmed = html.trim();
   if (trimmed.includes("&lt;") && !trimmed.includes("<")) {

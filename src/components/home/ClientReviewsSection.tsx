@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import { useMemo } from "react";
 import { Star } from "lucide-react";
+import { SectionHeader } from "@/components/Shared/Section";
 
 type ClientReview = {
   id: number;
@@ -47,59 +48,32 @@ export default function ClientReviewsSection({
     columns[i % columnCount].push(r);
   });
 
-  const getAvatarUrl = (review: ClientReview) => {
-    const provided = review.image?.[0]?.original || review.image?.[0]?.thumbnail;
-    if (provided) return provided;
-    const nameForAvatar = encodeURIComponent(review.name || (isRTL ? "عميل" : "Client"));
-    // Solid, reliable fallback image
-    return `https://ui-avatars.com/api/?name=${nameForAvatar}&background=EEF2F7&color=143087&bold=true&size=128`;
-  };
+  const getAvatarUrl = (review: ClientReview) =>
+    review.image?.[0]?.original || review.image?.[0]?.thumbnail || null;
+
+  const getInitials = (name?: string) =>
+    (name || (isRTL ? "عميل" : "Client"))
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part.charAt(0))
+      .join("");
 
   return (
-    <section className="w-full xl:w-[1280px] gap-16 mx-auto  flex flex-col items-center relative z-[5] px-4" dir={isRTL ? "rtl" : "ltr"}>
-      {/* Soft section background to match the reference */}
-      <div className="absolute inset-0 -z-10" />
-
-      <div className="flex w-full max-w-[610px] flex-col gap-[16px] items-end relative z-[24] mt-[60px] mx-auto">
-        <div className="flex gap-[10px] justify-center items-center self-stretch relative z-[25]">
-          <div className="relative z-[26] w-full max-w-[610px] text-center text-2xl font-semibold leading-snug sm:text-[30px] sm:leading-[40px] xl:text-center">
-            {isRTL ? (
-              <>
-                <span className="text-[30px] font-semibold leading-[40px] relative text-start text-[#1e1e1e]">
-                  آراء{" "}
-                </span>
-                <span className="text-[30px] font-semibold leading-[40px] relative text-start text-[#62a0f6]">
-                  عملائنا
-                </span>
-              </>
-            ) : (
-              <>
-                <span className="text-[30px] font-semibold leading-[40px] relative text-start text-[#1e1e1e]">
-                  What our{" "}
-                </span>
-                <span className="text-[30px] font-semibold leading-[40px] relative text-start text-[#62a0f6]">
-                  clients
-                </span>
-                <span className="text-[30px] font-semibold leading-[40px] relative text-start text-[#1e1e1e]">
-                  {" "}
-                  say
-                </span>
-              </>
-            )}
-          </div>
-        </div>
-        <div className="flex gap-[10px] justify-center items-center self-stretch relative z-[27]">
-          <span className="flex w-[564px] justify-center items-start basis-auto text-[16px] font-medium leading-[24px] text-[#1e1e1e] relative text-center z-[28]">
-            {isRTL
-              ? "تجارب حقيقية لخدمات Home Healers المنزلية"
-              : "Real experiences with Home Healers home care services"}
-          </span>
-        </div>
-      </div>
+    <section className="section-shell section-y relative z-[5]" dir={isRTL ? "rtl" : "ltr"}>
+      <SectionHeader
+        eyebrow={isRTL ? "آراء عملائنا" : "Testimonials"}
+        title={isRTL ? "تجارب حقيقية من عملائنا" : "What our clients say"}
+        description={
+          isRTL
+            ? "تجارب حقيقية لخدمات Home Healers المنزلية"
+            : "Real experiences with Home Healers home care services"
+        }
+      />
 
       {/* Vertical auto-scrolling masonry-like grid */}
       <div className="relative w-full">
-        <div className="overflow-hidden h-[440px] md:h-[480px]">
+        <div className="h-[440px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)] md:h-[520px]">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
             {columns.map((col, colIdx) => {
               // Duplicate column content to enable infinite marquee effect
@@ -118,22 +92,31 @@ export default function ClientReviewsSection({
                       return (
                         <article
                           key={`${review.id}-${i}`}
-                          className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-6 w-full transition-all duration-300 will-change-transform hover:scale-[1.02] hover:shadow-[0_14px_36px_rgba(20,48,135,0.14)]"
+                          className="w-full rounded-3xl border border-line-soft bg-white p-5 shadow-card transition-shadow duration-300 hover:shadow-card-hover md:p-6"
                         >
-                          <div className="flex items-center gap-3 mb-4">
-                            <Image
-                              src={avatarUrl}
-                              alt={review.name}
-                              width={48}
-                              height={48}
-                              sizes="48px"
-                              className="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover border border-gray-200"
+                          <div className="mb-4 flex items-center gap-3">
+                            {avatarUrl ? (
+                              <Image
+                                src={avatarUrl}
+                                alt={review.name}
+                                width={48}
+                                height={48}
+                                sizes="48px"
+                                className="size-11 rounded-full object-cover ring-2 ring-brand-100 md:size-12"
                               />
+                            ) : (
+                              <span
+                                aria-hidden
+                                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-body-sm font-bold text-brand ring-2 ring-brand-100 md:size-12"
+                              >
+                                {getInitials(review.name)}
+                              </span>
+                            )}
                             <div className="min-w-0">
-                              <p className="text-sm md:text-base font-semibold text-gray-900 truncate">
+                              <p className="truncate text-body-sm font-semibold text-ink md:text-body">
                                 {review.name}
                               </p>
-                              <p className="text-xs md:text-sm text-gray-500 truncate">
+                              <p className="truncate text-caption text-ink-muted md:text-body-sm">
                                 {review.title || role}
                               </p>
                             </div>
@@ -145,14 +128,14 @@ export default function ClientReviewsSection({
                                 <Star
                                   key={s}
                                   className={`w-4 h-4 ${
-                                    s <= rating ? "text-[#f8992f] fill-[#f8992f]" : "text-gray-300"
+                                    s <= rating ? "text-amber-400 fill-amber-400" : "text-line-strong"
                                   }`}
                                 />
                               ))}
                             </div>
                           )}
 
-                          <p className="text-gray-700 text-sm md:text-[15px] leading-relaxed">
+                          <p className="text-body-sm text-ink-soft">
                             {review.text}
                           </p>
                         </article>
@@ -174,13 +157,13 @@ export default function ClientReviewsSection({
         }
         /* Faster speeds */
         .animate-scroll-slow {
-          animation: scroll-up 14s linear infinite;
+          animation: scroll-up 46s linear infinite;
         }
         .animate-scroll-med {
-          animation: scroll-up 12s linear infinite;
+          animation: scroll-up 38s linear infinite;
         }
         .animate-scroll-fast {
-          animation: scroll-up 10s linear infinite;
+          animation: scroll-up 32s linear infinite;
         }
         /* Pause on hover anywhere inside the column */
         .column-marquee:hover .marquee-track {

@@ -462,8 +462,8 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
   };
 
   const shellClass = isMobile
-    ? "fixed inset-x-0 bottom-0 z-[10050] max-h-[92vh] overflow-y-auto rounded-t-3xl bg-white shadow-2xl animate-in slide-in-from-bottom duration-300"
-    : "relative z-[10050] w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl animate-in zoom-in-95 fade-in duration-200";
+    ? "fixed inset-x-0 bottom-0 z-[10050] max-h-[92vh] overflow-y-auto rounded-t-3xl bg-white shadow-lift animate-in slide-in-from-bottom duration-300"
+    : "relative z-[10050] w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-lift animate-in zoom-in-95 fade-in duration-200";
 
   return (
     <div
@@ -511,10 +511,10 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
         </div>
 
 
-        <div className="space-y-3 bg-gray-50 px-5 py-5">
+        <div className="space-y-3 bg-surface-subtle px-5 py-5">
           {success ? (
             <div className="py-6 text-center">
-              <p className="text-lg font-semibold text-gray-900">
+              <p className="text-lg font-semibold text-ink">
                 {active.coupon_code || active.coupon_id
                   ? locale === "ar"
                     ? "جاري تحويلك لإكمال الحجز…"
@@ -523,7 +523,7 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
                     ? "تم استلام طلبك"
                     : "Request received"}
               </p>
-              <p className="mt-2 text-sm text-gray-600">
+              <p className="mt-2 text-sm text-ink-soft">
                 {active.coupon_code || active.coupon_id
                   ? locale === "ar"
                     ? "سيتم تطبيق الخصم تلقائياً بعد إكمال بياناتك."
@@ -534,7 +534,7 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
                 <button
                   type="button"
                   onClick={() => close("success")}
-                  className="mt-5 rounded-xl bg-[#143087] px-5 py-2.5 text-sm font-semibold text-white"
+                  className="mt-5 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white"
                 >
                   {locale === "ar" ? "حسناً" : "OK"}
                 </button>
@@ -543,10 +543,10 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
           ) : (
             <form onSubmit={onSubmit} className="space-y-3">
               <div className="text-center">
-                <p className="text-sm font-semibold text-gray-900">
+                <p className="text-sm font-semibold text-ink">
                   {locale === "ar" ? "احجز عرضك الآن" : "Book your offer now"}
                 </p>
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-ink-muted">
                   {locale === "ar"
                     ? "سجّل بياناتك وفريقنا يتواصل معك خلال ساعات لتأكيد الموعد."
                     : "Leave your details and our team will contact you soon."}
@@ -574,18 +574,18 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
                     placeholder={
                       locale === "ar" ? "اكتب اسمك" : "Enter your name"
                     }
-                    className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-3 text-sm outline-none focus:border-[#143087]"
+                    className="w-full rounded-xl border border-line-soft bg-white px-3.5 py-3 text-sm outline-none focus:border-brand"
                   />
                   {errors.name ? (
-                    <p className="mt-1 text-xs text-red-500">{errors.name}</p>
+                    <p className="mt-1 text-xs text-danger">{errors.name}</p>
                   ) : null}
                 </div>
               ) : null}
 
               {fields.mobile.visible ? (
                 <div>
-                  <div className="flex overflow-hidden rounded-xl border border-gray-200 bg-white">
-                    <span className="border-gray-200 bg-gray-100 px-3 py-3 text-sm text-gray-600 ltr:border-r rtl:border-l">
+                  <div className="flex overflow-hidden rounded-xl border border-line-soft bg-white">
+                    <span className="border-line-soft bg-brand-50 px-3 py-3 text-sm text-ink-soft ltr:border-r rtl:border-l">
                       +966
                     </span>
                     <input
@@ -599,7 +599,7 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
                     />
                   </div>
                   {errors.mobile ? (
-                    <p className="mt-1 text-xs text-red-500">{errors.mobile}</p>
+                    <p className="mt-1 text-xs text-danger">{errors.mobile}</p>
                   ) : null}
                 </div>
               ) : null}
@@ -611,7 +611,7 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
                     onChange={(e) =>
                       setForm((p) => ({ ...p, service: e.target.value }))
                     }
-                    className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-3 text-sm outline-none focus:border-[#143087]"
+                    className="w-full rounded-xl border border-line-soft bg-white px-3.5 py-3 text-sm outline-none focus:border-brand"
                   >
                     <option value="">
                       {locale === "ar" ? "اختر الخدمة" : "Select a service"}
@@ -623,21 +623,21 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
                     ))}
                   </select>
                   {errors.service ? (
-                    <p className="mt-1 text-xs text-red-500">{errors.service}</p>
+                    <p className="mt-1 text-xs text-danger">{errors.service}</p>
                   ) : null}
                 </div>
               ) : null}
 
               {fields.consent.visible ? (
                 <div>
-                  <label className="flex items-start gap-2 text-xs text-gray-600">
+                  <label className="flex items-start gap-2 text-xs text-ink-soft">
                     <input
                       type="checkbox"
                       checked={form.consent}
                       onChange={(e) =>
                         setForm((p) => ({ ...p, consent: e.target.checked }))
                       }
-                      className="mt-0.5 accent-[#143087]"
+                      className="mt-0.5 accent-brand"
                     />
                     <span>
                       {locale === "ar"
@@ -646,13 +646,13 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
                     </span>
                   </label>
                   {errors.consent ? (
-                    <p className="mt-1 text-xs text-red-500">{errors.consent}</p>
+                    <p className="mt-1 text-xs text-danger">{errors.consent}</p>
                   ) : null}
                 </div>
               ) : null}
 
               {errors.submit ? (
-                <p className="text-xs text-red-500">{errors.submit}</p>
+                <p className="text-xs text-danger">{errors.submit}</p>
               ) : null}
 
               <button
@@ -667,7 +667,7 @@ export default function OffersPopup({ locale, popups }: OffersPopupProps) {
                   : button}
               </button>
 
-              <p className="text-center text-[10px] text-gray-400">
+              <p className="text-center text-[10px] text-ink-subtle">
                 {locale === "ar"
                   ? "بياناتك محمية ولن تتم مشاركتها مع أي طرف."
                   : "Your data is protected and will not be shared."}

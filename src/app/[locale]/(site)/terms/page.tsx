@@ -64,10 +64,10 @@ export default async function TermsPage({
                   className="
             group 
             bg-gradient-to-tr from-white to-blue-50/30 
-            border border-gray-200 
+            border border-line-soft 
             p-8 rounded-2xl 
-            shadow-sm 
-            hover:shadow-lg 
+            shadow-xs 
+            hover:shadow-card 
             transition-all duration-300
           "
                 >
@@ -75,9 +75,9 @@ export default async function TermsPage({
                     className="
               text-2xl 
               font-semibold 
-              text-gray-900 
+              text-ink 
               mb-4 
-              group-hover:text-blue-700 
+              group-hover:text-sky-700 
               transition
             "
                   >
@@ -86,7 +86,7 @@ export default async function TermsPage({
 
                   <div
                     className="
-              text-gray-700 
+              text-ink-soft 
               leading-8 
               text-[15px]
               prose prose-blue max-w-none

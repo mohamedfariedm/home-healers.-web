@@ -538,12 +538,12 @@ export default function LocationPickerModal({
 
   // --- UI ---
   return (
-    <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50 p-4 overflow-y-auto" dir="rtl">
-      <div className="relative bg-white rounded-3xl w-full max-w-5xl max-h-[95vh] overflow-hidden">
+    <div className="fixed inset-0 z-[10000] flex items-end justify-center overflow-y-auto bg-brand-950/45 backdrop-blur-sm sm:items-center sm:p-4">
+      <div className="relative w-full max-w-5xl max-h-[92dvh] overflow-hidden rounded-t-4xl bg-white shadow-lift animate-sheet-up sm:max-h-[95vh] sm:rounded-3xl sm:animate-none">
         {/* header */}
-        <div className="sticky top-0 bg-white border-b border-gray-200 p-6 flex justify-between items-center z-[1001]">
+        <div className="sticky top-0 bg-white border-b border-line-soft p-6 flex justify-between items-center z-[1001]">
           <div className="flex items-center gap-4">
-            <h2 className="text-xl font-bold text-[#1e1e1e]">
+            <h2 className="text-heading-sm font-bold text-brand">
               {showSavedLocations
                 ? "المواقع المحفوظة"
                 : showForm
@@ -560,14 +560,14 @@ export default function LocationPickerModal({
               }}
               className={`text-sm px-4 py-2 rounded-full transition-colors ${
                 showSavedLocations
-                  ? "bg-[#62a0f6] text-white"
-                  : "bg-[#e8eaf3] text-[#143087] hover:bg-[#d5d9e8]"
+                  ? "bg-sky text-white"
+                  : "bg-brand-200 text-brand hover:bg-line-strong"
               }`}
             >
               مواقعي المحفوظة
             </button>
           </div>
-          <button onClick={onClose} className="p-2 hover:bg-gray-100 rounded-full">
+          <button onClick={onClose} className="flex size-10 items-center justify-center rounded-full bg-surface-subtle text-ink-soft transition hover:bg-brand-100 hover:text-brand">
             <X className="w-6 h-6" />
           </button>
         </div>
@@ -576,11 +576,11 @@ export default function LocationPickerModal({
           <div className="p-6 max-h-[80vh] overflow-y-auto">
             {savedLocations.length === 0 ? (
               <div className="text-center py-12">
-                <MapPin className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                <p className="text-gray-500">لا يوجد مواقع محفوظة حالياً</p>
+                <MapPin className="w-12 h-12 text-ink-subtle mx-auto mb-4" />
+                <p className="text-ink-muted">لا يوجد مواقع محفوظة حالياً</p>
                 <button
                   onClick={() => setShowSavedLocations(false)}
-                  className="mt-4 text-[#62a0f6] font-semibold"
+                  className="mt-4 text-sky-700 font-semibold"
                 >
                   العودة للخريطة
                 </button>
@@ -600,34 +600,34 @@ export default function LocationPickerModal({
                       });
                       onClose();
                     }}
-                    className={`p-4 rounded-2xl border-2 transition-all cursor-pointer group hover:bg-gray-50 ${
+                    className={`p-4 rounded-2xl border-2 transition-all cursor-pointer group hover:bg-surface-subtle ${
                       selectedLocation?.id === loc.id
-                        ? "border-[#62a0f6] bg-[#eff6fe]"
-                        : "border-gray-100 bg-white"
+                        ? "border-brand bg-sky-50"
+                        : "border-line-soft bg-white"
                     }`}
                   >
                     <div className="flex justify-between items-start mb-2">
                       <div className="flex items-center gap-2">
-                        <MapPin className="w-5 h-5 text-[#62a0f6]" />
-                        <h3 className="font-bold text-[#1e1e1e]">{loc.title}</h3>
+                        <MapPin className="w-5 h-5 text-sky" />
+                        <h3 className="font-bold text-ink">{loc.title}</h3>
                       </div>
                       <div className="flex gap-2">
                         <button
                           onClick={(e) => handleEditLocation(loc, e)}
-                          className="p-1 px-3 bg-white border border-gray-200 rounded-lg text-xs text-blue-600 hover:bg-blue-50 transition-colors"
+                          className="p-1 px-3 bg-white border border-line-soft rounded-xl text-xs text-sky-700 hover:bg-sky-50 transition-colors"
                         >
                           تعديل
                         </button>
                         <button
                           onClick={(e) => handleDeleteLocation(loc.id, e)}
-                          className="p-1 px-3 bg-white border border-gray-200 rounded-lg text-xs text-red-600 hover:bg-red-50 transition-colors"
+                          className="p-1 px-3 bg-white border border-line-soft rounded-xl text-xs text-danger hover:bg-danger-soft transition-colors"
                         >
                           حذف
                         </button>
                       </div>
                     </div>
-                    <p className="text-sm text-gray-600 mb-1">{loc.address}</p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-sm text-ink-soft mb-1">{loc.address}</p>
+                    <p className="text-xs text-ink-subtle">
                       {loc.city}, {loc.state}, {loc.country}
                     </p>
                   </div>
@@ -640,23 +640,23 @@ export default function LocationPickerModal({
             <div className="flex flex-col gap-6">
               {/* Title */}
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-medium text-[#1e1e1e]">عنوان الموقع</label>
+                <label className="text-sm font-medium text-ink">عنوان الموقع</label>
                 <input
                   type="text"
                   value={formData.title}
                   onChange={(e) => handleFormChange("title", e.target.value)}
                   placeholder="مثال: مكتب الرياض"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg text-right focus:ring-2 focus:ring-[#62a0f6]"
+                  className="w-full px-4 py-2 border border-line rounded-xl text-start focus:ring-2 focus:ring-sky"
                 />
               </div>
 
               {/* Country */}
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-medium text-[#1e1e1e]">الدولة</label>
+                <label className="text-sm font-medium text-ink">الدولة</label>
                 <select
                   value={formData.country}
                   onChange={(e) => handleCountryChange(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg text-right focus:ring-2 focus:ring-[#62a0f6] bg-white"
+                  className="w-full px-4 py-2 border border-line rounded-xl text-start focus:ring-2 focus:ring-sky bg-white"
                 >
                   <option value="">-- اختر الدولة --</option>
                   {countries.map((c: any) => (
@@ -669,12 +669,12 @@ export default function LocationPickerModal({
 
               {/* City — from embedded country.cities */}
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-medium text-[#1e1e1e]">المدينة</label>
+                <label className="text-sm font-medium text-ink">المدينة</label>
                 <select
                   value={formData.city}
                   onChange={(e) => handleCityChange(e.target.value)}
                   disabled={!formData.country || availableCities.length === 0}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg text-right focus:ring-2 focus:ring-[#62a0f6] bg-white disabled:bg-gray-100 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-2 border border-line rounded-xl text-start focus:ring-2 focus:ring-sky bg-white disabled:bg-brand-50 disabled:cursor-not-allowed"
                 >
                   <option value="">
                     {!formData.country
@@ -693,12 +693,12 @@ export default function LocationPickerModal({
 
               {/* State — shown after city is selected */}
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-medium text-[#1e1e1e]">المنطقة / الولاية</label>
+                <label className="text-sm font-medium text-ink">المنطقة / الولاية</label>
                 <select
                   value={formData.state}
                   onChange={(e) => { setFormData(prev => ({ ...prev, state: e.target.value })); setFormError(""); }}
                   disabled={!formData.city || availableStates.length === 0}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg text-right focus:ring-2 focus:ring-[#62a0f6] bg-white disabled:bg-gray-100 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-2 border border-line rounded-xl text-start focus:ring-2 focus:ring-sky bg-white disabled:bg-brand-50 disabled:cursor-not-allowed"
                 >
                   <option value="">
                     {!formData.city
@@ -716,21 +716,21 @@ export default function LocationPickerModal({
               </div>
 
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-medium text-[#1e1e1e]">
+                <label className="text-sm font-medium text-ink">
                   العنوان الكامل
                 </label>
                 <textarea
                   value={formData.address}
                   onChange={(e) => handleFormChange("address", e.target.value)}
                   placeholder="اكتب العنوان الكامل..."
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg text-right focus:ring-2 focus:ring-[#62a0f6] h-24"
+                  className="w-full px-4 py-2 border border-line rounded-xl text-start focus:ring-2 focus:ring-sky h-24"
                 />
               </div>
 
               {/* Lat / Lng */}
               {["latitude", "longitude"].map((field) => (
                 <div key={field} className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-[#1e1e1e]">
+                  <label className="text-sm font-medium text-ink">
                     {field === "latitude" ? "خط العرض (Latitude)" : "خط الطول (Longitude)"}
                   </label>
                   <input
@@ -740,18 +740,18 @@ export default function LocationPickerModal({
                       handleFormChange(field as any, e.target.value)
                     }
                     placeholder={field === "latitude" ? "24.7136" : "46.6753"}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg text-right focus:ring-2 focus:ring-[#62a0f6]"
+                    className="w-full px-4 py-2 border border-line rounded-xl text-start focus:ring-2 focus:ring-sky"
                   />
                 </div>
               ))}
 
-              {formError && <p className="text-sm text-red-500">{formError}</p>}
+              {formError && <p className="text-sm text-danger">{formError}</p>}
             </div>
 
-            <div className="mt-6 pt-6 border-t border-gray-200 flex gap-4">
+            <div className="mt-6 pt-6 border-t border-line-soft flex gap-4">
               <button
                 onClick={handleSaveLocation}
-                className="flex-1 bg-[#62a0f6] text-white py-3 px-4 rounded-xl text-sm font-semibold hover:bg-[#5090e6]"
+                className="flex-1 bg-sky text-white py-3 px-4 rounded-xl text-sm font-semibold hover:bg-sky-600"
               >
                 <Save className="w-4 h-4 inline-block mr-1" />
                 {isEditing ? "حفظ التعديلات" : "حفظ واختيار"}
@@ -761,7 +761,7 @@ export default function LocationPickerModal({
                   setShowForm(false);
                   resetForm();
                 }}
-                className="flex-1 bg-[#e8eaf3] text-[#143087] py-3 px-4 rounded-xl text-sm font-semibold hover:bg-[#d5d9e8]"
+                className="flex-1 bg-brand-200 text-brand py-3 px-4 rounded-xl text-sm font-semibold hover:bg-line-strong"
               >
                 العودة للخريطة
               </button>
@@ -771,8 +771,8 @@ export default function LocationPickerModal({
           // Map view
           <div className="flex flex-col h-[80vh]">
             <div className="p-6 pb-4">
-              <div className="flex items-center gap-4 border border-gray-300 rounded-xl p-4">
-                <button onClick={handleSearch} className="text-gray-400 hover:text-gray-600">
+              <div className="flex items-center gap-4 border border-line rounded-xl p-4">
+                <button onClick={handleSearch} className="text-ink-subtle hover:text-ink-soft">
                   <Search className="w-5 h-5" />
                 </button>
                 <input
@@ -781,20 +781,20 @@ export default function LocationPickerModal({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyPress={(e) => e.key === "Enter" && handleSearch()}
                   placeholder="ابحث عن موقع أو اكتب العنوان..."
-                  className="flex-1 text-right text-sm bg-transparent border-none outline-none"
+                  className="flex-1 text-start text-sm bg-transparent border-none outline-none"
                 />
-                <MapPin className="w-5 h-5 text-gray-400" />
+                <MapPin className="w-5 h-5 text-ink-subtle" />
               </div>
             </div>
 
             <div className="flex-1 relative">
               <div ref={mapRef} className="w-full h-full" />
               {!isMapLoaded && (
-                <div className="absolute inset-0 bg-gray-100 flex items-center justify-center p-4">
+                <div className="absolute inset-0 bg-brand-50 flex items-center justify-center p-4">
                   <div className="text-center max-w-sm">
                     {mapError ? (
                       <>
-                        <p className="text-sm text-red-600 mb-3">{mapError}</p>
+                        <p className="text-sm text-danger mb-3">{mapError}</p>
                         <div className="flex flex-col gap-2 items-center">
                           <button
                             type="button"
@@ -809,7 +809,7 @@ export default function LocationPickerModal({
                               setIsMapLoaded(false);
                               loadGoogleMapsScript();
                             }}
-                            className="rounded-xl bg-[#143087] px-4 py-2 text-sm font-medium text-white"
+                            className="rounded-xl bg-brand px-4 py-2 text-sm font-medium text-white"
                           >
                             {locale === "en" ? "Retry map" : "إعادة تحميل الخريطة"}
                           </button>
@@ -819,7 +819,7 @@ export default function LocationPickerModal({
                               setShowForm(true);
                               setShowSavedLocations(false);
                             }}
-                            className="rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700"
+                            className="rounded-xl border border-line bg-white px-4 py-2 text-sm font-medium text-ink-soft"
                           >
                             {locale === "en"
                               ? "Enter location manually"
@@ -829,8 +829,8 @@ export default function LocationPickerModal({
                       </>
                     ) : (
                       <>
-                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#62a0f6] mx-auto mb-2"></div>
-                        <p className="text-sm text-gray-600">
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-sky mx-auto mb-2"></div>
+                        <p className="text-sm text-ink-soft">
                           {locale === "en"
                             ? "Loading map..."
                             : "جاري تحميل الخريطة..."}
@@ -843,12 +843,12 @@ export default function LocationPickerModal({
             </div>
 
             {/* Selected location preview */}
-            <div className="p-6 pt-4 border-t border-gray-200">
+            <div className="p-6 pt-4 border-t border-line-soft">
               {selectedLocation && (
-                <div className="bg-[#eff6fe] rounded-xl p-4 mb-4">
+                <div className="bg-sky-100 rounded-xl p-4 mb-4">
                   <div className="flex justify-between items-start">
                     <div>
-                      <h3 className="font-semibold text-[#1e1e1e]">
+                      <h3 className="font-semibold text-ink">
                         {selectedLocation.title}
                       </h3>
                       <p className="text-sm">{selectedLocation.address}</p>
@@ -862,13 +862,13 @@ export default function LocationPickerModal({
                        <div className="flex gap-2">
                         <button
                           onClick={(e) => handleEditLocation(selectedLocation, e)}
-                          className="text-xs text-[#62a0f6] hover:underline"
+                          className="text-xs text-sky-700 hover:underline"
                         >
                           تعديل
                         </button>
                          <button
                           onClick={(e) => handleDeleteLocation(selectedLocation.id, e)}
-                          className="text-xs text-red-500 hover:underline"
+                          className="text-xs text-danger hover:underline"
                         >
                           حذف
                         </button>
@@ -876,7 +876,7 @@ export default function LocationPickerModal({
                     )}
                   </div>
                   {selectedLocation.latitude && selectedLocation.longitude && (
-                    <p className="text-xs text-gray-500 mt-1">
+                    <p className="text-xs text-ink-muted mt-1">
                       {selectedLocation.latitude.toFixed(6)},{" "}
                       {selectedLocation.longitude.toFixed(6)}
                     </p>
@@ -886,7 +886,7 @@ export default function LocationPickerModal({
                       href={selectedLocation.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-[#62a0f6] hover:underline mt-1 block"
+                      className="text-sm text-sky-700 hover:underline mt-1 block"
                     >
                       عرض على خرائط Google
                     </a>
@@ -897,13 +897,13 @@ export default function LocationPickerModal({
               <div className="flex gap-4">
                 <button
                   onClick={handleSaveLocation}
-                  className="flex-1 bg-[#62a0f6] text-white py-3 px-4 rounded-xl font-semibold hover:bg-[#5090e6]"
+                  className="flex-1 bg-sky text-white py-3 px-4 rounded-xl font-semibold hover:bg-sky-600"
                 >
                   حفظ واختيار
                 </button>
                 <button
                   onClick={() => { setShowForm(true); setShowSavedLocations(false); }}
-                  className="flex-1 bg-[#e8eaf3] text-[#143087] py-3 px-4 rounded-xl font-semibold hover:bg-[#d5d9e8]"
+                  className="flex-1 bg-brand-200 text-brand py-3 px-4 rounded-xl font-semibold hover:bg-line-strong"
                 >
                   إدخال موقع يدويًا
                 </button>

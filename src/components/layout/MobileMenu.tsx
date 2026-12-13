@@ -11,11 +11,13 @@ import { cn } from "@/lib/utils";
  */
 export default function MobileMenu({
   children,
+  footer,
   isRTL,
   openLabel,
   closeLabel,
 }: {
   children: ReactNode;
+  footer?: ReactNode;
   isRTL: boolean;
   openLabel: string;
   closeLabel: string;
@@ -43,7 +45,7 @@ export default function MobileMenu({
       <div className="relative z-50 flex items-center justify-center lg:hidden">
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#d7e4f8] bg-white text-[#143087] shadow-sm"
+          className="flex size-11 items-center justify-center rounded-2xl bg-brand text-white shadow-cta transition active:scale-95"
           onClick={() => setOpen((p) => !p)}
           aria-expanded={open}
           aria-controls={open ? "mobile-drawer" : undefined}
@@ -51,7 +53,7 @@ export default function MobileMenu({
           data-gtm-event={open ? "mobile_menu_close" : "mobile_menu_open"}
           data-gtm-location="header"
         >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </div>
 
@@ -64,18 +66,36 @@ export default function MobileMenu({
               tabIndex={-1}
               aria-label={closeLabel}
               onClick={() => setOpen(false)}
-              className="fixed inset-0 z-[1090] animate-[fade-in_.3s_ease-out] bg-[#0b1638]/40 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-[1090] animate-[fade-in_.3s_ease-out] bg-brand-950/40 backdrop-blur-sm lg:hidden"
             />
             <div
               id="mobile-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label={openLabel}
               dir={isRTL ? "rtl" : "ltr"}
               onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}
               className={cn(
-                "fixed inset-y-0 z-[1100] h-dvh w-full max-w-md overflow-y-auto bg-white/95 p-6 pt-24 shadow-2xl backdrop-blur-xl sm:max-w-sm lg:hidden",
-                isRTL ? "left-0 animate-[slide-in-rtl_.3s_ease-out]" : "right-0 animate-[slide-in-ltr_.3s_ease-out]",
+                "fixed inset-y-0 z-[1100] flex h-dvh w-full flex-col bg-white shadow-lift sm:max-w-sm lg:hidden",
+                isRTL ? "left-0 animate-[slide-in-rtl_.35s_cubic-bezier(0.22,1,0.36,1)]" : "right-0 animate-[slide-in-ltr_.35s_cubic-bezier(0.22,1,0.36,1)]",
               )}
             >
-              {children}
+              <div className="flex items-center justify-between border-b border-line-soft px-5 py-4">
+                <span className="flex items-center gap-2" aria-hidden>
+                  <span className="h-10 w-[28px] bg-[url(/assets/images/layout/header-logo-symbol.svg)] bg-[length:100%_100%] bg-no-repeat" />
+                  <span className="h-9 w-[36px] bg-[url(/assets/images/layout/header-logo-text.svg)] bg-[length:100%_100%] bg-no-repeat" />
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label={closeLabel}
+                  className="flex size-11 items-center justify-center rounded-2xl bg-brand-100 text-brand transition hover:bg-brand-200"
+                >
+                  <X className="size-5" />
+                </button>
+              </div>
+              <div className="flex-1 overflow-y-auto px-4 py-5">{children}</div>
+              {footer ? <div className="border-t border-line-soft bg-surface-subtle px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">{footer}</div> : null}
             </div>
           </>,
           document.body,

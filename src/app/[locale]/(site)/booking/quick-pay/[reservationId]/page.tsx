@@ -26,7 +26,7 @@ export default async function QuickBookingPayPage({ params }: PageProps) {
 
   if (!Number.isFinite(reservationId) || reservationId <= 0) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-16 text-center text-[#4a5568]">
+      <div className="mx-auto max-w-lg px-4 py-16 text-center text-ink-soft">
         {locale === "ar" ? "رقم الحجز غير صالح" : "Invalid reservation id"}
       </div>
     );

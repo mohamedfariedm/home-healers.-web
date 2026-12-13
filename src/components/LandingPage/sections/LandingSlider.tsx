@@ -162,7 +162,7 @@ export default function LandingSlider({
           <div key={item.id || index}>
             <Link
               href={href}
-              className="relative bg-[#0077b7] rounded-3xl w-full h-[352px] px-2 py-10 hover:shadow-2xl hover:scale-105 transition-all duration-300 block mx-auto"
+              className="relative bg-[#0077b7] rounded-3xl w-full h-[352px] px-2 py-10 hover:shadow-lift hover:scale-105 transition-all duration-300 block mx-auto"
             >
               <div className="absolute top-6 start-2 flex flex-col items-start w-full gap-4 px-2">
                 <div
@@ -193,8 +193,8 @@ export default function LandingSlider({
       case "doctors":
         return (
           <div key={item.id || index} className="h-auto">
-            <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-              <div className="relative w-full h-64 bg-gray-100">
+            <div className="bg-white rounded-xl shadow-card overflow-hidden hover:shadow-lift transition-shadow">
+              <div className="relative w-full h-64 bg-brand-50">
                 {item.image && (
                   <Image
                     src={item.image?.original || item.image}
@@ -206,16 +206,16 @@ export default function LandingSlider({
                 )}
               </div>
               <div className="p-4">
-                <h3 className="text-lg font-semibold text-[#1e1e1e] mb-2">
+                <h3 className="text-lg font-semibold text-ink mb-2">
                   {item.name}
                 </h3>
                 {item.specialty && (
-                  <p className="text-sm text-[#62a0f6] mb-2">
+                  <p className="text-sm text-sky-700 mb-2">
                     {item.specialty}
                   </p>
                 )}
                 {item.description && (
-                  <p className="text-sm text-gray-600 line-clamp-3">
+                  <p className="text-sm text-ink-soft line-clamp-3">
                     {item.description}
                   </p>
                 )}
@@ -264,10 +264,10 @@ export default function LandingSlider({
           <div key={item.id || index}>
             <Link
               {...blogLinkAnchorProps(blogHrefTarget)}
-              className="group flex flex-col bg-gradient-to-br from-white via-gray-50/50 to-white rounded-2xl shadow-lg hover:shadow-2xl overflow-hidden transition-all duration-500 h-full"
+              className="group flex flex-col bg-gradient-to-br from-white via-surface-subtle/50 to-white rounded-2xl shadow-card hover:shadow-lift overflow-hidden transition-all duration-500 h-full"
             >
               {/* Image Container with Overlay */}
-              <div className="relative w-full h-56 bg-gradient-to-br from-gray-200 to-gray-300 overflow-hidden">
+              <div className="relative w-full h-56 bg-gradient-to-br from-line to-line-strong overflow-hidden">
                 {imageUrl ? (
                   <>
                     <Image
@@ -284,48 +284,48 @@ export default function LandingSlider({
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                   </>
                 ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-gray-200 via-gray-100 to-gray-200 flex items-center justify-center">
+                  <div className="w-full h-full bg-gradient-to-br from-line via-gray-100 to-gray-200 flex items-center justify-center">
                     <div className="text-center">
-                      <div className="w-16 h-16 mx-auto mb-2 bg-gray-300 rounded-lg flex items-center justify-center">
-                        <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <div className="w-16 h-16 mx-auto mb-2 bg-line rounded-xl flex items-center justify-center">
+                        <svg className="w-8 h-8 text-ink-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
                       </div>
-                      <span className="text-gray-400 text-xs">No Image</span>
+                      <span className="text-ink-subtle text-xs">No Image</span>
                     </div>
                   </div>
                 )}
                 
                 {/* Decorative Corner Element */}
-                <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-[#143087]/10 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-brand/10 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
 
               {/* Content Section */}
               <div className="p-5 lg:p-6 flex flex-col flex-1 relative">
                 {/* Background Decorative Element */}
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#143087]/5 to-transparent rounded-full blur-2xl -z-0" />
+                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-brand/5 to-transparent rounded-full blur-2xl -z-0" />
                 
                 {blogTitle && (
-                  <h3 className="text-lg lg:text-xl font-bold text-[#1e1e1e] mb-3 line-clamp-2 min-h-[56px] group-hover:text-[#143087] transition-colors duration-300 relative z-10">
+                  <h3 className="text-lg lg:text-xl font-bold text-ink mb-3 line-clamp-2 min-h-[56px] group-hover:text-brand transition-colors duration-300 relative z-10">
                     {blogTitle}
                   </h3>
                 )}
                 
                 {blogDescription && (
-                  <p className="text-sm lg:text-base text-gray-600 line-clamp-3 leading-relaxed mb-4 flex-1 relative z-10">
+                  <p className="text-sm lg:text-base text-ink-soft line-clamp-3 leading-relaxed mb-4 flex-1 relative z-10">
                     {blogDescription}
                   </p>
                 )}
 
                 {/* Read More Indicator */}
-                <div className="flex items-center gap-2 text-[#143087] font-semibold text-sm mt-auto relative z-10 group-hover:gap-3 transition-all duration-300">
+                <div className="flex items-center gap-2 text-brand font-semibold text-sm mt-auto relative z-10 group-hover:gap-3 transition-all duration-300">
                   <span>{locale === "ar" ? "اقرأ المزيد" : "Read More"}</span>
                   <ArrowLeft className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
 
               {/* Hover Border Effect */}
-              <div className="absolute inset-0 border-2 border-[#143087]/0 group-hover:border-[#143087]/20 rounded-2xl pointer-events-none transition-all duration-500" />
+              <div className="absolute inset-0 border-2 border-brand/0 group-hover:border-brand/20 rounded-2xl pointer-events-none transition-all duration-500" />
             </Link>
           </div>
         );
@@ -369,11 +369,11 @@ export default function LandingSlider({
                   }
                 }
               }}
-              className={`relative bg-white shadow-lg rounded-3xl overflow-hidden w-full h-[420px] flex flex-col mx-auto border border-gray-100 ${
-                isProcessing ? "cursor-wait opacity-75" : "cursor-pointer hover:shadow-xl"
+              className={`relative bg-white shadow-card rounded-3xl overflow-hidden w-full h-[420px] flex flex-col mx-auto border border-line-soft ${
+                isProcessing ? "cursor-wait opacity-75" : "cursor-pointer hover:shadow-lift"
               } transition-all`}
             >
-              <div className="relative w-full h-[180px] bg-gray-100">
+              <div className="relative w-full h-[180px] bg-brand-50">
                 {item.image?.[0]?.original && (
                   <Image
                     src={item.image[0].original}
@@ -386,8 +386,8 @@ export default function LandingSlider({
                 <div
                   className={`absolute top-4 right-4 text-sm px-3 py-1 rounded-full ${
                     item.type === "offer"
-                      ? "bg-green-600 text-white"
-                      : "bg-[#143087] text-white"
+                      ? "bg-success text-white"
+                      : "bg-brand text-white"
                   }`}
                 >
                   {locale === "ar"
@@ -404,8 +404,8 @@ export default function LandingSlider({
                 {isProcessing && (
                   <div className="absolute inset-0 bg-white/80 backdrop-blur-sm rounded-3xl flex items-center justify-center z-10">
                     <div className="flex flex-col items-center gap-2">
-                      <div className="w-8 h-8 border-4 border-[#143087] border-t-transparent rounded-full animate-spin" />
-                      <p className="text-sm text-[#143087] font-medium">
+                      <div className="w-8 h-8 border-4 border-brand border-t-transparent rounded-full animate-spin" />
+                      <p className="text-sm text-brand font-medium">
                         {locale === "ar" ? "جاري المعالجة..." : "Processing..."}
                       </p>
                     </div>
@@ -413,11 +413,11 @@ export default function LandingSlider({
                 )}
                 
                 <div>
-                  <h3 className="text-xl font-semibold text-[#1e1e1e] mb-2">
+                  <h3 className="text-xl font-semibold text-ink mb-2">
                     {item.name}
                   </h3>
                   {item.description && (
-                    <p className="text-sm text-gray-600 line-clamp-3 mb-4">
+                    <p className="text-sm text-ink-soft line-clamp-3 mb-4">
                       {item.description}
                     </p>
                   )}
@@ -425,7 +425,7 @@ export default function LandingSlider({
                 <div className="flex items-center justify-between">
                   <div>
                     {item.price && (
-                      <p className="text-2xl font-bold text-[#143087]">
+                      <p className="text-2xl font-bold text-brand">
                         {item.price} {locale === "ar" ? "ريال" : "SAR"}
                       </p>
                     )}
@@ -448,20 +448,20 @@ export default function LandingSlider({
 
         return (
           <div key={item.id || index}>
-            <div className="group h-full bg-gradient-to-br from-white via-blue-50/30 to-white rounded-2xl p-6 lg:p-8 border-2 border-gray-200/50 hover:border-[#143087]/30 shadow-lg hover:shadow-2xl transition-all duration-500 relative overflow-hidden">
+            <div className="group h-full bg-gradient-to-br from-white via-blue-50/30 to-white rounded-2xl p-6 lg:p-8 border-2 border-line-soft/50 hover:border-brand/30 shadow-card hover:shadow-lift transition-all duration-500 relative overflow-hidden">
               {/* Decorative Background Elements */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#143087]/5 to-transparent rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-[#62a0f6]/5 to-transparent rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-brand/5 to-transparent rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-sky/5 to-transparent rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               
               {/* Question Icon */}
               <div className="flex items-start gap-4 mb-4 relative z-10">
-                <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-[#143087] to-[#0f245f] rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-brand to-brand-950 rounded-xl flex items-center justify-center shadow-card group-hover:scale-110 transition-transform duration-300">
                   <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-lg lg:text-xl font-bold text-[#1e1e1e] mb-2 group-hover:text-[#143087] transition-colors duration-300 leading-tight">
+                  <h3 className="text-lg lg:text-xl font-bold text-ink mb-2 group-hover:text-brand transition-colors duration-300 leading-tight">
                     {faqQuestion}
                   </h3>
                 </div>
@@ -470,19 +470,19 @@ export default function LandingSlider({
               {/* Answer Section */}
               <div className="relative z-10">
                 <div className="flex items-start gap-3">
-                  <div className="flex-shrink-0 w-1 h-full min-h-[60px] bg-gradient-to-b from-[#143087] to-[#62a0f6] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="flex-shrink-0 w-1 h-full min-h-[60px] bg-gradient-to-b from-brand to-sky rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <div className="flex-1">
                     <FaqAnswer
                       html={faqAnswer}
                       clamp
-                      className="text-sm lg:text-base text-gray-700 leading-relaxed group-hover:text-gray-800 transition-colors duration-300"
+                      className="text-sm lg:text-base text-ink-soft leading-relaxed group-hover:text-ink transition-colors duration-300"
                     />
                   </div>
                 </div>
               </div>
               
               {/* Hover Border Effect */}
-              <div className="absolute inset-0 border-2 border-[#143087]/0 group-hover:border-[#143087]/20 rounded-2xl pointer-events-none transition-all duration-500" />
+              <div className="absolute inset-0 border-2 border-brand/0 group-hover:border-brand/20 rounded-2xl pointer-events-none transition-all duration-500" />
             </div>
           </div>
         );
@@ -497,7 +497,7 @@ export default function LandingSlider({
     return (
       <section className="w-full max-w-7xl mx-auto py-16 px-4 lg:px-0">
         <div className="text-center">
-          <p className="text-gray-600">
+          <p className="text-ink-soft">
             {locale === "ar" ? "جاري التحميل..." : "Loading..."}
           </p>
         </div>
@@ -518,12 +518,12 @@ export default function LandingSlider({
         {(title || content) && (
           <div className="text-center">
             {title && (
-              <h2 className="text-3xl sm:text-4xl font-semibold text-[#1e1e1e] mb-4">
+              <h2 className="text-3xl sm:text-4xl font-semibold text-ink mb-4">
                 {title}
               </h2>
             )}
             {content && (
-              <p className="text-lg text-[#1e1e1e] max-w-3xl mx-auto leading-relaxed">
+              <p className="text-lg text-ink max-w-3xl mx-auto leading-relaxed">
                 {content}
               </p>
             )}
@@ -556,8 +556,8 @@ export default function LandingSlider({
                 >
                   <div className={`flex items-center gap-3 px-5 py-3 rounded-2xl w-fit transition ${
                       isPrimary
-                        ? "bg-[#143087] hover:bg-[#0f245f] text-white"
-                        : "bg-transparent border-2 border-[#143087] text-[#143087] hover:bg-[#143087] hover:text-white"
+                        ? "bg-brand hover:bg-brand-950 text-white"
+                        : "bg-transparent border-2 border-brand text-brand hover:bg-brand hover:text-white"
                     } transition-transform duration-300 hover:scale-[1.03]`}>
                     <span className="text-base sm:text-lg font-medium">
                       {buttonText}

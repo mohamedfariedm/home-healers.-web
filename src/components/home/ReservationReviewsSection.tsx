@@ -1,6 +1,7 @@
 import ScrollCarousel from "@/components/ScrollCarousel";
 import { Star } from "lucide-react";
 import { getTranslations } from "@/lib/i18n";
+import { SectionHeader } from "@/components/Shared/Section";
 
 interface Review {
   id: number;
@@ -61,7 +62,7 @@ async function ReservationReviewsSection({
           <Star
             key={star}
             className={`w-4 h-4 ${
-              star <= rating ? "text-[#f8992f] fill-[#f8992f]" : "text-gray-300"
+              star <= rating ? "text-amber-400 fill-amber-400" : "text-line-strong"
             }`}
           />
         ))}
@@ -86,16 +87,13 @@ async function ReservationReviewsSection({
   };
 
   return (
-    <section className="w-full xl:w-[1280px] mx-auto mt-16 flex flex-col items-center relative z-[5]">
-      {/* Header */}
-      <div className="text-center mb-8 reveal">
-        <h2 className="text-3xl font-semibold text-gray-900">
-          {t("reservationReviews.title")}
-        </h2>
-        <p className="text-gray-500 mt-3 text-base max-w-xl mx-auto">
-          {t("reservationReviews.description")}
-        </p>
-      </div>
+    <section className="section-shell section-y relative z-[5] flex flex-col items-center">
+      <SectionHeader
+        className="reveal"
+        eyebrow={locale === "ar" ? "تقييمات موثّقة" : "Verified reviews"}
+        title={t("reservationReviews.title")}
+        description={t("reservationReviews.description")}
+      />
 
       {/* Swiper */}
       <ScrollCarousel perView="[--spv:1] md:[--spv:2] lg:[--spv:3]" label={t("reservationReviews.title")}>
@@ -105,10 +103,10 @@ async function ReservationReviewsSection({
 
           return (
             <div key={review.id}>
-              <div className="relative bg-white shadow-lg rounded-3xl overflow-hidden w-[300px] h-[420px] flex flex-col mx-auto border border-gray-100 hover:shadow-xl transition-shadow transition-transform duration-300 hover:scale-[1.03]">
+              <div className="relative bg-white shadow-card rounded-3xl overflow-hidden w-[300px] h-[420px] flex flex-col mx-auto border border-line-soft hover:shadow-card-hover transition-shadow duration-300">
                 {/* Header with Avatar */}
-                <div className="relative w-full h-[120px] bg-gradient-to-br from-primary to-[#143087] flex flex-col items-center justify-center pt-6">
-                  <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center mb-3 shadow-lg">
+                <div className="relative w-full h-[120px] bg-gradient-to-br from-sky-600 to-brand flex flex-col items-center justify-center pt-6">
+                  <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center mb-3 shadow-card">
                     <span className="text-primary font-bold text-2xl">
                       {review.client?.name?.charAt(0)?.toUpperCase() || "C"}
                     </span>
@@ -135,14 +133,14 @@ async function ReservationReviewsSection({
 
                     {/* Review Text */}
                     {reviewText && (
-                      <p className="text-gray-700 text-sm leading-relaxed line-clamp-6 text-center">
+                      <p className="text-ink-soft text-sm leading-relaxed line-clamp-6 text-center">
                         &ldquo;{reviewText}&rdquo;
                       </p>
                     )}
 
                     {/* Doctor Info */}
                     {review.doctor?.name && (
-                      <div className="mt-4 pt-4 border-t border-gray-100">
+                      <div className="mt-4 pt-4 border-t border-line-soft">
                         <div className="flex items-center justify-center gap-2">
                           <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
                             <svg
@@ -159,7 +157,7 @@ async function ReservationReviewsSection({
                               />
                             </svg>
                           </div>
-                          <span className="text-gray-600 text-sm font-medium">
+                          <span className="text-ink-soft text-sm font-medium">
                             {review.doctor.name}
                           </span>
                         </div>
@@ -168,8 +166,8 @@ async function ReservationReviewsSection({
                   </div>
 
                   {/* Footer */}
-                  <div className="mt-4 pt-4 border-t border-gray-100">
-                    <div className="flex items-center justify-between text-xs text-gray-500">
+                  <div className="mt-4 pt-4 border-t border-line-soft">
+                    <div className="flex items-center justify-between text-xs text-ink-muted">
                       <span>
                         {locale === "ar" ? "الحجز" : "Reservation"} #
                         {review.reservation_id}

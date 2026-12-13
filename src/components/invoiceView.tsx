@@ -375,13 +375,13 @@ export default function InvoiceView({ invoiceData }: InvoiceViewProps) {
           onClick={handleDownloadPDF}
           data-gtm-event="invoice_download"
           data-gtm-location="invoice_page"
-          className="mb-4 bg-blue-600 text-white hover:bg-blue-700"
+          className="mb-4 min-h-11 rounded-2xl bg-brand text-white shadow-cta hover:bg-brand-950"
         >
           تحميل الفاتورة كـ PDF
         </Button>
       </div>
 
-        <Card ref={invoiceRef} data-invoice-ref className="p-4 shadow-lg sm:p-8" dir="rtl">
+        <Card ref={invoiceRef} data-invoice-ref className="rounded-4xl border border-line-soft p-4 shadow-card sm:p-8" dir="rtl">
         {/* Header: full-width title + logo, then seller info + invoice meta */}
         <div className="flex items-center justify-between gap-3 mb-3 w-full">
           <h1 className="text-2xl font-bold">فاتورة ضريبية مبسطة</h1>
@@ -428,7 +428,7 @@ export default function InvoiceView({ invoiceData }: InvoiceViewProps) {
                 {uniqueServices.length <= 1 ? uniqueServices[0] ?? '—' : `${uniqueServices.length} خدمات`}
               </span>
             </div>
-            <div className="flex justify-between gap-4 bg-gray-100 px-3 py-2 rounded">
+            <div className="flex justify-between gap-4 bg-brand-50 px-3 py-2 rounded">
               <span className="font-medium">الرصيد:</span>
               <span className="font-bold">{fmt(balanceDue)} ر.س</span>
             </div>
@@ -445,41 +445,41 @@ export default function InvoiceView({ invoiceData }: InvoiceViewProps) {
            <div className="mb-8 overflow-x-auto" dir="rtl">
         <table className="w-full border-collapse" dir="rtl" style={{ direction: 'rtl' }}>
           <thead>
-            <tr className="bg-gray-100">
-              <th className="border border-gray-300 p-3 text-right font-medium">#</th>
-              <th className="border border-gray-300 p-3 text-right font-medium">الخدمة</th>
-              <th className="border border-gray-300 p-3 text-right font-medium">اسم العميل</th>
-              <th className="border border-gray-300 p-3 text-right font-medium">الكمية</th>
-              <th className="border border-gray-300 p-3 text-right font-medium">سعر الوحدة</th>
-              <th className="border border-gray-300 p-3 text-right font-medium">الخصم</th>
-              <th className="border border-gray-300 p-3 text-right font-medium">الإجمالي قبل الضريبة</th>
-              <th className="border border-gray-300 p-3 text-right font-medium">الضريبة</th>
-              <th className="border border-gray-300 p-3 text-right font-medium">الإجمالي</th>
+            <tr className="bg-brand-50">
+              <th className="border border-line p-3 text-right font-medium">#</th>
+              <th className="border border-line p-3 text-right font-medium">الخدمة</th>
+              <th className="border border-line p-3 text-right font-medium">اسم العميل</th>
+              <th className="border border-line p-3 text-right font-medium">الكمية</th>
+              <th className="border border-line p-3 text-right font-medium">سعر الوحدة</th>
+              <th className="border border-line p-3 text-right font-medium">الخصم</th>
+              <th className="border border-line p-3 text-right font-medium">الإجمالي قبل الضريبة</th>
+              <th className="border border-line p-3 text-right font-medium">الضريبة</th>
+              <th className="border border-line p-3 text-right font-medium">الإجمالي</th>
             </tr>
           </thead>
           <tbody>
             {rows.length === 0 ? (
               <tr>
-                <td className="border border-gray-300 p-3 text-center" colSpan={9}>
+                <td className="border border-line p-3 text-center" colSpan={9}>
                   لا توجد عناصر
                 </td>
               </tr>
             ) : (
               rows.map((r) => (
                 <tr key={r.i}>
-                  <td className="border border-gray-300 p-3 text-center">{r.i}</td>
-                  <td className="border border-gray-300 p-3 text-right">{r.serviceLabel}</td>
-                  <td className="border border-gray-300 p-3 text-right">{r.customerName}</td>
-                  <td className="border border-gray-300 p-3 text-center">{r.qty}</td>
-                  <td className="border border-gray-300 p-3 text-center">{fmt(r.price)} ر.س</td>
-                  <td className="border border-gray-300 p-3 text-center">
+                  <td className="border border-line p-3 text-center">{r.i}</td>
+                  <td className="border border-line p-3 text-right">{r.serviceLabel}</td>
+                  <td className="border border-line p-3 text-right">{r.customerName}</td>
+                  <td className="border border-line p-3 text-center">{r.qty}</td>
+                  <td className="border border-line p-3 text-center">{fmt(r.price)} ر.س</td>
+                  <td className="border border-line p-3 text-center">
                     {r.lineDiscount > 0 ? `${fmt(r.lineDiscount)} ر.س` : '—'}
                   </td>
-                  <td className="border border-gray-300 p-3 text-center">{fmt(r.lineBeforeTax)} ر.س</td>
-                  <td className="border border-gray-300 p-3 text-center">
+                  <td className="border border-line p-3 text-center">{fmt(r.lineBeforeTax)} ر.س</td>
+                  <td className="border border-line p-3 text-center">
                     {r.lineTax > 0 ? `${fmt(r.lineTax)} ر.س (${r.taxLabel})` : r.taxLabel === 'معافاه' ? 'معافاه' : '—'}
                   </td>
-                  <td className="border border-gray-300 p-3 text-center">{fmt(r.lineTotal)} ر.س</td>
+                  <td className="border border-line p-3 text-center">{fmt(r.lineTotal)} ر.س</td>
                 </tr>
               ))
             )}
@@ -498,7 +498,7 @@ export default function InvoiceView({ invoiceData }: InvoiceViewProps) {
               <QRCode value={zatcaQr} size={260} bgColor="#ffffff" fgColor="#000000" level="M" style={{ width: '100%', height: '100%' }} />
             </div>
           ) : (
-            <p className="max-w-[12rem] text-center text-sm text-gray-600">
+            <p className="max-w-[12rem] text-center text-sm text-ink-soft">
               {/* لم يتم إرسال الفاتورة إلى هيئة الزكاة بعد */}
             </p>
           )}

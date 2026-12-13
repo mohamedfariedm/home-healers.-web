@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { SectionHeader } from "@/components/Shared/Section";
 import { toSecureMediaUrl } from "@/lib/image-url";
 
 interface FeatureCardProps {
@@ -16,15 +17,15 @@ const FeatureCard: React.FC<FeatureCardProps> = ({
   description,
 }) => {
   return (
-    <div className="flex min-w-0 cursor-pointer items-start gap-4 sm:items-center sm:gap-6 reveal transition-transform duration-300 hover:scale-[1.03]">
-      <div className="flex h-[84px] w-[68px] shrink-0 items-center justify-center rounded-[5px] bg-[#62A0F6] px-3 py-5 sm:h-[120px] sm:w-[96px] sm:px-[20px] sm:py-[32px]">
-        <div className="relative h-10 w-10 sm:h-[52.5px] sm:w-[52.5px]">
+    <div className="flex min-w-0 items-start gap-4 rounded-3xl border border-white/10 bg-white/5 p-4 transition-colors duration-300 hover:bg-white/10 reveal sm:gap-5">
+      <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-sky shadow-cta sm:size-16">
+        <div className="relative h-8 w-8 sm:h-9 sm:w-9">
           <Image
             src={icon}
             alt=""
             fill
-            sizes="53px"
-            className="object-contain object-center"
+            sizes="36px"
+            className="object-contain object-center mix-blend-screen"
             quality={65}
           />
         </div>
@@ -33,7 +34,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({
         <span className="text-base font-semibold text-white sm:text-lg">
           {title}
         </span>
-        <span className="text-sm font-light leading-6 text-white sm:text-base sm:leading-7">
+        <span className="mt-1 text-sm leading-6 text-white/80 sm:text-base sm:leading-7">
           {description}
         </span>
       </div>
@@ -66,31 +67,33 @@ const FeaturesSection = ({ data, locale }: { data: any; locale: string }) => {
   };
 
   return (
-    <div className="mx-auto mt-12 flex w-full flex-col items-center gap-8 overflow-x-hidden sm:mt-16 sm:gap-10 lg:mt-24 lg:gap-14">
-      <div className="flex max-w-screen-xl flex-col items-center gap-3 px-4 text-center">
-        <span className="text-sm font-medium text-[#62a0f6] sm:text-base">
-          {data?.title}
-        </span>
-        <h2 className="text-[22px] font-semibold leading-[1.4] text-[#1e1e1e] sm:text-[28px] lg:text-[30px]">
-          <span>{subtitleParts.before}</span>
-          {subtitleParts.before ? " " : null}
-          <span className="text-[#62a0f6]">{subtitleParts.highlight}</span>
-          {subtitleParts.after ? " " : null}
-          <span>{subtitleParts.after}</span>
-        </h2>
-      </div>
+    <section className="section-y">
+      <div className="section-shell">
+        <SectionHeader
+          eyebrow={data?.title}
+          title={
+            <>
+              <span>{subtitleParts.before}</span>
+              {subtitleParts.before ? " " : null}
+              <span className="text-sky-700">{subtitleParts.highlight}</span>
+              {subtitleParts.after ? " " : null}
+              <span>{subtitleParts.after}</span>
+            </>
+          }
+        />
 
-      <div className="grid w-full grid-cols-1 gap-6 bg-[linear-gradient(135deg,_#143087_0%,_#111F4C_100%)] px-4 py-8 sm:gap-8 sm:px-8 sm:py-10 md:grid-cols-2 lg:gap-[43px] lg:p-[56px] xl:grid-cols-3">
-        {features.map((feature: any, index: number) => (
-          <FeatureCard
-            key={index}
-            icon={feature.icon}
-            title={feature.title}
-            description={feature.description}
-          />
-        ))}
+        <div className="grid grid-cols-1 gap-3 rounded-4xl bg-brand-gradient p-4 shadow-card sm:gap-4 sm:p-6 md:grid-cols-2 lg:grid-cols-3 lg:p-8">
+          {features.map((feature: any, index: number) => (
+            <FeatureCard
+              key={index}
+              icon={feature.icon}
+              title={feature.title}
+              description={feature.description}
+            />
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

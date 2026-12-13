@@ -3,6 +3,7 @@ import ScrollCarousel from "@/components/ScrollCarousel";
 import type { OfferCard as OfferCardType } from "@/types/offers";
 import { localePath, OFFERS_WEBSITE_BASE_PATH } from "@/lib/offers";
 import OfferCard from "./OfferCard";
+import { ArrowLeft, Sparkles } from "lucide-react";
 
 type OffersTeaserRailProps = {
   offers: OfferCardType[];
@@ -23,22 +24,26 @@ export default async function OffersTeaserRail({
   return (
     <section
       aria-labelledby="offers-teaser-heading"
-      className="mx-auto mt-16 w-full max-w-[1280px] px-4"
+      className="section-shell section-y"
     >
-      <div className="mb-6 flex items-end justify-between gap-4">
-        <h2
-          id="offers-teaser-heading"
-          className="text-3xl font-semibold text-gray-900"
-        >
-          {t("title")}
-        </h2>
+      <div className="mb-6 flex items-end justify-between gap-4 sm:mb-8">
+        <div className="flex flex-col gap-3">
+          <span className="hh-eyebrow w-fit border-warning/30 bg-warning-soft text-[#b45f06]">
+            <Sparkles className="size-3.5" aria-hidden />
+            {locale === "ar" ? "عروض لفترة محدودة" : "Limited-time offers"}
+          </span>
+          <h2 id="offers-teaser-heading" className="text-heading-lg text-brand">
+            {t("title")}
+          </h2>
+        </div>
         <a
           href={localePath(locale, OFFERS_WEBSITE_BASE_PATH)}
           data-gtm-event="offer_click"
           data-gtm-location="homepage_offers_teaser"
-          className="text-sm font-semibold text-primary hover:underline"
+          className="hh-btn shrink-0 border border-line bg-white text-brand hover:border-sky hover:bg-sky-50"
         >
           {t("viewAll")}
+          <ArrowLeft className="hh-forward size-4" aria-hidden />
         </a>
       </div>
 

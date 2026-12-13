@@ -13,6 +13,34 @@
     "step6": "Confirmation",
     "step6Desc": "(Confirm Booking)"
   },
+  "shell": {
+    "eyebrow": "Home visit",
+    "title": "Book your session",
+    "subtitle": "A licensed specialist comes to your home. Choose a specialty, a doctor and a time, then confirm.",
+    "stepOf": "Step {{current}} of {{total}}",
+    "summaryTitle": "Your reservation",
+    "summaryHint": "This updates as you choose.",
+    "specialty": "Specialty",
+    "doctor": "Specialist",
+    "when": "Visit",
+    "where": "Address",
+    "patient": "Patient",
+    "total": "Total",
+    "empty": "Not chosen yet",
+    "points": [
+      "Licensed specialists",
+      "Care at your home",
+      "You pick the time"
+    ],
+    "steps": {
+      "specialty": "Specialty",
+      "doctor": "Doctor",
+      "visit": "Visit",
+      "patient": "Patient",
+      "payment": "Payment",
+      "done": "Confirm"
+    }
+  },
   "step1": {
     "title": "Select Specialty or Service",
     "searchPlaceholder": "Search for specialty or service...",
@@ -56,6 +84,7 @@
     "selected": "Selected",
     "category": "Category",
     "service": "Service",
+    "servicesCount": "{{count}} services",
     "select": "Select",
     "state": "State / Province",
     "painLocationPlaceholder": "Example: Lower back – Knee – Neck",
@@ -176,7 +205,17 @@
     "selectAtLeastOneAppointment": "Please select at least one appointment",
     "morning": "AM",
     "afternoon": "PM",
-    "evening": "PM"
+    "evening": "PM",
+    "scheduleTitle": "Choose your appointments",
+    "edit": "Edit",
+    "delete": "Delete",
+    "otherDate": "Other date",
+    "morningGroup": "Morning",
+    "afternoonGroup": "Afternoon",
+    "eveningGroup": "Evening",
+    "appointmentsProgress": "{{count}} of {{total}} appointments",
+    "today": "Today",
+    "tomorrow": "Tomorrow"
   },
   "step4": {
     "title": "Patient Information",
@@ -520,4 +559,3 @@
     "walletContinue": "Continue with {method}"
   }
 }
-

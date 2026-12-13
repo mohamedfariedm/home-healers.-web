@@ -687,21 +687,21 @@ export default function OfferBookingClient({
   if (phase === "done") {
     return (
       <div className="mx-auto w-full max-w-xl px-4 py-16 text-center">
-        <div className="mx-auto mb-6 flex size-20 items-center justify-center rounded-full bg-emerald-50">
-          <CheckCircle className="size-10 text-emerald-600" />
+        <div className="mx-auto mb-6 flex size-20 items-center justify-center rounded-full bg-success-soft">
+          <CheckCircle className="size-10 text-success" />
         </div>
-        <h1 className="mb-3 text-2xl font-bold text-[#143087]">
+        <h1 className="mb-3 text-2xl font-bold text-brand">
           {t("booking.confirmedTitle")}
         </h1>
-        <p className="mb-6 text-[#4a5568]">{t("booking.confirmedBody")}</p>
+        <p className="mb-6 text-ink-soft">{t("booking.confirmedBody")}</p>
         {reservationId ? (
-          <p className="mb-8 font-semibold text-[#1e1e1e]">
+          <p className="mb-8 font-semibold text-ink">
             {t("booking.reservationNumber")}: HH-{reservationId}
           </p>
         ) : null}
         <Link
           href={localePath(locale, "/")}
-          className="inline-flex h-12 items-center rounded-xl bg-primary px-6 font-semibold text-white"
+          className="inline-flex h-12 items-center rounded-2xl bg-brand shadow-cta transition hover:bg-brand-950 px-6 font-semibold text-white"
         >
           {t("booking.goHome")}
         </Link>
@@ -711,15 +711,15 @@ export default function OfferBookingClient({
 
   return (
     <div className="mx-auto w-full min-w-0 max-w-[1280px] px-4 pb-32 pt-4 sm:px-6 sm:pt-8 lg:px-8">
-      <nav className="mb-5 text-sm text-[#4a5568]">
-        <Link href={detailsHref} className="inline-flex items-center rounded-full bg-white px-3 py-1.5 shadow-sm hover:text-primary">
+      <nav className="mb-5 text-sm text-ink-soft">
+        <Link href={detailsHref} className="inline-flex items-center rounded-full bg-white px-3 py-1.5 shadow-xs hover:text-primary">
           ← {t("booking.backToOffer")}
         </Link>
       </nav>
 
-      <section className="mb-5 overflow-hidden rounded-[28px] border border-[#e8eef8] bg-white shadow-[0_12px_40px_rgba(20,48,135,0.06)]">
+      <section className="mb-5 overflow-hidden rounded-[28px] border border-line-soft bg-white shadow-[0_12px_40px_rgba(20,48,135,0.06)]">
         <div className="grid grid-cols-1 md:grid-cols-2">
-          <div className="relative min-h-[200px] bg-[#eef4ff] md:min-h-[260px]">
+          <div className="relative min-h-[200px] bg-brand-100 md:min-h-[260px]">
             {image ? (
               <Image
                 src={image}
@@ -732,14 +732,14 @@ export default function OfferBookingClient({
             ) : null}
           </div>
           <div className="flex min-w-0 flex-col justify-center gap-3 p-5 sm:p-8">
-            <p className="w-fit rounded-full bg-[#eef4ff] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#143087]">
+            <p className="w-fit rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand">
               {t("booking.fastCheckout")}
             </p>
-            <h1 className="break-words text-2xl font-bold leading-tight text-[#1e1e1e] sm:text-3xl">
+            <h1 className="break-words text-2xl font-bold leading-tight text-ink sm:text-3xl">
               {offer.name}
             </h1>
             {sessions ? (
-              <p className="text-sm text-[#4a5568]">
+              <p className="text-sm text-ink-soft">
                 {t("sessions", { count: sessions })}
               </p>
             ) : null}
@@ -769,7 +769,7 @@ export default function OfferBookingClient({
           {summaryChips.map((chip) => (
             <span
               key={chip}
-              className="truncate rounded-2xl bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#143087] shadow-[0_8px_24px_rgba(20,48,135,0.05)]"
+              className="truncate rounded-2xl bg-white px-4 py-2.5 text-center text-sm font-semibold text-brand shadow-[0_8px_24px_rgba(20,48,135,0.05)]"
             >
               {chip}
             </span>
@@ -872,13 +872,13 @@ export default function OfferBookingClient({
         <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-white/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(16,24,40,0.08)] backdrop-blur">
           <div className="mx-auto flex w-full max-w-[1280px] items-center gap-3 lg:px-4">
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm text-[#4a5568]">{offer.name}</p>
-              <p className="font-bold text-[#143087]">
+              <p className="truncate text-sm text-ink-soft">{offer.name}</p>
+              <p className="font-bold text-brand">
                 {formatOfferPrice(offer.price, offer.currency, locale)}
               </p>
             </div>
             {ended ? (
-              <span className="rounded-xl bg-gray-100 px-4 py-3 text-sm font-semibold text-[#4a5568]">
+              <span className="rounded-xl bg-brand-50 px-4 py-3 text-sm font-semibold text-ink-soft">
                 {t("ended")}
               </span>
             ) : (
@@ -889,7 +889,7 @@ export default function OfferBookingClient({
                 data-gtm-event="offer_book_confirm"
                 data-gtm-location="offer_booking"
                 data-gtm-label={offer.name}
-                className="inline-flex h-12 min-w-[9rem] items-center justify-center rounded-xl bg-primary px-5 text-sm font-semibold text-white disabled:opacity-60"
+                className="inline-flex h-12 min-w-[9rem] items-center justify-center rounded-2xl bg-brand shadow-cta transition hover:bg-brand-950 px-5 text-sm font-semibold text-white disabled:opacity-60"
               >
                 {submitting ? (
                   <Loader2 className="size-5 animate-spin" />

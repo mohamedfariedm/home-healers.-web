@@ -273,12 +273,12 @@ export default function OffersListingClient({
     <div dir={dir} className="mx-auto w-full max-w-[1440px] px-4 py-8 pb-16 sm:px-6 sm:py-10">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
         <div className="relative min-w-0 w-full flex-1">
-          <Search className="pointer-events-none absolute top-1/2 start-3 size-4 -translate-y-1/2 text-[#4a5568]" />
+          <Search className="pointer-events-none absolute top-1/2 start-3 size-4 -translate-y-1/2 text-ink-soft" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t("searchPlaceholder")}
-            className="h-12 rounded-2xl border-[#d7e4f8] bg-[#f8fbff] ps-10 text-start"
+            className="h-12 rounded-2xl border-line bg-white ps-10 text-start shadow-xs"
           />
           {search ? (
             <button
@@ -287,7 +287,7 @@ export default function OffersListingClient({
                 setSearch("");
                 updateQuery({ name: undefined });
               }}
-              className="absolute top-1/2 end-3 -translate-y-1/2 rounded-full p-1 text-[#4a5568] hover:bg-white"
+              className="absolute top-1/2 end-3 -translate-y-1/2 rounded-full p-1 text-ink-soft hover:bg-white"
               aria-label={t("clearSearch")}
             >
               <X className="size-4" />
@@ -300,12 +300,12 @@ export default function OffersListingClient({
               <SheetTrigger asChild>
                 <Button
                   variant="outline"
-                  className="relative h-12 gap-2 rounded-2xl border-[#d7e4f8] bg-white px-3 text-[#143087] hover:bg-[#f8fbff] sm:px-4"
+                  className="relative h-12 gap-2 rounded-2xl border-line bg-white px-3 text-brand hover:bg-brand-50 sm:px-4"
                 >
                   <SlidersHorizontal className="size-4" />
                   {t("filters")}
                   {filterCount > 0 ? (
-                    <span className="flex min-w-5 items-center justify-center rounded-full bg-[#143087] px-1.5 text-[11px] font-bold text-white">
+                    <span className="flex min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-[11px] font-bold text-white">
                       {filterCount}
                     </span>
                   ) : null}
@@ -314,10 +314,10 @@ export default function OffersListingClient({
               <SheetContent
                 side="bottom"
                 dir={dir}
-                className="max-h-[88vh] overflow-y-auto rounded-t-3xl border-[#d7e4f8] bg-white text-start"
+                className="max-h-[88dvh] overflow-y-auto border-line bg-white text-start"
               >
                 <SheetHeader>
-                  <SheetTitle className="text-[#143087]">{t("filters")}</SheetTitle>
+                  <SheetTitle className="text-brand">{t("filters")}</SheetTitle>
                 </SheetHeader>
                 <div className="px-4 pb-8">{renderFilterPanel()}</div>
               </SheetContent>
@@ -329,7 +329,7 @@ export default function OffersListingClient({
             onValueChange={(value) => updateQuery({ sort: value })}
           >
             <SelectTrigger
-              className="h-12 w-full min-w-0 flex-1 rounded-2xl border-[#d7e4f8] bg-white text-start text-[#1e1e1e] sm:min-w-[190px] lg:w-auto lg:flex-none"
+              className="h-12 w-full min-w-0 flex-1 rounded-2xl border-line bg-white text-start text-ink sm:min-w-[190px] lg:w-auto lg:flex-none"
               aria-label={t("sort")}
             >
               <SelectValue placeholder={t("sort")} />
@@ -337,13 +337,13 @@ export default function OffersListingClient({
             <SelectContent
               dir={dir}
               align="start"
-              className="rounded-xl border-[#d7e4f8] bg-white text-start text-[#1e1e1e]"
+              className="rounded-xl border-line bg-white text-start text-ink"
             >
               {SORTS.map((sort) => (
                 <SelectItem
                   key={sort}
                   value={sort}
-                  className="focus:bg-[#eef4ff] focus:text-[#143087]"
+                  className="focus:bg-brand-100 focus:text-brand"
                 >
                   {t(`sortOptions.${sort}`)}
                 </SelectItem>
@@ -364,10 +364,10 @@ export default function OffersListingClient({
             event.preventDefault();
             updateQuery({ category_id: undefined });
           }}
-          className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition ${
+          className={`inline-flex min-h-10 shrink-0 items-center rounded-full border px-4 text-sm font-semibold transition ${
             !query.category_id
-              ? "bg-[#143087] text-white"
-              : "bg-[#eef4ff] text-[#143087] hover:bg-[#dbeafe]"
+              ? "border-brand bg-brand text-white shadow-cta"
+              : "border-line-soft bg-white text-ink-soft hover:border-sky hover:text-brand"
           }`}
         >
           {t("allCategories")}
@@ -390,10 +390,10 @@ export default function OffersListingClient({
                   category_id: active ? undefined : category.id,
                 });
               }}
-              className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition ${
+              className={`inline-flex min-h-10 shrink-0 items-center rounded-full border px-4 text-sm font-semibold transition ${
                 active
-                  ? "bg-[#143087] text-white"
-                  : "bg-[#eef4ff] text-[#143087] hover:bg-[#dbeafe]"
+                  ? "border-brand bg-brand text-white shadow-cta"
+                  : "border-line-soft bg-white text-ink-soft hover:border-sky hover:text-brand"
               }`}
             >
               {localizedName(category.name, locale)}
@@ -409,14 +409,14 @@ export default function OffersListingClient({
       ) : null}
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-[#4a5568]" aria-live="polite">
+        <p className="text-sm font-semibold text-ink-muted" aria-live="polite">
           {t("resultsCount", { count: resultsCount })}
         </p>
         {chips.length > 0 ? (
           <button
             type="button"
             onClick={resetFilters}
-            className="text-sm font-semibold text-primary hover:underline lg:hidden"
+            className="text-sm font-semibold text-sky-700 hover:underline lg:hidden"
           >
             {t("clearAll")}
           </button>
@@ -429,7 +429,7 @@ export default function OffersListingClient({
             <button
               key={chip.key}
               type="button"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#d7e4f8] bg-white px-3 py-1.5 text-sm text-[#143087] hover:border-[#143087]"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-3 text-sm font-semibold text-brand transition hover:border-brand"
               aria-label={t("removeFilter", { label: chip.label })}
               onClick={() => {
                 if (chip.key === "name") setSearch("");
@@ -444,16 +444,16 @@ export default function OffersListingClient({
       ) : null}
 
       <div className="mt-8 flex flex-col gap-8 lg:flex-row">
-        <aside className="hidden w-[280px] shrink-0 lg:sticky lg:top-24 lg:block lg:self-start">
-          <div className="rounded-3xl border border-[#e4edfb] bg-white p-5 text-start shadow-sm">
+        <aside className="hidden w-[290px] shrink-0 lg:sticky lg:top-28 lg:block lg:self-start">
+          <div className="rounded-4xl border border-line-soft bg-white p-5 text-start shadow-card">
             {renderFilterPanel()}
           </div>
         </aside>
 
         <div className="min-w-0 flex-1">
           {fetchError && !offers.length ? (
-            <div className="rounded-2xl border border-red-100 bg-red-50 p-6 text-center">
-              <p className="mb-3 text-[#1e1e1e]">{t("error")}</p>
+            <div className="rounded-3xl border border-danger/20 bg-danger-soft p-8 text-center">
+              <p className="mb-3 text-ink">{t("error")}</p>
               <Button type="button" onClick={() => void fetchOffers(query)}>
                 {t("retry")}
               </Button>
@@ -465,8 +465,8 @@ export default function OffersListingClient({
               ))}
             </div>
           ) : emptyKind ? (
-            <div className="rounded-2xl border border-gray-100 bg-white p-6 text-center sm:p-10">
-              <p className="mb-4 text-lg text-[#1e1e1e]">
+            <div className="rounded-4xl border border-dashed border-line bg-white p-8 text-center sm:p-12">
+              <p className="mx-auto mb-5 max-w-md text-lg font-semibold text-ink">
                 {emptyKind === "search"
                   ? t("empty.search", { query: query.name })
                   : t(`empty.${emptyKind}`)}
@@ -488,14 +488,14 @@ export default function OffersListingClient({
               ) : emptyKind === "page" ? (
                 <a
                   href={buildOffersListPath(locale, { ...query, page: 1 })}
-                  className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-white"
+                  className="inline-flex min-h-11 items-center rounded-2xl bg-brand px-5 text-sm font-semibold text-white shadow-cta hover:bg-brand-950"
                 >
                   {t("backToPage1")}
                 </a>
               ) : (
                 <a
                   href={localePath(locale, "/categories")}
-                  className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-white"
+                  className="inline-flex min-h-11 items-center rounded-2xl bg-brand px-5 text-sm font-semibold text-white shadow-cta hover:bg-brand-950"
                 >
                   {t("browseServices")}
                 </a>
@@ -526,7 +526,7 @@ export default function OffersListingClient({
                     ...query,
                     page: meta.current_page - 1,
                   })}
-                  className="rounded-lg border px-3 py-2 text-sm"
+                  className="inline-flex min-h-10 items-center rounded-xl border border-line bg-white px-4 text-sm font-semibold text-brand transition hover:border-sky"
                   onClick={() =>
                     window.scrollTo({ top: 0, behavior: "smooth" })
                   }
@@ -546,17 +546,17 @@ export default function OffersListingClient({
                   return (
                     <span key={page} className="flex items-center gap-2">
                       {prev && page - prev > 1 ? (
-                        <span className="px-1 text-[#4a5568]">…</span>
+                        <span className="px-1 text-ink-soft">…</span>
                       ) : null}
                       <a
                         href={buildOffersListPath(locale, { ...query, page })}
                         aria-current={
                           page === meta.current_page ? "page" : undefined
                         }
-                        className={`rounded-lg px-3 py-2 text-sm ${
+                        className={`inline-flex min-h-10 min-w-10 items-center justify-center rounded-xl px-3 text-sm font-semibold transition ${
                           page === meta.current_page
-                            ? "bg-[#143087] text-white"
-                            : "border"
+                            ? "bg-brand text-white shadow-cta"
+                            : "border border-line bg-white text-ink-soft hover:border-sky"
                         }`}
                       >
                         {page}
@@ -570,7 +570,7 @@ export default function OffersListingClient({
                     ...query,
                     page: meta.current_page + 1,
                   })}
-                  className="rounded-lg border px-3 py-2 text-sm"
+                  className="inline-flex min-h-10 items-center rounded-xl border border-line bg-white px-4 text-sm font-semibold text-brand transition hover:border-sky"
                 >
                   {t("pagination.next")}
                 </a>

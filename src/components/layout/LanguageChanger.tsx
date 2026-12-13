@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { Check, Globe } from "lucide-react";
 import { GTM_EVENTS, trackEvent } from "@/lib/gtm";
 
 /** Resolves the translated slug (blog/offer/category/service) lazily, so the API client is not in the initial bundle. */
@@ -72,15 +73,31 @@ export default function LanguageChanger({ locale }: { locale: string }) {
         onClick={() => setOpen((p) => !p)}
         data-gtm-event="language_menu_toggle"
         data-gtm-location="header"
-        className="flex items-center gap-1.5 rounded-full border border-[#d7e4f8] bg-white/80 px-2.5 py-1.5 backdrop-blur-sm transition hover:border-[#62a0f6] hover:bg-white"
+        className="flex h-11 items-center gap-1.5 rounded-2xl border border-line bg-white px-3 text-brand transition hover:border-sky hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky/30"
       >
-        <span aria-hidden className="h-5 w-5 shrink-0 bg-[url(/assets/images/shared/language-globe.png)] bg-cover bg-no-repeat" />
-        <span className="whitespace-nowrap text-sm font-medium leading-5 text-[#1e1e1e]">{locale === "ar" ? "Eng" : "عربى"}</span>
+        <Globe className="size-4 shrink-0 text-sky-700" aria-hidden />
+        <span className="whitespace-nowrap text-sm font-semibold leading-5">{locale === "ar" ? "EN" : "عربي"}</span>
       </button>
       {open && (
-        <div role="listbox" className="absolute end-0 top-full z-50 mt-2 w-[120px] overflow-hidden rounded-2xl border border-[#d7e4f8] bg-white shadow-[0_16px_40px_rgba(20,48,135,0.12)]">
-          <button type="button" role="option" aria-selected={locale === "en"} onClick={() => change("en")} className="block w-full px-3 py-2.5 text-start text-sm text-[#1e1e1e] hover:bg-[#eff6fe]">English</button>
-          <button type="button" role="option" aria-selected={locale === "ar"} onClick={() => change("ar")} className="block w-full px-3 py-2.5 text-start text-sm text-[#1e1e1e] hover:bg-[#eff6fe]">العربية</button>
+        <div role="listbox" className="absolute end-0 top-full z-50 mt-2 w-40 overflow-hidden rounded-2xl border border-line-soft bg-white p-1 shadow-lift animate-fade-up">
+          {(
+            [
+              ["ar", "العربية"],
+              ["en", "English"],
+            ] as const
+          ).map(([code, name]) => (
+            <button
+              key={code}
+              type="button"
+              role="option"
+              aria-selected={locale === code}
+              onClick={() => change(code)}
+              className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-start text-sm text-ink transition hover:bg-brand-100 aria-selected:font-semibold aria-selected:text-brand"
+            >
+              {name}
+              {locale === code ? <Check className="size-4 text-sky-700" aria-hidden /> : null}
+            </button>
+          ))}
         </div>
       )}
     </div>

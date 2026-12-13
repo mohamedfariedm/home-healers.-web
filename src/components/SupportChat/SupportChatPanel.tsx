@@ -56,7 +56,7 @@ function Thread({
         const el = event.currentTarget;
         stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
       }}
-      className="flex flex-1 flex-col gap-3 overflow-y-auto bg-gray-50 px-3 py-4"
+      className="flex flex-1 flex-col gap-3 overflow-y-auto bg-surface-subtle px-3 py-4"
       role="log"
       aria-live="polite"
     >
@@ -67,7 +67,7 @@ function Thread({
             stick.current = false;
             void chat.loadOlder();
           }}
-          className="mx-auto rounded-full border border-gray-300 bg-white px-3 py-1 text-xs text-gray-600 hover:bg-gray-100"
+          className="mx-auto rounded-full border border-line bg-white px-3 py-1 text-xs text-ink-soft hover:bg-brand-50"
         >
           {t("loadOlder")}
         </button>
@@ -107,14 +107,14 @@ function ConfirmDialog({
 }) {
   return (
     <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/40 p-4" role="alertdialog" aria-modal="true" aria-label={title}>
-      <div className="w-full max-w-xs rounded-2xl bg-white p-4 shadow-xl">
-        <h3 className="text-base font-semibold text-gray-900">{title}</h3>
-        <p className="mt-2 text-sm text-gray-600">{body}</p>
+      <div className="w-full max-w-xs rounded-2xl bg-white p-4 shadow-lift">
+        <h3 className="text-base font-semibold text-ink">{title}</h3>
+        <p className="mt-2 text-sm text-ink-soft">{body}</p>
         <div className="mt-4 flex gap-2">
-          <button type="button" onClick={onCancel} className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50">
+          <button type="button" onClick={onCancel} className="flex-1 rounded-lg border border-line px-3 py-2 text-sm text-ink-soft hover:bg-surface-subtle">
             {cancel}
           </button>
-          <button type="button" onClick={onConfirm} className="flex-1 rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white hover:bg-red-700">
+          <button type="button" onClick={onConfirm} className="flex-1 rounded-lg bg-danger px-3 py-2 text-sm font-semibold text-white hover:bg-danger-strong">
             {confirm}
           </button>
         </div>
@@ -192,7 +192,7 @@ export default function SupportChatPanel({ chat, locale }: { chat: SupportChatCo
       aria-label={t("title")}
       dir={locale === "ar" ? "rtl" : "ltr"}
       lang={locale}
-      className={`fixed inset-0 z-[70] flex h-[100dvh] w-full flex-col overflow-hidden bg-white shadow-2xl outline-none sm:inset-auto sm:bottom-4 sm:end-20 sm:h-[600px] sm:max-h-[calc(100dvh-2rem)] sm:rounded-2xl sm:border sm:border-gray-200 ${
+      className={`fixed inset-0 z-[70] flex h-[100dvh] w-full flex-col overflow-hidden bg-white shadow-lift outline-none sm:inset-auto sm:bottom-4 sm:end-20 sm:h-[600px] sm:max-h-[calc(100dvh-2rem)] sm:rounded-2xl sm:border sm:border-line-soft ${
         expanded ? "sm:w-[560px] sm:h-[calc(100dvh-2rem)]" : "sm:w-[380px]"
       }`}
     >
@@ -204,7 +204,7 @@ export default function SupportChatPanel({ chat, locale }: { chat: SupportChatCo
         )}
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-sm font-semibold">{t("title")}</h2>
-          <p className="truncate text-xs text-[#dbe6ff]">{subtitle}</p>
+          <p className="truncate text-xs text-brand-200">{subtitle}</p>
         </div>
         <div className="relative flex items-center gap-0.5">
           {state.actor && view === "chat" && (
@@ -229,7 +229,7 @@ export default function SupportChatPanel({ chat, locale }: { chat: SupportChatCo
           {menuOpen && (
             <ul
               role="menu"
-              className="absolute end-0 top-full z-20 mt-2 w-60 overflow-hidden rounded-xl border border-gray-200 bg-white py-1 text-sm text-gray-800 shadow-xl"
+              className="absolute end-0 top-full z-20 mt-2 w-60 overflow-hidden rounded-xl border border-line-soft bg-white py-1 text-sm text-ink shadow-lift"
             >
               {menuItems.map((item) => (
                 <li key={item.key} role="none">
@@ -240,7 +240,7 @@ export default function SupportChatPanel({ chat, locale }: { chat: SupportChatCo
                       setMenuOpen(false);
                       item.onClick();
                     }}
-                    className="flex w-full items-center gap-2 px-3 py-2.5 text-start hover:bg-gray-50"
+                    className="flex w-full items-center gap-2 px-3 py-2.5 text-start hover:bg-surface-subtle"
                   >
                     {item.icon}
                     {item.label}
@@ -252,11 +252,11 @@ export default function SupportChatPanel({ chat, locale }: { chat: SupportChatCo
         </div>
       </header>
 
-      {!state.online && <div role="status" className="bg-amber-50 px-3 py-1.5 text-xs text-amber-800">{t("offline")}</div>}
+      {!state.online && <div role="status" className="bg-warning-soft px-3 py-1.5 text-xs text-warning-strong">{t("offline")}</div>}
       {notice && (
-        <div role="status" className="flex items-start gap-2 bg-gray-100 px-3 py-2 text-xs text-gray-700">
+        <div role="status" className="flex items-start gap-2 bg-brand-50 px-3 py-2 text-xs text-ink-soft">
           <span className="flex-1">{t(notice)}</span>
-          <button type="button" onClick={chat.dismissNotice} aria-label={t("cancel")} className="text-gray-500 hover:text-gray-800">
+          <button type="button" onClick={chat.dismissNotice} aria-label={t("cancel")} className="text-ink-muted hover:text-ink">
             <X className="h-3.5 w-3.5" aria-hidden />
           </button>
         </div>
@@ -273,24 +273,24 @@ export default function SupportChatPanel({ chat, locale }: { chat: SupportChatCo
           onCancel={state.actor ? chat.showChat : undefined}
         />
       ) : view === "history" ? (
-        <div className="flex-1 overflow-y-auto bg-gray-50">
+        <div className="flex-1 overflow-y-auto bg-surface-subtle">
           {state.historyLoading ? (
-            <p className="p-4 text-center text-sm text-gray-500">{t("loading")}</p>
+            <p className="p-4 text-center text-sm text-ink-muted">{t("loading")}</p>
           ) : state.history.length === 0 ? (
-            <p className="p-4 text-center text-sm text-gray-500">{t("noPrevious")}</p>
+            <p className="p-4 text-center text-sm text-ink-muted">{t("noPrevious")}</p>
           ) : (
-            <ul className="divide-y divide-gray-200">
+            <ul className="divide-y divide-line-soft">
               {state.history.map((item) => (
                 <li key={item.id}>
                   <button type="button" onClick={() => void chat.openArchive(item)} className="flex w-full flex-col gap-1 px-4 py-3 text-start hover:bg-white">
                     <span className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-medium text-gray-900">{t("ticketNo", { number: item.number })}</span>
-                      <span className={`rounded-full px-2 py-0.5 text-[11px] ${item.status === "open" ? "bg-[#eaf1fe] text-[#143087]" : "bg-gray-200 text-gray-700"}`}>
+                      <span className="text-sm font-medium text-ink">{t("ticketNo", { number: item.number })}</span>
+                      <span className={`rounded-full px-2 py-0.5 text-[11px] ${item.status === "open" ? "bg-sky-100 text-brand" : "bg-brand-100 text-ink-soft"}`}>
                         {item.status === "open" ? t("statusOpen") : t("statusClosed")}
                       </span>
                     </span>
-                    <span className="truncate text-xs text-gray-500">{previewOf(item, t)}</span>
-                    <span className="text-[11px] text-gray-400">
+                    <span className="truncate text-xs text-ink-muted">{previewOf(item, t)}</span>
+                    <span className="text-[11px] text-ink-subtle">
                       {new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : "en-US", { dateStyle: "medium" }).format(new Date(item.updated_at))}
                     </span>
                   </button>
@@ -302,25 +302,25 @@ export default function SupportChatPanel({ chat, locale }: { chat: SupportChatCo
       ) : view === "archive" ? (
         <Thread chat={chat} locale={locale} messages={state.archiveMessages} ticket={state.archiveTicket} readOnly />
       ) : !ticket ? (
-        <p className="flex flex-1 items-center justify-center bg-gray-50 text-sm text-gray-500">{t("loading")}</p>
+        <p className="flex flex-1 items-center justify-center bg-surface-subtle text-sm text-ink-muted">{t("loading")}</p>
       ) : (
         <>
           <Thread chat={chat} locale={locale} messages={state.messages} ticket={ticket} readOnly={false} />
           {closed ? (
-            <div className="flex flex-col items-center gap-2 border-t border-gray-200 bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-              <p className="text-sm text-gray-600">{t("closedNotice")}</p>
+            <div className="flex flex-col items-center gap-2 border-t border-line-soft bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              <p className="text-sm text-ink-soft">{t("closedNotice")}</p>
               <button
                 type="button"
                 onClick={() => void chat.startNewChat()}
                 disabled={state.busy}
-                className="w-full rounded-lg bg-[#143087] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0f2468] disabled:opacity-60"
+                className="w-full rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-950 disabled:opacity-60"
               >
                 {t("startNew")}
               </button>
             </div>
           ) : (
             <>
-              {ticket.close_requested && <p className="bg-gray-50 px-3 py-1 text-center text-xs text-gray-500">{t("eventCloseRequested")}</p>}
+              {ticket.close_requested && <p className="bg-surface-subtle px-3 py-1 text-center text-xs text-ink-muted">{t("eventCloseRequested")}</p>}
               <Composer chat={chat} locale={locale} />
             </>
           )}

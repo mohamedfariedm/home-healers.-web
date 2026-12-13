@@ -48,7 +48,7 @@ async function page({ params }: { params: Promise<{ locale: string; slug: string
         <h1 className="text-xl font-semibold">
           {isAr ? "الفاتورة غير متاحة" : "Invoice unavailable"}
         </h1>
-        <p className="mt-2 text-sm text-gray-600">
+        <p className="mt-2 text-sm text-ink-soft">
           {isAr
             ? "تعذر العثور على هذه الفاتورة. تحقق من الرابط أو حاول لاحقاً."
             : "This invoice could not be found. Check the link or try again later."}

@@ -26,10 +26,10 @@ export default function FeaturedOfferBanner({
   return (
     <section
       aria-labelledby={headingId}
-      className="w-full overflow-hidden bg-[#143087] text-white"
+      className="w-full overflow-hidden bg-brand text-white"
     >
       <div className="mx-auto grid w-full max-w-[1440px] lg:grid-cols-2">
-        <div className="relative aspect-[16/10] w-full bg-[#0f2470] sm:aspect-video lg:aspect-auto lg:min-h-[360px]">
+        <div className="relative aspect-[16/10] w-full bg-brand-950 sm:aspect-video lg:aspect-auto lg:min-h-[360px]">
           {image ? (
             <Image
               src={image}
@@ -58,7 +58,7 @@ export default function FeaturedOfferBanner({
             </p>
           ) : null}
           {discount && discount > 0 ? (
-            <span className="w-fit rounded-full bg-white px-3 py-1 text-sm font-semibold text-[#143087]">
+            <span className="w-fit rounded-full bg-white px-3 py-1 text-sm font-semibold text-brand">
               {t("off", { percent: Math.round(discount) })}
             </span>
           ) : null}
@@ -67,7 +67,7 @@ export default function FeaturedOfferBanner({
             data-gtm-event="offer_click"
             data-gtm-location="featured_offer"
             data-gtm-label={offer.name}
-            className="mt-1 inline-flex h-12 w-full items-center justify-center rounded-xl bg-primary px-6 font-semibold text-white hover:bg-[#4f8ae8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:mt-2 sm:w-fit"
+            className="mt-1 inline-flex h-12 w-full items-center justify-center rounded-xl bg-primary px-6 font-semibold text-white hover:bg-sky-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:mt-2 sm:w-fit"
           >
             {t("bookNow")}
           </a>

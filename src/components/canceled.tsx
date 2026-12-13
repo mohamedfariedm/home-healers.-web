@@ -337,96 +337,106 @@ export default function PaymentCanceled({ orderRef }: PaymentCanceledProps) {
 
   if (view === "checking" || view === "confirming") {
     return (
-      <div className="mx-auto flex min-h-screen max-w-lg flex-col items-center justify-center gap-4 px-4 text-center">
-        <Loader2 className="h-10 w-10 animate-spin text-[#143087]" />
-        <h1 className="text-xl font-semibold text-[#143087]">
-          {t("paymentReturn.confirmingTitle")}
-        </h1>
-        <p className="text-gray-600">{t("paymentReturn.confirmingMessage")}</p>
-        {view === "confirming" && (
-          <button
-            type="button"
-            onClick={() => void handleRefreshStatus()}
-            className="mt-2 rounded-lg border border-[#62a0f6] px-6 py-2 text-[#62a0f6] hover:bg-[#eff6fe]"
-          >
-            {t("paymentReturn.refreshStatus")}
-          </button>
-        )}
+      <div className="flex min-h-[80vh] items-center bg-ice-gradient px-4 py-16">
+        <div className="mx-auto flex w-full max-w-lg flex-col items-center gap-4 rounded-4xl border border-line-soft bg-white px-6 py-10 text-center shadow-card animate-fade-up sm:px-10">
+          <span className="inline-flex size-16 items-center justify-center rounded-full bg-brand-100 ring-8 ring-brand-50">
+            <Loader2 className="size-8 animate-spin text-brand" aria-hidden />
+          </span>
+          <h1 className="text-heading-sm font-bold text-brand" aria-live="polite">
+            {t("paymentReturn.confirmingTitle")}
+          </h1>
+          <p className="text-pretty text-ink-soft">{t("paymentReturn.confirmingMessage")}</p>
+          {view === "confirming" && (
+            <button
+              type="button"
+              onClick={() => void handleRefreshStatus()}
+              className="mt-2 inline-flex min-h-12 items-center justify-center rounded-2xl border border-line px-6 font-semibold text-brand transition hover:border-brand hover:bg-brand-50"
+            >
+              {t("paymentReturn.refreshStatus")}
+            </button>
+          )}
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 py-12" dir="rtl">
-      <div className="text-center py-12">
-        <div className="w-24 h-24 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
-          <Ban className="w-12 h-12 text-amber-600" />
-        </div>
-        <h1 className="text-3xl font-bold text-amber-800 mb-4">
-          {t("paymentReturn.canceledTitle")}
-        </h1>
-        <p className="text-lg text-gray-600 mb-6">
-          {t("paymentReturn.canceledMessage")}
-        </p>
-        {reservationId && (
-          <div className="inline-flex items-center gap-2 px-6 py-3 bg-amber-50 border border-amber-200 rounded-lg">
-            <span className="text-amber-800 font-medium">{t("step6.reservationNumber")}:</span>
-            <span className="text-amber-700 font-bold">HH-{reservationId}</span>
-          </div>
-        )}
-        {orderRef && (
-          <p className="text-sm text-gray-500 mt-3">
-            {t("paymentReturn.orderRef")}: {orderRef}
+    <div className="bg-ice-gradient px-4 pb-20 pt-10 sm:px-6 sm:pt-16">
+      <div className="mx-auto max-w-2xl space-y-6">
+        <div className="rounded-4xl border border-line-soft bg-white px-6 py-10 text-center shadow-card animate-fade-up sm:px-12 sm:py-12">
+          <span className="mx-auto mb-6 inline-flex size-20 items-center justify-center rounded-full bg-warning-soft ring-8 ring-warning/10">
+            <Ban className="size-10 text-warning" aria-hidden />
+          </span>
+          <h1 className="mb-3 text-balance text-heading font-bold text-brand sm:text-heading-lg">
+            {t("paymentReturn.canceledTitle")}
+          </h1>
+          <p className="mx-auto mb-6 max-w-lg text-pretty text-body-lg text-ink-soft">
+            {t("paymentReturn.canceledMessage")}
           </p>
-        )}
-      </div>
-
-      {bookingData && Object.keys(bookingData).length > 0 && (
-        <div className="bg-white rounded-2xl shadow-md p-6">
-          <h2 className="text-xl font-bold mb-6 flex items-center gap-2">
-            <User className="w-6 h-6 text-[#62a0f6]" />
-            {t("paymentReturn.bookingSummary")}
-          </h2>
-          <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-            <span className="font-medium">
-              {bookingData.pricing?.total ?? 0} {t("step5.currency")}
-            </span>
-            <span className="text-gray-600">{t("step5.totalAmount")}</span>
-          </div>
-        </div>
-      )}
-
-      <div className="flex flex-col sm:flex-row gap-4 justify-center">
-        <button
-          type="button"
-          onClick={handleRetryPayment}
-          disabled={isLoading || !reservationId || retryBlocked}
-          data-gtm-event="payment_retry"
-          data-gtm-location="payment_canceled"
-          className="flex items-center justify-center gap-2 px-8 py-3 bg-[#62a0f6] text-white rounded-lg hover:bg-[#5090e6] disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
-        >
-          {isLoading ? (
-            <>
-              <Loader2 className="w-5 h-5 animate-spin" />
-              {t("step5.processing")}
-            </>
-          ) : (
-            <>
-              <RefreshCw className="w-5 h-5" />
-              {t("paymentReturn.retryPayment")}
-            </>
+          {reservationId && (
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-warning/25 bg-warning-soft px-5 py-3">
+              <span className="font-medium text-warning-strong">{t("step6.reservationNumber")}:</span>
+              <span dir="ltr" className="font-bold tracking-wide text-warning-strong">HH-{reservationId}</span>
+            </div>
           )}
-        </button>
-        <button
-          type="button"
-          onClick={handleGoHome}
-          data-gtm-event="go_home_click"
-          data-gtm-location="payment_canceled"
-          className="flex items-center justify-center gap-2 px-8 py-3 bg-[#143087] text-white rounded-lg hover:bg-[#0f2470] transition-colors"
-        >
-          <Home className="w-5 h-5" />
-          {t("step6.goHome")}
-        </button>
+          {orderRef && (
+            <p className="mt-3 text-sm text-ink-muted">
+              {t("paymentReturn.orderRef")}: <span dir="ltr">{orderRef}</span>
+            </p>
+          )}
+        </div>
+
+        {bookingData && Object.keys(bookingData).length > 0 && (
+          <div className="rounded-3xl border border-line-soft bg-white p-5 shadow-soft sm:p-6">
+            <h2 className="mb-4 flex items-center gap-3 text-heading-sm font-bold text-brand">
+              <span className="inline-flex size-10 items-center justify-center rounded-2xl bg-sky-50 text-brand">
+                <User className="size-5" aria-hidden />
+              </span>
+              {t("paymentReturn.bookingSummary")}
+            </h2>
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-4 rounded-2xl bg-surface-subtle p-3">
+                <span className="text-ink-soft">{t("step5.totalAmount")}</span>
+                <span className="text-end font-bold text-ink">
+                  {bookingData.pricing?.total ?? 0} {t("step5.currency")}
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <div className="flex flex-col justify-center gap-3 sm:flex-row">
+          <button
+            type="button"
+            onClick={handleRetryPayment}
+            disabled={isLoading || !reservationId || retryBlocked}
+            data-gtm-event="payment_retry"
+            data-gtm-location="payment_canceled"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-brand px-7 font-semibold text-white shadow-cta transition hover:bg-brand-950 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-line disabled:shadow-none"
+          >
+            {isLoading ? (
+              <>
+                <Loader2 className="size-5 animate-spin" aria-hidden />
+                {t("step5.processing")}
+              </>
+            ) : (
+              <>
+                <RefreshCw className="size-5" aria-hidden />
+                {t("paymentReturn.retryPayment")}
+              </>
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={handleGoHome}
+            data-gtm-event="go_home_click"
+            data-gtm-location="payment_canceled"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-line bg-white px-7 font-semibold text-brand transition hover:border-brand hover:bg-brand-50"
+          >
+            <Home className="size-5" aria-hidden />
+            {t("step6.goHome")}
+          </button>
+        </div>
       </div>
     </div>
   );

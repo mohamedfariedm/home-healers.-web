@@ -136,7 +136,7 @@ async function page({
   });
 
   return (
-    <div className="page-shell">
+    <div className="relative w-full bg-ice-gradient pb-24 sm:pb-12">
       {redirectTarget ? <BlogRedirect to={redirectTarget} /> : null}
       <script
         type="application/ld+json"

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import dynamic from "next/dynamic";
 import Hero from "@/components/home/Hero";
 import Bannar from "@/components/home/Bannar";
+import HowItWorks from "@/components/home/HowItWorks";
 import { DeferredClientReviews, DeferredOffers, DeferredOurStory, DeferredReservationReviews } from "@/components/home/DeferredSections";
 import { getHeroImageUrls } from "@/lib/image-url";
 import { createMetadata } from "@/lib/seo";
@@ -48,6 +49,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           })),
         }}
       />
+      <HowItWorks locale={locale} />
       <AboutApp
         locale={locale}
         data={(categories?.data || []).slice(0, 6).map(slimCategoryCard)}

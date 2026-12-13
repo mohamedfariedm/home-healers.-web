@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { ShowMore } from "@/components/ShowMore";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Newspaper } from "lucide-react";
 import Link from "next/link";
 import { getLocalizedImageUrl } from "@/lib/image-url";
 import {
@@ -11,40 +10,10 @@ import {
   formatApiDate,
   getNewsTitle,
 } from "@/lib/slugs";
+import EmptyState from "@/components/Shared/EmptyState";
+import { cn } from "@/lib/utils";
 
-// ===== Settings =====
 const ITEMS_PER_PAGE = 9;
-
-// ===== Animations =====
-const cardVariants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-  hover: {
-    scale: 1.02,
-    boxShadow: "0 12px 22px rgba(0,0,0,0.12)",
-    transition: { duration: 0.3, ease: "easeOut" },
-  },
-  tap: { scale: 0.98 },
-};
-
-const containerVariants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { staggerChildren: 0.15, ease: [0.4, 0, 0.2, 1] },
-  },
-};
-
-const pageVariants = {
-  initial: { scale: 1, color: "#1e1e1e" },
-  active: {
-    scale: 1.3,
-    color: "#62a0f6",
-    transition: { type: "spring", stiffness: 300, damping: 20 },
-  },
-  hover: { scale: 1.2, color: "#4287f5" },
-};
 
 type BlogAnimationSectionProps = {
   locale: string;
@@ -60,23 +29,24 @@ const BlogAnimationSection = ({
 
   const totalPages = useMemo(
     () => Math.max(1, Math.ceil((data?.length || 0) / ITEMS_PER_PAGE)),
-    [data]
+    [data],
   );
   const startIndex = (activePage - 1) * ITEMS_PER_PAGE;
   const currentCards = useMemo(
     () => data?.slice(startIndex, startIndex + ITEMS_PER_PAGE) || [],
-    [data, startIndex]
+    [data, startIndex],
   );
 
-  const goPrev = () => setActivePage((p) => Math.max(1, p - 1));
-  const goNext = () => setActivePage((p) => Math.min(totalPages, p + 1));
+  const goTo = (page: number) => {
+    setActivePage(page);
+    document.getElementById("blog-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const formatDate = (dateString: string) => formatApiDate(dateString, locale);
   const formatPage = (page: number) =>
     page.toLocaleString(isRTL ? "ar-EG" : "en-US");
 
-  // Strip HTML for teaser text
-  const truncateDescription = (html: string, maxLength: number = 120) => {
+  const truncateDescription = (html: string, maxLength = 120) => {
     if (!html) return "";
     const text = html
       .replace(/<[^>]+>/g, "")
@@ -85,126 +55,126 @@ const BlogAnimationSection = ({
     return text.length > maxLength ? text.slice(0, maxLength) + "…" : text;
   };
 
-  // Localized strings
   const t = {
     prev: isRTL ? "الصفحة السابقة" : "Previous Page",
     next: isRTL ? "الصفحة التالية" : "Next Page",
+    read: isRTL ? "اقرأ المقال" : "Read article",
+    empty: isRTL ? "لا توجد مقالات حالياً." : "No articles available yet.",
   };
 
-  if (!data || data.length === 0) return null;
+  if (!data || data.length === 0) {
+    return (
+      <div className="section-shell py-12">
+        <EmptyState icon={<Newspaper />} title={t.empty} />
+      </div>
+    );
+  }
 
   return (
-    <>
-      <div className="mx-auto max-w-screen-xl px-4 py-10 sm:px-6 sm:py-16 reveal" dir={isRTL ? "rtl" : "ltr"}>
-        <div
-          className={`grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 xl:grid-cols-3 xl:gap-10 ${
-            isRTL ? "text-right" : "text-left"
-          }`}
-        >
-          {currentCards.map((card: any) => {
-            const href = blogLinkHref(locale, card);
-            const title = getNewsTitle(card, locale);
-            const img =
-              getLocalizedImageUrl(card?.image, locale) ||
-              "/assets/images/placeholder.jpg";
-            return (
-              <Link
-                {...blogLinkAnchorProps(href)}
-                key={card.id}
-                className="min-w-0 rounded-[24px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#62a0f6]"
-              >
-                <div className="relative mx-auto flex h-full w-full max-w-[400px] flex-col overflow-hidden rounded-[24px] border border-[#d7e4f8] bg-white shadow-[0_10px_30px_rgba(20,48,135,0.08)] reveal transition-transform duration-300 hover:scale-[1.03]">
-                  <div
-                    className="mx-3 mt-3 aspect-[4/3] rounded-[20px] bg-cover bg-center bg-no-repeat sm:mx-4 sm:mt-4"
-                    style={{
-                      backgroundImage: `url(${img})`,
-                    }}
-                    aria-label={title}
+    <div id="blog-grid" className="section-shell scroll-mt-28 py-8 sm:py-12">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
+        {currentCards.map((card: any) => {
+          const href = blogLinkHref(locale, card);
+          const title = getNewsTitle(card, locale);
+          const img =
+            getLocalizedImageUrl(card?.image, locale) ||
+            "/assets/images/placeholder.jpg";
+          return (
+            <Link
+              {...blogLinkAnchorProps(href)}
+              key={`${card.id ?? "blog"}-${href}`}
+              className="group block h-full overflow-hidden rounded-3xl border border-line-soft bg-white shadow-soft transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:border-sky/40 hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-sky reveal"
+            >
+              <span className="flex h-full flex-col">
+                <span className="relative block aspect-[16/10] overflow-hidden bg-sky-50">
+                  <img
+                    src={img}
+                    alt=""
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
-
-                  <div
-                    className={`flex flex-1 flex-col gap-3 px-4 pt-4 pb-20 sm:gap-4 sm:px-6 ${
-                      isRTL ? "text-right" : "text-left"
-                    }`}
-                  >
-                    <span className="text-sm font-medium text-[#62a0f6]">
-                      {formatDate(card?.date)}
-                    </span>
-                    <h3 className="line-clamp-2 break-words text-lg font-semibold text-[#1e1e1e] sm:text-xl">
-                      {title}
-                    </h3>
-                    <p className="line-clamp-3 text-sm font-light leading-7 text-[#1e1e1e] sm:leading-8">
-                      {truncateDescription(card?.description)}
-                    </p>
-                  </div>
-
-                  <ShowMore locale={locale} />
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+                </span>
+                <span className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
+                  <span className="text-caption font-semibold text-sky-700">
+                    {formatDate(card?.date)}
+                  </span>
+                  <span className="line-clamp-2 text-base font-bold leading-7 text-brand sm:text-lg">
+                    {title}
+                  </span>
+                  <span className="line-clamp-3 text-sm leading-6 text-ink-soft">
+                    {truncateDescription(card?.description)}
+                  </span>
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-sm font-semibold text-brand">
+                    {t.read}
+                    <ArrowLeft className="hh-forward size-4" aria-hidden />
+                  </span>
+                </span>
+              </span>
+            </Link>
+          );
+        })}
       </div>
 
-      {/* Pagination */}
       {totalPages > 1 && (
-        <div className="mt-8 mb-10 flex w-full justify-center px-4 sm:mt-12 reveal" dir={isRTL ? "rtl" : "ltr"}>
-          <div className="flex max-w-full flex-wrap items-center justify-center gap-3 select-none sm:gap-6">
-            <button onClick={goPrev} disabled={activePage === 1} aria-label={t.prev} aria-disabled={activePage === 1} className="p-2 rounded-full text-[#143087] disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 transition-transform" type="button">
-              {isRTL ? (
-                <ChevronRight size={28} strokeWidth={2} />
-              ) : (
-                <ChevronLeft size={28} strokeWidth={2} />
-              )}
-            </button>
+        <nav className="mt-8 flex items-center justify-center gap-2" aria-label={isRTL ? "ترقيم المقالات" : "Article pages"}>
+          <button
+            type="button"
+            onClick={() => goTo(Math.max(1, activePage - 1))}
+            disabled={activePage === 1}
+            aria-label={t.prev}
+            className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-white text-brand transition hover:border-brand disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {isRTL ? <ChevronRight className="size-5" /> : <ChevronLeft className="size-5" />}
+          </button>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map(
-                (page) => {
-                  const isActive = page === activePage;
-                  const withinWindow =
-                    page === 1 ||
-                    page === totalPages ||
-                    (page >= activePage - 1 && page <= activePage + 1);
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
+            const isActive = page === activePage;
+            const withinWindow =
+              page === 1 ||
+              page === totalPages ||
+              (page >= activePage - 1 && page <= activePage + 1);
+            const showEllipsisBefore = page === activePage - 2 && activePage > 3;
+            const showEllipsisAfter = page === activePage + 2 && activePage < totalPages - 2;
 
-                  const showEllipsisBefore =
-                    page === activePage - 2 && activePage > 3;
-                  const showEllipsisAfter =
-                    page === activePage + 2 && activePage < totalPages - 2;
+            if (withinWindow) {
+              return (
+                <button
+                  key={page}
+                  type="button"
+                  onClick={() => goTo(page)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={cn(
+                    "inline-flex size-11 items-center justify-center rounded-full text-sm font-semibold transition",
+                    isActive
+                      ? "bg-brand text-white shadow-cta"
+                      : "border border-line bg-white text-brand hover:border-brand",
+                  )}
+                >
+                  {formatPage(page)}
+                </button>
+              );
+            }
+            if (showEllipsisBefore || showEllipsisAfter) {
+              return (
+                <span key={`ellipsis-${page}`} className="px-1 text-ink-muted">
+                  …
+                </span>
+              );
+            }
+            return null;
+          })}
 
-                  if (withinWindow) {
-                    return (
-                      <button key={page} onClick={() => setActivePage(page)} aria-current={isActive ? "page" : undefined} className="text-xs font-medium cursor-pointer reveal transition-transform duration-300 hover:scale-[1.03]" type="button">
-                        {formatPage(page)}
-                      </button>
-                    );
-                  }
-                  if (showEllipsisBefore || showEllipsisAfter) {
-                    return (
-                      <span
-                        key={`ellipsis-${page}`}
-                        className="text-xs font-medium select-none"
-                      >
-                        …
-                      </span>
-                    );
-                  }
-                  return null;
-                }
-              )}
-            </div>
-
-            <button onClick={goNext} disabled={activePage === totalPages} aria-label={t.next} aria-disabled={activePage === totalPages} className="p-2 rounded-full text-[#143087] disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 transition-transform" type="button">
-              {isRTL ? (
-                <ChevronLeft size={28} strokeWidth={2} />
-              ) : (
-                <ChevronRight size={28} strokeWidth={2} />
-              )}
-            </button>
-          </div>
-        </div>
+          <button
+            type="button"
+            onClick={() => goTo(Math.min(totalPages, activePage + 1))}
+            disabled={activePage === totalPages}
+            aria-label={t.next}
+            className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-white text-brand transition hover:border-brand disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {isRTL ? <ChevronLeft className="size-5" /> : <ChevronRight className="size-5" />}
+          </button>
+        </nav>
       )}
-    </>
+    </div>
   );
 };
 

@@ -20,7 +20,7 @@ function Socials({ className }: { className?: string }) {
             target="_blank"
             key={social?.link}
             href={social?.link}
-            className="w-10 h-10  bg-green-400 inline border border-red-400"
+            className="w-10 h-10  bg-green-400 inline border border-danger/60"
           >
             <Image
               alt={social?.alt}

@@ -23,27 +23,27 @@ function AboutApp({
 
   return (
     <div
-      className="relative z-10 mx-auto mt-12 flex w-full max-w-[1280px] flex-col items-stretch gap-16 overflow-hidden px-4 sm:mt-16 xl:mt-[91px] xl:gap-[100px]"
+      className="section-shell section-y relative z-10 flex flex-col items-stretch gap-16 overflow-hidden xl:gap-24"
       dir={isRTL ? "rtl" : "ltr"}
     >
       <section className="w-full">
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 reveal">
           <div className="text-start max-w-2xl">
-            <span className="text-sm text-[#62a0f6] font-medium block mb-2">
+            <span className="hh-eyebrow mb-3">
               {section?.title ||
                 (isRTL ? "تخصصاتنا الطبية" : "Our medical specialties")}
             </span>
-            <h2 className="text-2xl lg:text-3xl font-semibold text-[#1e1e1e] leading-snug">
+            <h2 className="text-heading-lg text-brand">
               {isRTL ? (
                 <>
                   مجموعة من{" "}
-                  <span className="text-[#62a0f6]">التخصصات</span> الطبية
+                  <span className="text-sky">التخصصات</span> الطبية
                   المتنوعة
                 </>
               ) : (
                 <>
                   A range of{" "}
-                  <span className="text-[#62a0f6]">medical specialties</span>
+                  <span className="text-sky">medical specialties</span>
                 </>
               )}
             </h2>
@@ -52,17 +52,17 @@ function AboutApp({
             href={localePath(locale, "/categories")}
             data-gtm-event="category_click"
             data-gtm-location="homepage_specialties"
-            className="flex items-center gap-3 rounded-xl bg-[#143087] text-white px-4 py-2.5 hover:scale-105 transition-transform duration-300 shrink-0"
+            className="hh-btn shrink-0 border border-line bg-white text-brand hover:border-sky hover:bg-sky-50"
           >
-            <span className="text-base font-medium">
+            <span className="text-sm font-semibold">
               {isRTL ? "جميع التخصصات" : "All Specialties"}
             </span>
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="hh-forward h-5 w-5" />
           </Link>
         </div>
 
         {categories.length > 0 ? (
-          <div className="mt-10 grid grid-cols-1 gap-5 overflow-hidden pt-1 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-3 pt-1 sm:mt-10 sm:gap-5 lg:grid-cols-3">
             {categories.map((category: any, index: number) => {
               const serviceCount = getActiveServices(category.services).length;
               const href = categoryHrefFrom(locale, category);
@@ -74,12 +74,12 @@ function AboutApp({
                     data-gtm-event="category_click"
                     data-gtm-location="homepage_specialty_card"
                     data-gtm-label={category.name}
-                    className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-[#e6eef8] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#62a0f6] hover:shadow-[0_18px_40px_rgba(20,48,135,0.12)]"
+                    className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line-soft bg-white p-4 shadow-card transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:border-sky/60 hover:shadow-card-hover sm:p-6"
                   >
-                    <div className="pointer-events-none absolute -top-16 -end-16 h-36 w-36 rounded-full bg-[#eff6fe] opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100" />
+                    <div className="pointer-events-none absolute -top-16 -end-16 h-36 w-36 rounded-full bg-sky-100 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100" />
 
-                    <div className="relative flex items-start justify-between gap-4">
-                      <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#eff6fe] ring-1 ring-[#d7e7fb]">
+                    <div className="relative flex flex-col-reverse items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
+                      <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-sky-100 ring-1 ring-sky-200 transition-transform duration-300 group-hover:scale-105 sm:size-16">
                         <Image
                           src={
                             toSecureMediaUrl(category.icon?.[0]?.original) ||
@@ -92,10 +92,10 @@ function AboutApp({
                           width={40}
                           height={40}
                           sizes="40px"
-                          className="h-10 w-10 object-contain"
+                          className="size-8 object-contain sm:size-10"
                           />
                       </div>
-                      <span className="rounded-full bg-[#eff6fe] px-3 py-1 text-xs font-semibold text-[#143087]">
+                      <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-brand">
                         {serviceCount}{" "}
                         {isRTL
                           ? serviceCount === 1
@@ -107,11 +107,11 @@ function AboutApp({
                       </span>
                     </div>
 
-                    <h3 className="relative mt-6 text-lg font-semibold leading-7 text-[#1e1e1e] transition-colors duration-300 group-hover:text-[#143087]">
+                    <h3 className="relative mt-4 text-body font-semibold text-ink transition-colors duration-300 group-hover:text-brand sm:mt-6 sm:text-heading-sm">
                       {category.name}
                     </h3>
 
-                    <div className="relative mt-auto flex items-center gap-2 pt-5 text-sm font-medium text-[#62a0f6]">
+                    <div className="relative mt-auto flex items-center gap-2 pt-4 text-caption font-semibold text-sky-700 sm:pt-5 sm:text-sm">
                       <span>
                         {isRTL ? "استكشف التخصص" : "Explore specialty"}
                       </span>
@@ -127,7 +127,7 @@ function AboutApp({
             })}
           </div>
         ) : (
-          <p className="mt-10 text-center text-gray-600">
+          <p className="mt-10 text-center text-ink-muted">
             {isRTL ? "لا توجد تخصصات متاحة." : "No specialties available."}
           </p>
         )}

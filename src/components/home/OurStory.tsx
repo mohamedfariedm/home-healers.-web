@@ -1,8 +1,7 @@
 
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, CalendarDays } from "lucide-react";
 import Link from "next/link";
 import { parseCmsHtml } from "@/lib/parse-cms-html";
-import { ShowMore } from "@/components/ShowMore";
 import {
   blogLinkAnchorProps,
   blogLinkHref,
@@ -11,6 +10,7 @@ import {
 } from "@/lib/slugs";
 import { getLocalizedImageUrl } from "@/lib/image-url";
 import { selectHomeBlogs } from "@/lib/home-blogs";
+import { SectionHeader } from "@/components/Shared/Section";
 
 export default function OurStory({
   locale,
@@ -19,120 +19,99 @@ export default function OurStory({
   locale: string;
   data: any[];
 }) {
-
+  const isRTL = locale === "ar";
   const formatDate = (dateString: string) => formatApiDate(dateString, locale);
 
   const visibleArticles = selectHomeBlogs(data);
-
   const featuredArticle = visibleArticles?.[0];
   const otherArticles = visibleArticles?.slice(1);
 
+  const imageOf = (article: any) =>
+    getLocalizedImageUrl(article.image, locale) || "/assets/images/placeholder.jpg";
+
   return (
-    <section
-      className="main-container w-full max-w-[1280px] mx-auto px-4 py-10"
-      dir={locale === "ar" ? "rtl" : "ltr"}
-    >
-      {/* Header */}
-      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 reveal">
-        <div className="text-start">
-          <span className="text-sm text-[#62a0f6] font-medium block mb-1">
-            {locale === "ar"
-              ? "استشكف اخر المقالات الطبية"
-              : "Explore the Latest Medical Articles"}
-          </span>
-          <h2 className="text-2xl lg:text-3xl font-semibold text-[#1e1e1e] leading-snug">
-            {locale === "ar" ? "استكشف آخر " : "Explore the latest "}
-            <span className="text-[#62a0f6]">
-              {locale === "ar" ? "المقالات الطبية" : "Medical Articles"}
-            </span>
-          </h2>
-        </div>
-        <Link
-          href={`${locale === "ar" ? "" : "/en"}/blog`}
-          data-gtm-event="blog_click"
-          data-gtm-location="homepage_articles"
-        >
-          <div className="flex items-center gap-3 hover:scale-105 transition-all duration-500  rounded-xl bg-[#143087] text-white px-4 py-2 ">
-            <span className="text-base font-medium">
-              {locale === "ar" ? "جميع المقالات" : "All Articles"}
-            </span>
-            <ArrowLeft className="w-5 h-5" />
-          </div>
-        </Link>
-      </div>
-
-      {/* Featured Article */}
-      {featuredArticle && (
-        <Link
-          className="hover:scale-105 transition-all duration-500 block"
-          {...blogLinkAnchorProps(blogLinkHref(locale, featuredArticle))}
-          data-gtm-event="blog_click"
-          data-gtm-location="homepage_featured_article"
-          data-gtm-label={getNewsTitle(featuredArticle, locale)}
-        >
-          <div className="mt-12 bg-[#eff6fe] rounded-3xl overflow-hidden flex flex-col lg:flex-row gap-6 p-6 cursor-pointer hover:shadow-xl transition reveal">
-            {/* Image */}
-            <div
-              className="aspect-[4/3] w-full shrink-0 bg-cover bg-center rounded-2xl lg:w-[360px]"
-              style={{
-                backgroundImage: `url(${
-                  getLocalizedImageUrl(featuredArticle.image, locale) ||
-                  "/assets/images/placeholder.jpg"
-                })`,
-              }}
-            />
-
-            {/* Text */}
-            <div className="flex flex-col  gap-6 text-start flex-1">
-              <span className="text-sm text-[#62a0f6] font-medium w-full text-end">
-                {formatDate(featuredArticle.date)}
-              </span>
-              <h3 className="text-xl font-bold text-[#1e1e1e]">
-                {getNewsTitle(featuredArticle, locale)}
-              </h3>
-              <div className="text-[#1e1e1e] text-base font-light leading-[28px] line-clamp-6 ">
-                {parseCmsHtml(featuredArticle.description)}
-              </div>
-            </div>
-          </div>
-        </Link>
-      )}
-
-      {/* Other Articles Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
-        {otherArticles?.map((article, index) => (
+    <section className="section-shell section-y" dir={isRTL ? "rtl" : "ltr"}>
+      <SectionHeader
+        align="start"
+        eyebrow={isRTL ? "المدونة الطبية" : "Medical blog"}
+        title={isRTL ? "استكشف آخر المقالات الطبية" : "Explore the latest medical articles"}
+        action={
           <Link
-            className="hover:scale-105 transition-all duration-500"
-            key={article.id}
-            {...blogLinkAnchorProps(blogLinkHref(locale, article))}
+            href={`${isRTL ? "" : "/en"}/blog`}
             data-gtm-event="blog_click"
-            data-gtm-location="homepage_article_card"
-            data-gtm-label={getNewsTitle(article, locale)}
+            data-gtm-location="homepage_articles"
+            className="hh-btn border border-line bg-white text-brand hover:border-sky hover:bg-sky-50"
           >
-            <div className="bg-[#eff6fe] rounded-2xl p-5 h-full flex flex-col justify-between hover:shadow-md hover:scale-105 transition-all duration-500  reveal">
-              <div
-                className="mb-4 aspect-[4/3] w-full rounded-xl bg-cover bg-center"
-                style={{
-                  backgroundImage: `url(${
-                    getLocalizedImageUrl(article.image, locale) ||
-                    "/assets/images/placeholder.jpg"
-                  })`,
-                }}
-              />
-              <div className="flex flex-col gap-3 text-start">
-                <span className="text-sm text-[#62a0f6] font-medium w-full text-end">
-                  {formatDate(article.date)}
+            {isRTL ? "جميع المقالات" : "All Articles"}
+            <ArrowLeft className="hh-forward size-4" aria-hidden />
+          </Link>
+        }
+      />
+
+      <div className="grid gap-6 lg:grid-cols-12">
+        {featuredArticle && (
+          <Link
+            className="group lg:col-span-7 reveal"
+            {...blogLinkAnchorProps(blogLinkHref(locale, featuredArticle))}
+            data-gtm-event="blog_click"
+            data-gtm-location="homepage_featured_article"
+            data-gtm-label={getNewsTitle(featuredArticle, locale)}
+          >
+            <article className="hh-card flex h-full flex-col overflow-hidden">
+              <div className="relative aspect-[16/9] w-full overflow-hidden">
+                <div
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out-expo group-hover:scale-105"
+                  style={{ backgroundImage: `url(${imageOf(featuredArticle)})` }}
+                />
+              </div>
+              <div className="flex flex-1 flex-col gap-3 p-6 text-start">
+                <span className="inline-flex items-center gap-1.5 text-caption font-medium text-sky-700">
+                  <CalendarDays className="size-3.5" aria-hidden />
+                  {formatDate(featuredArticle.date)}
                 </span>
-                <h4 className="text-lg font-semibold text-[#1e1e1e]">
-                  {getNewsTitle(article, locale)}
-                </h4>
-                <div className="text-sm text-[#1e1e1e] leading-6 font-light line-clamp-4">
-                  {parseCmsHtml(article.description)}
+                <h3 className="text-heading-sm text-ink transition-colors group-hover:text-brand">
+                  {getNewsTitle(featuredArticle, locale)}
+                </h3>
+                <div className="line-clamp-3 text-body-sm text-ink-soft">
+                  {parseCmsHtml(featuredArticle.description)}
                 </div>
               </div>
-            </div>
+            </article>
           </Link>
-        ))}
+        )}
+
+        {otherArticles?.length ? (
+          <div className="flex flex-col gap-4 lg:col-span-5">
+            {otherArticles.map((article) => (
+              <Link
+                key={article.id}
+                className="group reveal"
+                {...blogLinkAnchorProps(blogLinkHref(locale, article))}
+                data-gtm-event="blog_click"
+                data-gtm-location="homepage_article_card"
+                data-gtm-label={getNewsTitle(article, locale)}
+              >
+                <article className="hh-card flex gap-4 overflow-hidden p-3">
+                  <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-2xl sm:w-28">
+                    <div
+                      className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out-expo group-hover:scale-110"
+                      style={{ backgroundImage: `url(${imageOf(article)})` }}
+                    />
+                  </div>
+                  <div className="flex min-w-0 flex-col justify-center gap-1.5 py-1 pe-2 text-start">
+                    <span className="text-caption font-medium text-sky-700">{formatDate(article.date)}</span>
+                    <h4 className="line-clamp-2 text-body font-semibold text-ink transition-colors group-hover:text-brand">
+                      {getNewsTitle(article, locale)}
+                    </h4>
+                    <div className="line-clamp-1 text-body-sm text-ink-muted">
+                      {parseCmsHtml(article.description)}
+                    </div>
+                  </div>
+                </article>
+              </Link>
+            ))}
+          </div>
+        ) : null}
       </div>
     </section>
   );

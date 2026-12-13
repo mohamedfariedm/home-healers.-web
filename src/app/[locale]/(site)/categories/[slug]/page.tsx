@@ -136,7 +136,7 @@ export default async function CategoryDetailPage({
   );
 
   return (
-    <div className="page-shell bg-white pb-12">
+    <div className="page-shell bg-ice-gradient pb-24 sm:pb-12">
       <PageHero
         title={loaded.category.name}
         breadcrumbItems={[

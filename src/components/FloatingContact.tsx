@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import SupportChatProvider, { useSupportChatContext } from "@/components/SupportChat/SupportChatProvider";
 import { buildWhatsAppUrl, formatWhatsAppNumber } from "@/lib/whatsapp";
 import { GTM_EVENTS } from "@/lib/gtm";
+import { hasOfferBookingBar, hasStickyCta } from "@/lib/sticky-cta";
 
 interface FloatingContactProps {
   settings?: any;
@@ -50,6 +51,7 @@ function FloatingContactButtons({
   const { chat } = useSupportChatContext();
   const pathname = usePathname();
   const onBooking = isBookingRoute(pathname);
+  const stickyCta = hasStickyCta(pathname) || hasOfferBookingBar(pathname);
   const isArabic = locale === "ar" || locale.startsWith("ar");
   const t = labels[isArabic ? "ar" : "en"];
 
@@ -63,7 +65,7 @@ function FloatingContactButtons({
   const whatsappUrl = buildWhatsAppUrl(whatsappPhone);
 
   const btnClass =
-    "relative flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full text-white shadow-lg transition-transform hover:scale-105";
+    "relative flex size-11 sm:size-12 items-center justify-center rounded-2xl text-white shadow-cta ring-4 ring-white/70 transition-all duration-200 ease-out-expo hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-sky/40 active:scale-95";
   const iconClass = "h-5 w-5";
 
   const actions = [
@@ -82,7 +84,7 @@ function FloatingContactButtons({
       onClick: () => chat.setOpen(true),
       badge: chat.unreadBadge,
       gtmEvent: GTM_EVENTS.LIVE_CHAT_CLICK,
-      className: "bg-[#2f6fd6] hover:bg-[#143087]",
+      className: "bg-sky-700 hover:bg-brand",
       icon: <MessagesSquare className={iconClass} aria-hidden />,
     },
     {
@@ -90,7 +92,7 @@ function FloatingContactButtons({
       label: t.phone,
       href: `tel:${phoneNumber}`,
       gtmEvent: GTM_EVENTS.PHONE_CLICK,
-      className: "bg-blue-500 hover:bg-blue-600",
+      className: "bg-brand hover:bg-brand-950",
       icon: <Phone className={iconClass} aria-hidden />,
     },
   ];
@@ -102,13 +104,13 @@ function FloatingContactButtons({
         chat.open ? "hidden sm:flex" : "flex"
       } ${
         /* Booking sticky nav is taller on very narrow viewports; keep FABs clear of Next/Back. */
-        onBooking ? "bottom-36 sm:bottom-32" : "bottom-[10%]"
+        onBooking ? "bottom-36 sm:bottom-32" : stickyCta ? "bottom-28 lg:bottom-8" : "bottom-6 sm:bottom-8"
       }`}
     >
       {actions.map((action) => (
         <div key={action.id} className="group/action relative shrink-0">
           <span
-            className="pointer-events-none absolute top-1/2 end-full me-2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-white px-2.5 py-1 text-xs font-medium text-gray-700 opacity-0 shadow-md transition-opacity duration-200 group-hover/action:opacity-100 group-focus-within/action:opacity-100 sm:me-3"
+            className="pointer-events-none absolute top-1/2 end-full me-2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-brand px-2.5 py-1 text-xs font-semibold text-white opacity-0 shadow-card transition-opacity duration-200 group-hover/action:opacity-100 group-focus-within/action:opacity-100 sm:me-3"
           >
             {action.label}
           </span>
@@ -141,7 +143,7 @@ function FloatingContactButtons({
               {action.icon}
               {"badge" in action && typeof action.badge === "number" && action.badge > 0 && (
                 <span
-                  className="absolute -end-1 -top-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-red-600 px-1 text-[11px] font-bold leading-none text-white ring-2 ring-white"
+                  className="absolute -end-1 -top-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-danger px-1 text-[11px] font-bold leading-none text-white ring-2 ring-white"
                   aria-hidden
                 >
                   {action.badge > 9 ? "9+" : action.badge}

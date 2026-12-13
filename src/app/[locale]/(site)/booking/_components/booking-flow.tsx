@@ -48,7 +48,8 @@ import {
   isBookingTourCompleted,
   resetBookingTour,
 } from "@/lib/booking-tour-storage";
-import { Compass } from "lucide-react";
+import { Check, Compass } from "lucide-react";
+import { localizedName } from "@/lib/offers";
 import { SHOW_SERVICE_SELECTION_STEP } from "@/lib/booking-config";
 import {
   getPackageCategoryList,
@@ -97,6 +98,7 @@ type BookingStep = 1 | 2 | 3 | 4 | 5 | 6;
 
 interface BookingFlowProps {
   locale: string;
+  heading?: string;
   doctorsData: any;
   servicesData: any;
   packagesData: any;
@@ -109,6 +111,7 @@ interface BookingFlowProps {
 
 export default function BookingFlow({
   locale,
+  heading,
   doctorsData,
   servicesData,
   packagesData,
@@ -620,37 +623,59 @@ export default function BookingFlow({
     });
   }, []);
 
-  const steps = [
-    {
-      step: t("steps.step1"),
-      desc: t("steps.step1Desc"),
-      active: currentStep >= 1,
-    },
-    {
-      step: t("steps.step2"),
-      desc: t("steps.step2Desc"),
-      active: currentStep >= 2,
-    },
-    {
-      step: t("steps.step3"),
-      desc: t("steps.step3Desc"),
-      active: currentStep >= 3,
-    },
-    {
-      step: t("steps.step4"),
-      desc: t("steps.step4Desc"),
-      active: currentStep >= 4,
-    },
-    {
-      step: t("steps.step5"),
-      desc: t("steps.step5Desc"),
-      active: currentStep >= 5,
-    },
-    {
-      step: t("steps.step6"),
-      desc: t("steps.step6Desc"),
-      active: currentStep >= 6,
-    },
+  const isRTL = locale === "ar" || locale?.startsWith("ar");
+  const stepLabels = [
+    t("shell.steps.specialty"),
+    t("shell.steps.doctor"),
+    t("shell.steps.visit"),
+    t("shell.steps.patient"),
+    t("shell.steps.payment"),
+    t("shell.steps.done"),
+  ];
+  const steps = stepLabels.map((label, index) => {
+    const n = (index + 1) as BookingStep;
+    const state: "done" | "current" | "upcoming" =
+      currentStep > n ? "done" : currentStep === n ? "current" : "upcoming";
+    return { label, n, state };
+  });
+  const reassurance = t("shell.points");
+  const reassurancePoints = Array.isArray(reassurance)
+    ? reassurance.filter((item): item is string => typeof item === "string")
+    : [];
+  const summarySpecialty =
+    localizedName(bookingData.selectedCategory?.name, locale) ||
+    bookingData.selectedService?.name ||
+    "";
+  const summaryDoctor = localizedName(bookingData.selectedDoctor?.name, locale);
+  const firstVisit = bookingData.selectedDates[0];
+  const summaryWhen = firstVisit
+    ? `${firstVisit.date} · ${firstVisit.time}${
+        bookingData.selectedDates.length > 1
+          ? ` +${bookingData.selectedDates.length - 1}`
+          : ""
+      }`
+    : "";
+  const summaryWhere =
+    bookingData.selectedLocation?.title ||
+    bookingData.selectedLocation?.address ||
+    bookingData.selectedLocation?.city ||
+    "";
+  const summaryPatient = bookingData.selectedPatients[0]?.name || "";
+  const summaryTotal =
+    bookingData.pricing?.total > 0
+      ? new Intl.NumberFormat(isRTL ? "ar-SA" : "en-SA", {
+          style: "currency",
+          currency: "SAR",
+          maximumFractionDigits: 0,
+        }).format(bookingData.pricing.total)
+      : "";
+  const summaryItems = [
+    { label: t("shell.specialty"), value: summarySpecialty },
+    { label: t("shell.doctor"), value: summaryDoctor },
+    { label: t("shell.when"), value: summaryWhen },
+    { label: t("shell.where"), value: summaryWhere },
+    { label: t("shell.patient"), value: summaryPatient },
+    { label: t("shell.total"), value: summaryTotal },
   ];
 
   useEffect(() => {
@@ -1287,6 +1312,10 @@ export default function BookingFlow({
     setCurrentStep((prev) => Math.max(prev - 1, 1) as BookingStep);
   };
 
+  const goToStep = (step: BookingStep) => {
+    if (step < currentStep && currentStep < 6) setCurrentStep(step);
+  };
+
   const renderStepContent = () => {
     switch (currentStep) {
       case 1:
@@ -1415,108 +1444,143 @@ export default function BookingFlow({
   }, [currentStep, tourActive]);
 
   return (
-    <div
-      className="main-container relative mx-auto my-0 flex w-full flex-col items-center px-3 pb-16 sm:px-4 md:px-6 lg:px-8"
-      dir="rtl"
-    >
-      <div className="w-full h-[180px] sm:h-[200px] md:h-[247px] bg-[url(/assets/images/shared/booking-header.webp)] bg-[length:100%_100%] bg-no-repeat absolute top-0 left-0 -z-10" />
-
+    <div className="relative mx-auto flex w-full flex-col items-center px-3 pb-20 pt-6 sm:px-6 sm:pt-8 lg:px-8">
       <div
-        className="relative mt-4 w-full max-w-[960px] rounded-2xl bg-white/20 px-2 py-3 backdrop-blur-md sm:mt-6 sm:px-4 md:mt-8"
-        data-tour="booking-stepper"
-      >
-        {/* Mobile: Compact step indicators */}
-        <div className="flex sm:hidden justify-between items-center gap-1 w-full flex-nowrap">
-          {steps.map(({ step, active }, i) => (
-            <div key={i} className="flex flex-col items-center gap-1 flex-1 min-w-0">
-              <div
-                className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all shrink-0 ${
-                  active
-                    ? "bg-[#12b669] text-white shadow-md"
-                    : "bg-white/90 text-gray-400"
-                }`}
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-ice-gradient"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute -top-24 start-1/2 -z-10 size-[420px] -translate-x-1/2 rounded-full bg-sky/20 blur-3xl rtl:translate-x-1/2"
+        aria-hidden
+      />
+
+      <header className="w-full max-w-[1200px] rounded-4xl border border-white/80 bg-white/90 p-5 shadow-card backdrop-blur-md sm:p-8">
+        <span className="hh-eyebrow">{t("shell.eyebrow")}</span>
+        <h1 className="mt-3 text-heading font-bold tracking-tight text-brand sm:text-heading-lg">
+          {heading || t("shell.title")}
+        </h1>
+        <p className="mt-2 max-w-2xl text-body-sm leading-7 text-ink-soft sm:text-body">
+          {t("shell.subtitle")}
+        </p>
+        {reassurancePoints.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {reassurancePoints.map((point) => (
+              <li
+                key={point}
+                className="inline-flex items-center gap-1.5 rounded-full border border-line-soft bg-white px-3 py-1.5 text-xs font-semibold text-ink-soft"
               >
-                {i + 1}
-              </div>
-              <span
-                className={`text-[10px] font-medium text-center leading-tight truncate w-full ${
-                  active ? "text-[#12b669]" : "text-white/80"
-                }`}
-              >
-                {step}
-              </span>
+                <span className="flex size-4 items-center justify-center rounded-full bg-success-soft">
+                  <Check className="size-3 text-success-strong" aria-hidden />
+                </span>
+                {point}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="mt-6" data-tour="booking-stepper">
+          <div className="sm:hidden">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-sm font-semibold text-brand">
+                {steps[currentStep - 1]?.label}
+              </p>
+              <p className="text-xs font-medium text-ink-muted">
+                {t("shell.stepOf", { current: currentStep, total: steps.length })}
+              </p>
+            </div>
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-brand-100">
               <div
-                className={`h-1 w-full rounded-full ${
-                  active ? "bg-[#12b669]" : "bg-white/30"
-                }`}
+                className="h-full rounded-full bg-gradient-to-l from-sky to-brand transition-all duration-500 ease-out-expo ltr:bg-gradient-to-r"
+                style={{ width: `${(currentStep / steps.length) * 100}%` }}
               />
             </div>
-          ))}
-        </div>
+          </div>
 
-        {/* Tablet and Desktop: Full step indicators — single row */}
-        <div className="hidden sm:flex flex-nowrap items-start justify-between gap-1 md:gap-2 w-full">
-          {steps.map(({ step, desc, active }, i) => (
+          <ol className="relative hidden grid-cols-6 sm:grid">
+            <div className="absolute start-[8%] end-[8%] top-5 h-1 rounded-full bg-brand-100" aria-hidden />
             <div
-              key={i}
-              className="flex flex-col items-center gap-1.5 md:gap-2 flex-1 min-w-0"
+              className="absolute start-[8%] top-5 h-1 rounded-full bg-brand transition-all duration-500 ease-out-expo"
+              style={{ width: `${((currentStep - 1) / Math.max(steps.length - 1, 1)) * 84}%` }}
+              aria-hidden
+            />
+            {steps.map(({ label, n, state }) => {
+              const reachable = state === "done" && currentStep < 6;
+              return (
+                <li key={n} className="relative z-[1] flex flex-col items-center gap-2 text-center">
+                  <button
+                    type="button"
+                    disabled={!reachable}
+                    onClick={() => reachable && goToStep(n)}
+                    className={`flex size-10 items-center justify-center rounded-full text-sm font-bold transition ${
+                      state === "current"
+                        ? "bg-brand text-white ring-4 ring-sky/25"
+                        : state === "done"
+                          ? "bg-sky text-white"
+                          : "border-2 border-line bg-white text-ink-subtle"
+                    } ${reachable ? "cursor-pointer hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky/40" : "cursor-default"}`}
+                    aria-label={label}
+                    aria-current={state === "current" ? "step" : undefined}
+                  >
+                    {state === "done" ? <Check className="h-4 w-4" aria-hidden /> : n}
+                  </button>
+                  <span
+                    className={`max-w-full truncate px-1 text-xs font-semibold ${
+                      state === "upcoming" ? "text-ink-subtle" : "text-brand"
+                    }`}
+                  >
+                    {label}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </header>
+
+      <section
+        className="mt-3 w-full max-w-[1200px] rounded-3xl border border-line-soft bg-white p-3 shadow-soft sm:mt-4 sm:p-4"
+        aria-label={t("shell.summaryTitle")}
+      >
+        <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-2 px-1">
+          <h2 className="text-sm font-bold text-brand">{t("shell.summaryTitle")}</h2>
+          <p className="hidden text-xs text-ink-muted sm:block">{t("shell.summaryHint")}</p>
+        </div>
+        <dl className="scrollbar-none -mx-3 flex snap-x gap-2 overflow-x-auto px-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6">
+          {summaryItems.map((item) => (
+            <div
+              key={item.label}
+              className={`min-w-[9.5rem] shrink-0 snap-start rounded-2xl px-3 py-2.5 sm:min-w-0 ${
+                item.value ? "bg-sky-50" : "border border-dashed border-line-soft"
+              }`}
             >
-              <div
-                className={`w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center text-xs md:text-sm font-bold transition-all shrink-0 ${
-                  active
-                    ? "bg-[#12b669] text-white shadow-md"
-                    : "bg-white text-gray-400"
+              <dt className="text-[11px] font-semibold text-ink-subtle">
+                {item.label}
+              </dt>
+              <dd
+                className={`mt-0.5 truncate text-sm font-bold ${
+                  item.value ? "text-brand" : "font-medium text-ink-subtle"
                 }`}
               >
-                {i + 1}
-              </div>
-              <span
-                className={`text-[10px] md:text-xs font-semibold text-center truncate w-full ${
-                  active ? "text-[#12b669]" : "text-white"
-                }`}
-              >
-                {step}
-              </span>
-              <span
-                className={`text-[9px] md:text-xs text-center truncate w-full hidden md:block ${
-                  active ? "text-[#12b669]" : "text-white/80"
-                }`}
-              >
-                {desc}
-              </span>
-              <div
-                className={`h-1 w-full rounded-full ${
-                  active ? "bg-[#12b669]" : "bg-white/30"
-                }`}
-              />
+                {item.value || t("shell.empty")}
+              </dd>
             </div>
           ))}
-        </div>
-      </div>
+        </dl>
+      </section>
 
-      <div className="relative mt-6 w-full max-w-[1280px] min-h-[520px] px-1 sm:mt-8 sm:min-h-[560px] sm:px-2 md:mt-10">
+      <div className="relative mt-5 w-full max-w-[1200px] min-h-[520px] px-0.5 sm:mt-6">
         {!tourActive && tourCompleted && (
           <div
-            className={`group/tour fixed z-[100] bottom-[calc(7rem+9.75rem)] sm:bottom-[calc(8rem+11.25rem)] ${
-              locale === "ar" || locale?.startsWith("ar")
-                ? "left-2 sm:left-4"
-                : "right-2 sm:right-4"
-            }`}
+            className="group/tour fixed bottom-28 start-3 z-[100] sm:start-5"
           >
             <div className="relative">
-              <span
-                className={`pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-white px-2.5 py-1 text-xs font-medium text-gray-700 shadow-md opacity-0 transition-opacity duration-200 group-hover/tour:opacity-100 group-focus-within/tour:opacity-100 ${
-                  locale === "ar" || locale?.startsWith("ar")
-                    ? "left-full ms-2 sm:ms-3"
-                    : "right-full me-2 sm:me-3"
-                }`}
-              >
+              <span className="pointer-events-none absolute start-full top-1/2 ms-2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-white px-2.5 py-1 text-xs font-medium text-ink-soft opacity-0 shadow-soft transition-opacity duration-200 group-hover/tour:opacity-100 group-focus-within/tour:opacity-100 sm:ms-3">
                 {t("tour.restart")}
               </span>
               <button
                 type="button"
                 onClick={() => setTourActive(true)}
-                className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-[#143087] text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#0f2470]"
+                className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-brand text-white shadow-card transition-transform hover:scale-105 hover:bg-brand-950"
                 aria-label={t("tour.restart")}
               >
                 <Compass className="h-5 w-5" aria-hidden />

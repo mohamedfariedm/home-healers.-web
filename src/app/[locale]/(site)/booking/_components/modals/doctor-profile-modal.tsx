@@ -66,20 +66,19 @@ export default function DoctorProfileModal({
 
   return (
     <div
-      className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50 p-4 overflow-y-auto"
-      dir="rtl"
+      className="fixed inset-0 z-[10000] flex items-end justify-center overflow-y-auto bg-brand-950/45 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-labelledby="doctor-profile-title"
     >
-      <div className="relative bg-white rounded-3xl w-full max-w-4xl max-h-[95vh] overflow-y-auto">
+      <div className="relative w-full max-w-4xl max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-4xl bg-white shadow-lift animate-sheet-up sm:max-h-[90vh] sm:rounded-3xl sm:animate-none">
         {/* Header */}
-        <div className="sticky top-0 bg-white rounded-t-3xl border-b border-gray-200 p-6 flex justify-between items-center">
-          <h2 id="doctor-profile-title" className="text-xl font-bold text-[#1e1e1e]">
+        <div className="sticky top-0 z-10 bg-white/95 backdrop-blur rounded-t-4xl sm:rounded-t-3xl border-b border-line-soft p-4 sm:p-6 flex justify-between items-center">
+          <h2 id="doctor-profile-title" className="text-heading-sm font-bold text-brand">
             الملف الشخصي للطبيب
           </h2>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-gray-100 rounded-full"
+            className="flex size-10 items-center justify-center rounded-full bg-surface-subtle text-ink-soft transition hover:bg-brand-100 hover:text-brand"
             aria-label="إغلاق نافذة الملف الشخصي"
           >
             <X className="w-6 h-6" />
@@ -88,10 +87,10 @@ export default function DoctorProfileModal({
 
         <div className="p-6 space-y-8">
           {/* Doctor Main Info */}
-          <div className="bg-white rounded-2xl border border-gray-200 p-6">
+          <div className="bg-white rounded-2xl border border-line-soft p-6">
             <div className="flex flex-col lg:flex-row gap-6">
               {/* Doctor Image */}
-              <div className="w-full lg:w-64  rounded-lg overflow-hidden">
+              <div className="w-full lg:w-64  rounded-xl overflow-hidden">
                 <Image
                   src={doctorImage}
                   alt={`صورة الطبيب ${doctor.name}`}
@@ -104,67 +103,67 @@ export default function DoctorProfileModal({
               {/* Doctor Details */}
               <div className="flex-1 space-y-4">
                 <div>
-                  <h3 className="text-2xl font-bold text-[#1e1e1e] mb-2">
+                  <h3 className="text-2xl font-bold text-ink mb-2">
                     {doctor.name}
                   </h3>
-                  <p className="text-lg text-gray-600 mb-3">
+                  <p className="text-lg text-ink-soft mb-3">
                     {displayRole}
                   </p>
                   <div className="flex items-center gap-1 mb-3">
                     {Array.from({ length: doctor.rate || 4 }).map((_, i) => (
                       <Star
                         key={i}
-                        className="w-5 h-5 text-yellow-400 fill-yellow-400"
+                        className="w-5 h-5 text-amber-400 fill-amber-400"
                         aria-hidden="true"
                       />
                     ))}
-                    <span className="text-sm text-gray-600 mr-2">
+                    <span className="text-sm text-ink-soft mr-2">
                       ({doctor.rate || 4} من 5)
                     </span>
                   </div>
-                  <p className="text-gray-600">{displayDegree}</p>
+                  <p className="text-ink-soft">{displayDegree}</p>
                 </div>
 
                 {/* Quick Stats */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                    <Clock className="w-5 h-5 text-[#62a0f6]" />
+                  <div className="flex items-center gap-3 p-3 bg-surface-subtle rounded-xl">
+                    <Clock className="w-5 h-5 text-sky" />
                     <div>
-                      <p className="text-sm text-gray-600">سنوات الخبرة</p>
+                      <p className="text-sm text-ink-soft">سنوات الخبرة</p>
                       <p className="font-semibold">{doctor.experience} سنوات</p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                    <User className="w-5 h-5 text-[#62a0f6]" />
+                  <div className="flex items-center gap-3 p-3 bg-surface-subtle rounded-xl">
+                    <User className="w-5 h-5 text-sky" />
                     <div>
-                      <p className="text-sm text-gray-600">التخصص</p>
+                      <p className="text-sm text-ink-soft">التخصص</p>
                       <p className="font-semibold">{displaySpecialist}</p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                    <MapPin className="w-5 h-5 text-[#62a0f6]" />
+                  <div className="flex items-center gap-3 p-3 bg-surface-subtle rounded-xl">
+                    <MapPin className="w-5 h-5 text-sky" />
                     <div>
-                      <p className="text-sm text-gray-600">العيادة</p>
+                      <p className="text-sm text-ink-soft">العيادة</p>
                       <p className="font-semibold">{doctor.clinic_name}</p>
                     </div>
                   </div>
 
                   {cityName && (
-                    <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                      <MapPin className="w-5 h-5 text-[#62a0f6]" />
+                    <div className="flex items-center gap-3 p-3 bg-surface-subtle rounded-xl">
+                      <MapPin className="w-5 h-5 text-sky" />
                       <div>
-                        <p className="text-sm text-gray-600">المدينة</p>
+                        <p className="text-sm text-ink-soft">المدينة</p>
                         <p className="font-semibold">{cityName}</p>
                       </div>
                     </div>
                   )}
 
-                  {/* <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                    <Clock className="w-5 h-5 text-[#62a0f6]" />
+                  {/* <div className="flex items-center gap-3 p-3 bg-surface-subtle rounded-xl">
+                    <Clock className="w-5 h-5 text-sky" />
                     <div>
-                      <p className="text-sm text-gray-600">ساعات العمل</p>
+                      <p className="text-sm text-ink-soft">ساعات العمل</p>
                       <p className="font-semibold">
                         {doctor.from} - {doctor.to}
                       </p>
@@ -177,17 +176,17 @@ export default function DoctorProfileModal({
 
           {/* Offers */}
           {doctor.offers && doctor.offers.length > 0 && (
-            <div className="bg-gradient-to-r from-teal-50 to-cyan-50 border border-teal-200 rounded-xl p-4">
-              <h3 className="text-lg font-semibold text-teal-800 mb-4">العروض المتاحة</h3>
+            <div className="bg-gradient-to-r from-success-soft to-sky-50 border border-success/30 rounded-xl p-4">
+              <h3 className="text-lg font-semibold text-success-strong mb-4">العروض المتاحة</h3>
               {doctor.offers.map((offer) => (
                 <div key={offer.id} className="flex justify-between items-center mb-3 last:mb-0">
                   <div className="flex items-center gap-2">
                     <span className="text-2xl">🎁</span>
                     <div>
-                      <p className="font-semibold text-teal-800">{offer.name}</p>
-                      <p className="text-sm text-teal-600">{offer.description}</p>
-                      <p className="text-sm text-teal-600">عدد الجلسات: {offer.sessions_count}</p>
-                      <p className="text-sm font-semibold text-teal-800">
+                      <p className="font-semibold text-success-strong">{offer.name}</p>
+                      <p className="text-sm text-success">{offer.description}</p>
+                      <p className="text-sm text-success">عدد الجلسات: {offer.sessions_count}</p>
+                      <p className="text-sm font-semibold text-success-strong">
                         السعر: {offer.price} ريال {offer.discount ? `(خصم ${offer.discount} ريال)` : ""}
                       </p>
                     </div>
@@ -197,7 +196,7 @@ export default function DoctorProfileModal({
                       updateBookingData({ selectedPackage: { ...offer, type: offer.type || "offer" } })
                       toast.success(`تم اختيار العرض: ${offer.name}`)
                     }}
-                    className="bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition-colors"
+                    className="bg-success text-white px-4 py-2 rounded-xl hover:bg-success-strong transition-colors"
                     aria-label={`الاستفادة من عرض ${offer.name}`}
                   >
                     الاستفادة من العرض
@@ -210,11 +209,11 @@ export default function DoctorProfileModal({
           {/* About Doctor */}
           <div className="space-y-6">
             <div>
-              <div className="bg-[#eff6fe] rounded-t-xl inline-block px-4 py-3">
-                <h3 className="text-lg font-bold text-[#62a0f6]">عن الطبيب</h3>
+              <div className="bg-sky-100 rounded-t-xl inline-block px-4 py-3">
+                <h3 className="text-lg font-bold text-sky">عن الطبيب</h3>
               </div>
-              <div className="bg-[#eff6fe] rounded-xl rounded-tr-none p-4">
-                <p className="text-[#1e1e1e] leading-relaxed">
+              <div className="bg-sky-100 rounded-xl rounded-tr-none p-4">
+                <p className="text-ink leading-relaxed">
                   {displayRole} في {displaySpecialist} مع خبرة {doctor.experience} سنوات في المجال الطبي. تخرج من {displayMedicalSchool} وحاصل على {displayCertification}. يتميز بخبرته الواسعة في علاج مختلف الحالات الطبية ويسعى دائماً لتقديم أفضل رعاية طبية للمرضى. يتحدث {displayLanguages}.
                 </p>
               </div>
@@ -222,16 +221,16 @@ export default function DoctorProfileModal({
 
             {/* Medical License */}
             <div>
-              <div className="bg-[#eff6fe] rounded-t-xl inline-block px-4 py-3">
-                <h3 className="text-lg font-bold text-[#62a0f6]">
+              <div className="bg-sky-100 rounded-t-xl inline-block px-4 py-3">
+                <h3 className="text-lg font-bold text-sky">
                   رقم الرخصة الطبية
                 </h3>
               </div>
-              <div className="bg-[#eff6fe] rounded-xl rounded-tr-none p-4">
-                <p className="text-[#1e1e1e] font-mono text-lg">
+              <div className="bg-sky-100 rounded-xl rounded-tr-none p-4">
+                <p className="text-ink font-mono text-lg">
                   {doctor.medical_registration_number}
                 </p>
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-ink-soft">
                   تنتهي الرخصة في: {new Date(doctor.medical_license_expiry).toLocaleDateString("ar-SA")}
                 </p>
               </div>
@@ -240,22 +239,22 @@ export default function DoctorProfileModal({
             {/* Awards and Memberships */}
             {(doctor.awards !== "qui" || doctor.memberships !== "earum") && (
               <div>
-                <div className="bg-[#eff6fe] rounded-t-xl inline-block px-4 py-3">
-                  <h3 className="text-lg font-bold text-[#62a0f6]">
+                <div className="bg-sky-100 rounded-t-xl inline-block px-4 py-3">
+                  <h3 className="text-lg font-bold text-sky">
                     الجوائز والعضويات
                   </h3>
                 </div>
-                <div className="bg-[#eff6fe] rounded-xl rounded-tr-none p-4">
+                <div className="bg-sky-100 rounded-xl rounded-tr-none p-4">
                   {doctor.awards !== "qui" && (
                     <div className="flex items-center gap-2 mb-2">
-                      <Award className="w-5 h-5 text-[#62a0f6]" />
-                      <p className="text-[#1e1e1e]">{doctor.awards}</p>
+                      <Award className="w-5 h-5 text-sky" />
+                      <p className="text-ink">{doctor.awards}</p>
                     </div>
                   )}
                   {doctor.memberships !== "earum" && (
                     <div className="flex items-center gap-2">
-                      <Award className="w-5 h-5 text-[#62a0f6]" />
-                      <p className="text-[#1e1e1e]">{doctor.memberships}</p>
+                      <Award className="w-5 h-5 text-sky" />
+                      <p className="text-ink">{doctor.memberships}</p>
                     </div>
                   )}
                 </div>
@@ -264,17 +263,17 @@ export default function DoctorProfileModal({
 
             {/* Specializations */}
             <div>
-              <div className="bg-[#eff6fe] rounded-t-xl inline-block px-4 py-3">
-                <h3 className="text-lg font-bold text-[#62a0f6]">
+              <div className="bg-sky-100 rounded-t-xl inline-block px-4 py-3">
+                <h3 className="text-lg font-bold text-sky">
                   خبرة في الحالات التالية
                 </h3>
               </div>
-              <div className="bg-[#eff6fe] rounded-xl rounded-tr-none p-4">
+              <div className="bg-sky-100 rounded-xl rounded-tr-none p-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {specializations.map((condition, index) => (
                     <div key={index} className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-[#62a0f6] rounded-full"></div>
-                      <span className="text-[#1e1e1e]">{condition}</span>
+                      <div className="w-2 h-2 bg-sky rounded-full"></div>
+                      <span className="text-ink">{condition}</span>
                     </div>
                   ))}
                 </div>
@@ -283,24 +282,24 @@ export default function DoctorProfileModal({
 
             {/* Contact Information */}
             {/* <div>
-              <div className="bg-[#eff6fe] rounded-t-xl inline-block px-4 py-3">
-                <h3 className="text-lg font-bold text-[#62a0f6]">
+              <div className="bg-sky-100 rounded-t-xl inline-block px-4 py-3">
+                <h3 className="text-lg font-bold text-sky">
                   معلومات التواصل
                 </h3>
               </div>
-              <div className="bg-[#eff6fe] rounded-xl rounded-tr-none p-4">
+              <div className="bg-sky-100 rounded-xl rounded-tr-none p-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="flex items-center gap-3">
-                    <Phone className="w-5 h-5 text-[#62a0f6]" />
+                    <Phone className="w-5 h-5 text-sky" />
                     <div>
-                      <p className="text-sm text-gray-600">رقم الهاتف</p>
+                      <p className="text-sm text-ink-soft">رقم الهاتف</p>
                       <p className="font-semibold">{phoneNumber}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Mail className="w-5 h-5 text-[#62a0f6]" />
+                    <Mail className="w-5 h-5 text-sky" />
                     <div>
-                      <p className="text-sm text-gray-600">البريد الإلكتروني</p>
+                      <p className="text-sm text-ink-soft">البريد الإلكتروني</p>
                       <p className="font-semibold">{displayEmail}</p>
                     </div>
                   </div>
@@ -311,13 +310,13 @@ export default function DoctorProfileModal({
             {/* Service Information */}
             {doctor.service && (
               <div>
-                <div className="bg-[#eff6fe] rounded-t-xl inline-block px-4 py-3">
-                  <h3 className="text-lg font-bold text-[#62a0f6]">
+                <div className="bg-sky-100 rounded-t-xl inline-block px-4 py-3">
+                  <h3 className="text-lg font-bold text-sky">
                     الخدمة الطبية
                   </h3>
                 </div>
-                <div className="bg-[#eff6fe] rounded-xl rounded-tr-none p-4">
-                  <p className="text-[#1e1e1e] font-semibold">{doctor.service.name}</p>
+                <div className="bg-sky-100 rounded-xl rounded-tr-none p-4">
+                  <p className="text-ink font-semibold">{doctor.service.name}</p>
                   <p 
                   className="editor-content"
                   dangerouslySetInnerHTML={{ __html: doctor.service.description }} />
@@ -327,15 +326,15 @@ export default function DoctorProfileModal({
           </div>
 
           {/* Pricing */}
-          <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-6">
+          <div className="bg-gradient-to-r from-sky-50 to-sky-50 border border-sky-200 rounded-xl p-6">
             <div className="text-center">
-              <h3 className="text-lg font-semibold text-[#1e1e1e] mb-2">
+              <h3 className="text-lg font-semibold text-ink mb-2">
                 سعر الاستشارة
               </h3>
-              <div className="text-3xl font-bold text-[#62a0f6] mb-4">
+              <div className="text-3xl font-bold text-sky mb-4">
                 {doctor.session_price} ريال
               </div>
-              <p className="text-sm text-gray-600 mb-4">
+              <p className="text-sm text-ink-soft mb-4">
                 شامل الفحص والاستشارة الطبية
               </p>
               <button
@@ -345,7 +344,7 @@ export default function DoctorProfileModal({
                   onClose()
                   toast.success(`تم اختيار الطبيب: ${doctor.name}`)
                 }}
-                className="bg-[#143087] text-white px-8 py-3 rounded-lg hover:bg-[#0f2470] transition-colors"
+                className="bg-brand text-white px-8 py-3 rounded-xl hover:bg-brand-950 transition-colors"
                 aria-label={`حجز موعد مع الطبيب ${doctor.name}`}
               >
                 احجز موعد الآن

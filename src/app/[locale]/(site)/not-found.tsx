@@ -2,13 +2,13 @@
 
 import React from "react";
 import Link from "next/link";
-import { Home, ArrowLeft } from "lucide-react";
+import { Home, ArrowRight, SearchX } from "lucide-react";
 import { useParams } from "next/navigation";
+import { withLocale } from "@/lib/i18n/config";
 
 export default function NotFound() {
   const params = useParams();
   const locale = params?.locale as string || "ar";
-  const isRTL = locale === "ar";
 
   const content = {
     en: {
@@ -28,60 +28,43 @@ export default function NotFound() {
   const t = content[locale as keyof typeof content] || content.ar;
 
   return (
-    <div className="min-h-[80vh] flex flex-col items-center justify-center px-4 py-20 bg-white">
-      {/* Background Decorative Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-50">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#62a0f6] rounded-full blur-[120px] opacity-10" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-[#62a0f6] rounded-full blur-[120px] opacity-10" />
-      </div>
+    <div className="relative flex min-h-[80vh] items-center justify-center overflow-hidden bg-ice-gradient px-4 py-16 sm:py-24">
+      <div aria-hidden className="pointer-events-none absolute -top-24 start-[-10%] size-[28rem] rounded-full bg-sky/20 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-32 end-[-10%] size-[28rem] rounded-full bg-brand/10 blur-3xl" />
 
-      <div className="relative z-10 text-center max-w-2xl">
-        {/* Animated 404 Text */}
-        <div className="relative inline-block reveal">
-          <span className="text-[120px] md:text-[180px] font-bold text-[#62a0f6] opacity-10 select-none">
+      <div className="relative z-10 w-full max-w-xl rounded-4xl border border-line-soft bg-white/90 px-6 py-10 text-center shadow-card backdrop-blur animate-fade-up sm:px-12 sm:py-14">
+        <div className="relative mx-auto inline-flex items-center justify-center">
+          <span aria-hidden className="select-none text-[96px] font-extrabold leading-none text-brand/10 sm:text-[140px]">
             404
           </span>
-          <div className="absolute inset-0 flex items-center justify-center">
-             <div className="w-32 h-32 md:w-48 md:h-48 bg-no-repeat bg-contain bg-center opacity-90" style={{ backgroundImage: 'url(/assets/images/404-img.png)' }} />
-          </div>
-        </div>
-
-        {/* Text Content */}
-        <div className="mt-8 reveal">
-          <h1 className="text-3xl md:text-5xl font-bold text-[#1e1e1e] mb-4">
-            {t.title}
-          </h1>
-          <p className="text-lg text-[#4a5568] max-w-md mx-auto leading-relaxed">
-            {t.description}
-          </p>
-        </div>
-
-        {/* Actions */}
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 reveal">
-          <Link
-            href={`/${locale}`}
-            className="group flex items-center gap-2 bg-[#62a0f6] text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:bg-[#4f8ae8] hover:shadow-lg hover:shadow-[#62a0f6]/20 active:scale-95 w-full sm:w-auto text-center justify-center"
+          <span
+            aria-hidden
+            className="absolute inset-0 m-auto inline-flex size-16 items-center justify-center rounded-3xl bg-brand-gradient text-white shadow-cta animate-float sm:size-20"
           >
-            <Home size={18} />
+            <SearchX className="size-8 sm:size-10" />
+          </span>
+        </div>
+
+        <h1 className="mt-6 text-balance text-heading font-bold text-brand sm:text-heading-lg">{t.title}</h1>
+        <p className="mx-auto mt-3 max-w-md text-pretty text-body text-ink-soft">{t.description}</p>
+
+        <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row">
+          <Link
+            href={withLocale(locale, "/")}
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-brand px-7 font-semibold text-white shadow-cta transition hover:bg-brand-950 active:scale-[0.98]"
+          >
+            <Home className="size-4" aria-hidden />
             <span>{t.backHome}</span>
           </Link>
-          
           <button
+            type="button"
             onClick={() => window.history.back()}
-            className="flex items-center gap-2 text-[#4a5568] px-8 py-4 rounded-full font-semibold bg-gray-50 border border-gray-100 transition-all duration-300 hover:bg-gray-100 active:scale-95 w-full sm:w-auto text-center justify-center"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-line bg-white px-7 font-semibold text-brand transition hover:border-brand hover:bg-brand-50 active:scale-[0.98]"
           >
-            <ArrowLeft size={18} className={isRTL ? "rotate-180" : ""} />
+            <ArrowRight className="hh-forward size-4" aria-hidden />
             <span>{t.goBack}</span>
           </button>
         </div>
-      </div>
-
-      {/* Decorative Icons (similar to HeroBanner) */}
-      <div className="hidden lg:block absolute top-1/4 left-20 opacity-20 animate-pulse">
-        <div className="w-8 h-8 bg-no-repeat bg-contain" style={{ backgroundImage: 'url(/assets/images/shared/hero-banner/hero-deco-1.svg)' }} />
-      </div>
-      <div className="hidden lg:block absolute bottom-1/4 right-20 opacity-20 animate-bounce">
-        <div className="w-10 h-10 bg-no-repeat bg-contain" style={{ backgroundImage: 'url(/assets/images/shared/hero-banner/hero-deco-4.svg)' }} />
       </div>
     </div>
   );

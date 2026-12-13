@@ -221,7 +221,7 @@ export default async function CategoryServicePage({
   );
 
   return (
-    <div className="page-shell bg-white pb-12">
+    <div className="page-shell bg-ice-gradient pb-24 sm:pb-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

@@ -113,8 +113,8 @@ export default function ReservationReviewForm({
               }
               className={`p-1.5 sm:p-2 rounded-full transition-all duration-200 transform hover:scale-110 ${
                 isActive
-                  ? "text-amber-400 bg-amber-50"
-                  : "text-gray-300 hover:text-amber-300 hover:bg-amber-50/50"
+                  ? "text-amber-400 bg-warning-soft"
+                  : "text-ink-subtle hover:text-amber-300 hover:bg-warning-soft/50"
               }`}
             >
               <Star
@@ -141,24 +141,24 @@ export default function ReservationReviewForm({
   // Success state
   if (isSubmitted) {
     return (
-      <div className="bg-white rounded-2xl shadow-xl p-6 sm:p-10 text-center">
+      <div className="rounded-4xl border border-line-soft bg-white p-6 text-center shadow-card animate-fade-up sm:p-10">
         <div className="relative">
-          <div className="w-24 h-24 bg-gradient-to-br from-emerald-400 to-green-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+          <div className="w-24 h-24 bg-success ring-8 ring-success/15 rounded-full flex items-center justify-center mx-auto mb-6 shadow-card">
             <CheckCircle2 className="w-12 h-12 text-white" />
           </div>
           <Sparkles className="w-6 h-6 text-amber-400 absolute top-0 right-1/4 animate-pulse" />
-          <Sparkles className="w-4 h-4 text-emerald-400 absolute top-4 left-1/4 animate-pulse delay-100" />
+          <Sparkles className="w-4 h-4 text-success absolute top-4 left-1/4 animate-pulse delay-100" />
         </div>
-        <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-3">
+        <h2 className="text-2xl sm:text-3xl font-bold text-ink mb-3">
           {t("success.title")}
         </h2>
-        <p className="text-gray-600 mb-8 max-w-md mx-auto leading-relaxed">
+        <p className="text-ink-soft mb-8 max-w-md mx-auto leading-relaxed">
           {t("success.message")}
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <button
             onClick={() => router.push(`/${locale}`)}
-            className="px-8 py-3 bg-gradient-to-r from-emerald-500 to-green-600 text-white rounded-xl hover:from-emerald-600 hover:to-green-700 transition-all font-medium shadow-md hover:shadow-lg flex items-center justify-center gap-2"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-brand px-8 font-semibold text-white shadow-cta transition hover:bg-brand-950 active:scale-[0.98]"
           >
             <Heart className="w-5 h-5" />
             {t("success.backToHome")}
@@ -169,9 +169,9 @@ export default function ReservationReviewForm({
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
+    <div className="overflow-hidden rounded-4xl border border-line-soft bg-white shadow-card">
       {/* Header */}
-      <div className="bg-gradient-to-r from-emerald-500 via-green-500 to-teal-500 p-6 sm:p-8 text-center text-white relative overflow-hidden">
+      <div className="bg-brand-gradient p-6 sm:p-8 text-center text-white relative overflow-hidden">
         <div className="relative">
           <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4">
             <Sparkles className="w-8 h-8 sm:w-10 sm:h-10 text-white" />
@@ -192,17 +192,17 @@ export default function ReservationReviewForm({
       {/* Form */}
       <form onSubmit={handleSubmit} className="p-5 sm:p-8 space-y-6">
         {/* Doctor Rating Section */}
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-5 sm:p-6 rounded-xl border border-blue-100">
+        <div className="bg-sky-50 p-5 sm:p-6 rounded-3xl border border-sky-100">
           <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-500 rounded-full flex items-center justify-center">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-sky rounded-full flex items-center justify-center">
               <Stethoscope className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </div>
-            <h2 className="text-lg sm:text-xl font-bold text-gray-800">
+            <h2 className="text-lg sm:text-xl font-bold text-ink">
               {t("doctor.title")}
             </h2>
           </div>
 
-          <p className="text-gray-600 text-center text-sm mb-4">
+          <p className="text-ink-soft text-center text-sm mb-4">
             {t("doctor.subtitle")}
           </p>
 
@@ -210,14 +210,14 @@ export default function ReservationReviewForm({
 
           <p
             className={`text-center mt-3 font-medium transition-all ${
-              formData.doctor_rate > 0 ? "text-amber-500" : "text-gray-400"
+              formData.doctor_rate > 0 ? "text-amber-500" : "text-ink-subtle"
             }`}
           >
             {getRatingLabel(formData.doctor_rate)}
           </p>
 
           <div className="mt-4">
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-ink-soft mb-2">
               {t("doctor.commentLabel")}
             </label>
             <textarea
@@ -230,23 +230,23 @@ export default function ReservationReviewForm({
               }
               placeholder={t("doctor.commentPlaceholder")}
               rows={3}
-              className="w-full px-4 py-3 border border-gray-300 rounded-xl text-right focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-gray-400 transition-all resize-none"
+              className="w-full min-h-12 px-4 py-3 border border-line rounded-2xl bg-white text-start focus:outline-none focus:ring-4 focus:ring-sky/20 focus:border-sky placeholder:text-ink-subtle transition-all resize-none"
             />
           </div>
         </div>
 
         {/* Reservation Rating Section */}
-        <div className="bg-gradient-to-r from-purple-50 to-violet-50 p-5 sm:p-6 rounded-xl border border-purple-100">
+        <div className="bg-brand-50 p-5 sm:p-6 rounded-3xl border border-brand-100">
           <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-purple-500 rounded-full flex items-center justify-center">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-brand rounded-full flex items-center justify-center">
               <Calendar className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </div>
-            <h2 className="text-lg sm:text-xl font-bold text-gray-800">
+            <h2 className="text-lg sm:text-xl font-bold text-ink">
               {t("reservation.title")}
             </h2>
           </div>
 
-          <p className="text-gray-600 text-center text-sm mb-4">
+          <p className="text-ink-soft text-center text-sm mb-4">
             {t("reservation.subtitle")}
           </p>
 
@@ -254,14 +254,14 @@ export default function ReservationReviewForm({
 
           <p
             className={`text-center mt-3 font-medium transition-all ${
-              formData.reservation_rate > 0 ? "text-amber-500" : "text-gray-400"
+              formData.reservation_rate > 0 ? "text-amber-500" : "text-ink-subtle"
             }`}
           >
             {getRatingLabel(formData.reservation_rate)}
           </p>
 
           <div className="mt-4">
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-ink-soft mb-2">
               {t("reservation.commentLabel")}
             </label>
             <textarea
@@ -274,7 +274,7 @@ export default function ReservationReviewForm({
               }
               placeholder={t("reservation.commentPlaceholder")}
               rows={3}
-              className="w-full px-4 py-3 border border-gray-300 rounded-xl text-right focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent placeholder:text-gray-400 transition-all resize-none"
+              className="w-full min-h-12 px-4 py-3 border border-line rounded-2xl bg-white text-start focus:outline-none focus:ring-4 focus:ring-sky/20 focus:border-sky placeholder:text-ink-subtle transition-all resize-none"
             />
           </div>
         </div>
@@ -285,7 +285,7 @@ export default function ReservationReviewForm({
           disabled={isSubmitting}
           data-gtm-event="review_submit"
           data-gtm-location="reservations_review"
-          className="w-full h-14 bg-gradient-to-r from-emerald-500 to-green-600 text-white rounded-xl font-bold text-lg hover:from-emerald-600 hover:to-green-700 disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-3"
+          className="w-full h-14 bg-brand text-white rounded-2xl font-bold text-lg hover:bg-brand-950 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition shadow-cta flex items-center justify-center gap-3"
         >
           {isSubmitting ? (
             <>
@@ -320,7 +320,7 @@ export default function ReservationReviewForm({
         </button>
 
         {/* Footer note */}
-        <p className="text-center text-gray-500 text-sm">
+        <p className="text-center text-ink-muted text-sm">
           {t("footer.note")}
         </p>
       </form>

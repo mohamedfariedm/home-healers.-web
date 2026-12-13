@@ -510,32 +510,34 @@ export default function Step1SpecialtySelection({
     <>
       {/* ====================== MAIN UI ====================== */}
       <div
-        className="flex flex-col gap-8 bg-white rounded-2xl shadow-md p-6"
+        className="flex flex-col gap-6 rounded-4xl border border-line-soft bg-white p-4 shadow-card sm:p-6"
         data-tour="tour-specialty"
         data-booking-step
       >
         {/* Quick Booking Button */}
-        <div className="flex flex-col items-start gap-4 p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl">
-          <h2 className="text-lg sm:text-xl font-bold leading-7 text-[#1e1e1e]">
-            {t("step1.quickBooking")}
-          </h2>
-          <p className="text-base leading-6 text-[#1e1e1e] text-right">
-            {t("step1.quickBookingDescription") ||
-              "أرسل حالتك وسنتواصل معك لتحديد الطبيب والموعد المناسب"}
-          </p>
+        <div className="flex flex-col gap-4 rounded-3xl border border-sky-200 bg-gradient-to-l from-sky-50 to-white p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <div className="min-w-0 text-start">
+            <h2 className="text-base font-semibold text-brand sm:text-lg">
+              {t("step1.quickBooking")}
+            </h2>
+            <p className="mt-1 text-sm leading-6 text-ink-soft">
+              {t("step1.quickBookingDescription") ||
+                "أرسل حالتك وسنتواصل معك لتحديد الطبيب والموعد المناسب"}
+            </p>
+          </div>
           <button
             onClick={() => setIsQuickBookingOpen(true)}
-            className="px-6 py-3 bg-[#10b981] rounded-lg text-white font-medium text-base flex items-center gap-2 hover:bg-[#0d9c6e] transition-colors"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-cta transition hover:bg-brand-950 active:scale-[0.98]"
           >
-            <ArrowRight className="w-5 h-5" />
             {t("step1.quickBooking")}
+            <ArrowRight className="h-4 w-4 rtl:rotate-180" />
           </button>
         </div>
 
-        <div className="w-full h-px bg-gray-200" />
+        <div className="w-full h-px bg-brand-100" />
 
         {bookingData.selectedPackage && packageScopedCategories && (
-          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-800">
+          <div className="p-4 bg-sky-50 border border-sky-200 rounded-2xl text-sm text-brand">
             {t("step1.packageCategoryHint") ||
               "اختر التخصص المناسب ضمن باقتك:"}{" "}
             <span className="font-semibold">
@@ -550,10 +552,10 @@ export default function Step1SpecialtySelection({
             <button
               onClick={() => setSelectedType("category")}
               disabled={selectedType === "category"}
-              className={`px-6 py-3 rounded-lg font-medium transition-colors ${
+              className={`px-6 py-3 rounded-xl font-semibold transition-colors ${
                 selectedType === "category"
-                  ? "bg-[#62a0f6] text-white"
-                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                  ? "bg-sky text-white"
+                  : "bg-brand-50 text-ink-soft hover:bg-brand-100"
               }`}
             >
               {t("step1.selectCategory")}
@@ -561,10 +563,10 @@ export default function Step1SpecialtySelection({
             <button
               onClick={() => setSelectedType("service")}
               disabled={selectedType === "service"}
-              className={`px-6 py-3 rounded-lg font-medium transition-colors ${
+              className={`px-6 py-3 rounded-xl font-semibold transition-colors ${
                 selectedType === "service"
-                  ? "bg-[#62a0f6] text-white"
-                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                  ? "bg-sky text-white"
+                  : "bg-brand-50 text-ink-soft hover:bg-brand-100"
               }`}
             >
               {t("step1.selectService")}
@@ -578,7 +580,7 @@ export default function Step1SpecialtySelection({
           bookingData.selectedCategory && (
           <button
             onClick={handleBackToCategories}
-            className="flex items-center gap-2 text-[#62a0f6] hover:text-[#5090e6] font-medium mb-4"
+            className="flex items-center gap-2 text-sky-700 hover:text-sky-600 font-medium mb-4"
           >
             <ArrowRight className="w-5 h-5" />
             {t("step2.backToSpecialty")}
@@ -592,20 +594,20 @@ export default function Step1SpecialtySelection({
             placeholder={t("step1.searchPlaceholder")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full p-4 pr-12 border border-gray-300 rounded-lg text-right focus:outline-none focus:ring-2 focus:ring-[#62a0f6] focus:border-transparent"
+            className="w-full rounded-2xl border border-line bg-brand-50 py-3.5 pe-4 ps-12 text-start text-sm outline-none transition placeholder:text-ink-subtle focus:border-sky focus:ring-2 focus:ring-sky/25"
           />
-          <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+          <Search className="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-sky" />
         </div>
 
         {/* Empty states */}
         {selectedType === "category" && isCategoriesEmpty && (
-          <div className="text-center p-6 text-gray-600">
+          <div className="text-center p-6 text-ink-soft">
             {t("step1.noCategories") ||
               "لا توجد تخصصات متاحة حاليًا. حاول لاحقًا."}
           </div>
         )}
         {selectedType === "service" && isServicesEmpty && (
-          <div className="text-center p-6 text-gray-600">
+          <div className="text-center p-6 text-ink-soft">
             {t("step1.noServices") ||
               "لا توجد خدمات متاحة لهذا التخصص. يمكنك العودة لاختيار تخصص آخر."}
           </div>
@@ -614,51 +616,59 @@ export default function Step1SpecialtySelection({
         {/* Grid */}
         {(showCategoryGrid || showServiceGrid) && (
           <div>
-            <h2 className="text-lg sm:text-xl font-bold leading-7 text-[#1e1e1e] mb-6">
+            <h2 className="text-lg sm:text-xl font-bold leading-7 text-ink mb-6">
               {selectedType === "category" || !showServiceSelection
                 ? t("step1.selectCategory")
                 : t("step1.selectService")}
             </h2>
 
             {selectedType === "category" || !showServiceSelection ? (
-              <div className="grid min-h-[280px] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {filteredCategories.map((c: Category) => (
+              <div className="grid min-h-[280px] grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {filteredCategories.map((c: Category) => {
+                  const selected = bookingData.selectedCategory?.id === c.id;
+                  return (
                   <button
                     key={c.id}
                     onClick={() => handleCategorySelect(c)}
-                    className={`p-6 rounded-xl border-2 transition-all hover:shadow-lg ${
-                      bookingData.selectedCategory?.id === c.id
-                        ? "border-[#62a0f6] bg-[#eff6fe]"
-                        : "border-gray-200 bg-white hover:border-[#62a0f6]"
+                    className={`flex w-full items-center gap-4 rounded-2xl border p-4 text-start transition hover:-translate-y-0.5 hover:border-sky hover:shadow-[0_12px_28px_rgba(20,48,135,0.1)] ${
+                      selected
+                        ? "border-brand bg-brand-50 shadow-[0_8px_20px_rgba(20,48,135,0.08)]"
+                        : "border-line-soft bg-white"
                     }`}
                   >
-                    <div className="flex flex-col items-center gap-4">
-                      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#eff6fe]">
-                        <Image
-                          src={
-                            toSecureMediaUrl(c.image?.[0]?.thumbnail) ||
-                            toSecureMediaUrl(c.image?.[0]?.original) ||
-                            "/assets/images/doctorMale.webp"
-                          }
-                          alt={categoryLabel(c.name)}
-                          width={32}
-                          height={32}
-                          className="h-8 w-8 rounded-full object-cover"
-                          quality={70}
-                        />
-                      </div>
-                      <div className="text-center">
-                        <h3 className="font-semibold text-[#1e1e1e] mb-1">
-                          {categoryLabel(c.name)}
-                        </h3>
-                        <p className="text-sm text-gray-600">
-                          {c.services?.length || 0}{" "}
-                          {t("step1.service") || "خدمة"}
-                        </p>
-                      </div>
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-sky-100">
+                      <Image
+                        src={
+                          toSecureMediaUrl(c.image?.[0]?.thumbnail) ||
+                          toSecureMediaUrl(c.image?.[0]?.original) ||
+                          "/assets/images/doctorMale.webp"
+                        }
+                        alt=""
+                        width={56}
+                        height={56}
+                        className="h-14 w-14 object-cover"
+                        quality={70}
+                      />
                     </div>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="truncate font-semibold text-ink">
+                        {categoryLabel(c.name)}
+                      </h3>
+                      <p className="mt-1 text-sm text-ink-muted">
+                        {t("step1.servicesCount", {
+                          count: c.services?.length || 0,
+                        })}
+                      </p>
+                    </div>
+                    <ArrowRight
+                      className={`h-4 w-4 shrink-0 rtl:rotate-180 ${
+                        selected ? "text-brand" : "text-ink-subtle"
+                      }`}
+                      aria-hidden
+                    />
                   </button>
-                ))}
+                  );
+                })}
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -666,14 +676,14 @@ export default function Step1SpecialtySelection({
                   <button
                     key={s.id}
                     onClick={() => handleServiceSelect(s)}
-                    className={`p-6 rounded-xl border-2 transition-all hover:shadow-lg text-right ${
+                    className={`rounded-2xl border p-5 text-start transition hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(20,48,135,0.1)] ${
                       bookingData.selectedService?.id === s.id
-                        ? "border-[#62a0f6] bg-[#eff6fe]"
-                        : "border-gray-200 bg-white hover:border-[#62a0f6]"
+                        ? "border-sky bg-sky-100"
+                        : "border-line-soft bg-white hover:border-sky"
                     }`}
                   >
                     <div className="flex flex-col gap-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#eff6fe]">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-sky-100">
                         <Image
                           src={
                             toSecureMediaUrl(s.icon?.[0]?.thumbnail) ||
@@ -690,14 +700,14 @@ export default function Step1SpecialtySelection({
                         />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-[#1e1e1e] mb-2">
+                        <h3 className="font-semibold text-ink mb-2">
                           {s.name}
                         </h3>
-                        <p className="text-sm text-gray-600 line-clamp-3">
+                        <p className="text-sm text-ink-soft line-clamp-3">
                           {s.description.replace(/<[^>]*>/g, "")}
                         </p>
                         {s.category && (
-                          <p className="text-xs text-[#62a0f6] mt-2">
+                          <p className="text-xs text-sky-700 mt-2">
                             {categoryLabel(s.category.name)}
                           </p>
                         )}
@@ -712,8 +722,8 @@ export default function Step1SpecialtySelection({
 
         {/* Selected summary */}
         {(bookingData.selectedCategory || bookingData.selectedService) && (
-          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
-            <p className="text-green-800 font-medium">
+          <div className="p-4 bg-success-soft border border-success/30 rounded-2xl">
+            <p className="text-success-strong font-semibold">
               {t("step1.selected") || "تم اختيار"}:{" "}
               {showServiceSelection &&
               bookingData.selectedService ? (
@@ -749,16 +759,16 @@ export default function Step1SpecialtySelection({
 
       {/* ==================== QUICK BOOKING MODAL ==================== */}
       {isQuickBookingOpen && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[9999] p-2 sm:p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-[95%] sm:max-w-2xl lg:max-w-3xl max-h-[95vh] sm:max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-brand-950/45 backdrop-blur-sm flex items-end sm:items-center justify-center z-[9999] sm:p-4">
+          <div className="bg-white rounded-t-4xl sm:rounded-3xl shadow-lift w-full sm:max-w-2xl lg:max-w-3xl max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto animate-sheet-up sm:animate-none">
             {/* Header */}
-            <div className="sticky top-0 bg-white p-4 sm:p-6 border-b flex justify-between items-center z-10">
-              <h2 className="text-lg sm:text-xl font-bold text-gray-800">
+            <div className="sticky top-0 bg-white/95 backdrop-blur p-4 sm:p-6 border-b border-line-soft flex justify-between items-center z-10">
+              <h2 className="text-lg sm:text-xl font-bold text-ink">
                 {t("step1.quickBooking")}
               </h2>
               <button
                 onClick={() => setIsQuickBookingOpen(false)}
-                className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200 hover:text-gray-700 transition-colors"
+                className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-brand-50 text-ink-muted hover:bg-brand-100 hover:text-ink-soft transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -769,16 +779,16 @@ export default function Step1SpecialtySelection({
               className="p-4 sm:p-6 space-y-5 sm:space-y-6"
             >
               {/* Pain & Notes Section */}
-              <div className="bg-gradient-to-r from-emerald-50 to-green-50 p-4 sm:p-5 rounded-xl border border-emerald-100">
-                <h3 className="text-base sm:text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
-                  <span className="w-6 h-6 sm:w-7 sm:h-7 bg-emerald-500 text-white rounded-full flex items-center justify-center text-xs sm:text-sm font-bold">
+              <div className="bg-surface-subtle p-4 sm:p-5 rounded-2xl border border-line-soft">
+                <h3 className="text-base sm:text-lg font-semibold text-ink mb-4 flex items-center gap-2">
+                  <span className="w-6 h-6 sm:w-7 sm:h-7 bg-brand text-white rounded-full flex items-center justify-center text-xs sm:text-sm font-bold">
                     1
                   </span>
                   {t("step1.medicalInfo") || "المعلومات الطبية"}
                 </h3>
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                    <label className="block text-sm font-semibold text-ink-soft mb-1.5">
                       {t("step1.painLocation")} *
                     </label>
                     <input
@@ -795,11 +805,11 @@ export default function Step1SpecialtySelection({
                           pain_location: e.target.value,
                         }))
                       }
-                      className="w-full h-11 sm:h-12 px-4 border border-gray-300 rounded-xl text-right focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent placeholder:text-gray-400 transition-all"
+                      className="w-full h-11 sm:h-12 px-4 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky/40 focus:border-sky placeholder:text-ink-subtle transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                    <label className="block text-sm font-semibold text-ink-soft mb-1.5">
                       {t("step1.notes")} *
                     </label>
                     <textarea
@@ -813,16 +823,16 @@ export default function Step1SpecialtySelection({
                       onChange={(e) =>
                         setQuickForm((p) => ({ ...p, notes: e.target.value }))
                       }
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl text-right focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent placeholder:text-gray-400 transition-all resize-none"
+                      className="w-full px-4 py-3 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky/40 focus:border-sky placeholder:text-ink-subtle transition-all resize-none"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Personal Info Section */}
-              <div className="bg-gradient-to-r from-blue-50 to-sky-50 p-4 sm:p-5 rounded-xl border border-blue-100">
-                <h3 className="text-base sm:text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
-                  <span className="w-6 h-6 sm:w-7 sm:h-7 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs sm:text-sm font-bold">
+              <div className="bg-surface-subtle p-4 sm:p-5 rounded-2xl border border-line-soft">
+                <h3 className="text-base sm:text-lg font-semibold text-ink mb-4 flex items-center gap-2">
+                  <span className="w-6 h-6 sm:w-7 sm:h-7 bg-brand text-white rounded-full flex items-center justify-center text-xs sm:text-sm font-bold">
                     2
                   </span>
                   {t("step1.personalInfo") || "المعلومات الشخصية"}
@@ -830,7 +840,7 @@ export default function Step1SpecialtySelection({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Full Name */}
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                    <label className="block text-sm font-semibold text-ink-soft mb-1.5">
                       {t("step1.name")} *
                     </label>
                     <input
@@ -846,13 +856,13 @@ export default function Step1SpecialtySelection({
                           guest_info: { ...p.guest_info, name: e.target.value },
                         }))
                       }
-                      className="w-full h-11 sm:h-12 px-4 border border-gray-300 rounded-xl text-right focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-gray-400 transition-all"
+                      className="w-full h-11 sm:h-12 px-4 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky/40 focus:border-sky placeholder:text-ink-subtle transition-all"
                     />
                   </div>
 
                   {/* Email */}
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                    <label className="block text-sm font-semibold text-ink-soft mb-1.5">
                       {t("step1.email")} *
                     </label>
                     <input
@@ -869,13 +879,13 @@ export default function Step1SpecialtySelection({
                           },
                         }))
                       }
-                      className="w-full h-11 sm:h-12 px-4 border border-gray-300 rounded-xl text-right focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-gray-400 transition-all"
+                      className="w-full h-11 sm:h-12 px-4 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky/40 focus:border-sky placeholder:text-ink-subtle transition-all"
                     />
                   </div>
 
                   {/* Mobile */}
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                    <label className="block text-sm font-semibold text-ink-soft mb-1.5">
                       {t("step1.mobile")} *
                     </label>
                     <input
@@ -892,13 +902,13 @@ export default function Step1SpecialtySelection({
                           },
                         }))
                       }
-                      className="w-full h-11 sm:h-12 px-4 border border-gray-300 rounded-xl text-right focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-gray-400 transition-all"
+                      className="w-full h-11 sm:h-12 px-4 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky/40 focus:border-sky placeholder:text-ink-subtle transition-all"
                     />
                   </div>
 
                   {/* Nationality */}
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                    <label className="block text-sm font-semibold text-ink-soft mb-1.5">
                       {t("step1.nationality")} *
                     </label>
                     <select
@@ -909,7 +919,7 @@ export default function Step1SpecialtySelection({
                           : ""
                       }
                       onChange={(e) => handleNationalityChange(e.target.value)}
-                      className="w-full h-11 sm:h-12 px-4 border border-gray-300 rounded-xl text-right focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white transition-all appearance-none cursor-pointer"
+                      className="w-full h-11 sm:h-12 px-4 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky/40 focus:border-sky bg-white transition-all appearance-none cursor-pointer"
                     >
                       <option value="">
                         {t("step1.nationalityPlaceholder") || "اختر الجنسية"}
@@ -924,7 +934,7 @@ export default function Step1SpecialtySelection({
 
                   {/* Date of Birth */}
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                    <label className="block text-sm font-semibold text-ink-soft mb-1.5">
                       {t("step1.dateOfBirth")}
                     </label>
                     <input
@@ -939,13 +949,13 @@ export default function Step1SpecialtySelection({
                           },
                         }))
                       }
-                      className="w-full h-11 sm:h-12 px-4 border border-gray-300 rounded-xl text-right focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      className="w-full h-11 sm:h-12 px-4 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky/40 focus:border-sky transition-all"
                     />
                   </div>
 
                   {/* Gender */}
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                    <label className="block text-sm font-semibold text-ink-soft mb-1.5">
                       {t("step1.gender")}
                     </label>
                     <select
@@ -959,7 +969,7 @@ export default function Step1SpecialtySelection({
                           },
                         }))
                       }
-                      className="w-full h-11 sm:h-12 px-4 border border-gray-300 rounded-xl text-right focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white transition-all appearance-none cursor-pointer"
+                      className="w-full h-11 sm:h-12 px-4 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky/40 focus:border-sky bg-white transition-all appearance-none cursor-pointer"
                     >
                       <option value="">{t("step1.select") || "اختر"}</option>
                       <option value="male">{t("step1.male") || "ذكر"}</option>
@@ -971,7 +981,7 @@ export default function Step1SpecialtySelection({
 
                   {/* National ID */}
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                    <label className="block text-sm font-semibold text-ink-soft mb-1.5">
                       {t("step1.nationalId")}
                     </label>
                     <input
@@ -987,13 +997,13 @@ export default function Step1SpecialtySelection({
                           },
                         }))
                       }
-                      className="w-full h-11 sm:h-12 px-4 border border-gray-300 rounded-xl text-right focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-gray-400 transition-all"
+                      className="w-full h-11 sm:h-12 px-4 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky/40 focus:border-sky placeholder:text-ink-subtle transition-all"
                     />
                   </div>
 
                   {/* Blood Group */}
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                    <label className="block text-sm font-semibold text-ink-soft mb-1.5">
                       {t("step1.bloodGroup")}
                     </label>
                     <select
@@ -1007,7 +1017,7 @@ export default function Step1SpecialtySelection({
                           },
                         }))
                       }
-                      className="w-full h-11 sm:h-12 px-4 border border-gray-300 rounded-xl text-right focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white transition-all appearance-none cursor-pointer"
+                      className="w-full h-11 sm:h-12 px-4 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky/40 focus:border-sky bg-white transition-all appearance-none cursor-pointer"
                     >
                       <option value="">
                         {t("step1.selectBloodGroup") || "اختر فصيلة الدم"}
@@ -1026,9 +1036,9 @@ export default function Step1SpecialtySelection({
               </div>
 
               {/* Address Section */}
-              <div className="bg-gradient-to-r from-purple-50 to-violet-50 p-4 sm:p-5 rounded-xl border border-purple-100">
-                <h3 className="text-base sm:text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
-                  <span className="w-6 h-6 sm:w-7 sm:h-7 bg-purple-500 text-white rounded-full flex items-center justify-center text-xs sm:text-sm font-bold">
+              <div className="bg-surface-subtle p-4 sm:p-5 rounded-2xl border border-line-soft">
+                <h3 className="text-base sm:text-lg font-semibold text-ink mb-4 flex items-center gap-2">
+                  <span className="w-6 h-6 sm:w-7 sm:h-7 bg-brand text-white rounded-full flex items-center justify-center text-xs sm:text-sm font-bold">
                     3
                   </span>
                   {t("step1.addressInfo") || "معلومات العنوان"}
@@ -1036,7 +1046,7 @@ export default function Step1SpecialtySelection({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Address */}
                   <div className="sm:col-span-2">
-                    <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                    <label className="block text-sm font-semibold text-ink-soft mb-1.5">
                       {t("step1.address")} *
                     </label>
                     <input
@@ -1053,20 +1063,20 @@ export default function Step1SpecialtySelection({
                           },
                         }))
                       }
-                      className="w-full h-11 sm:h-12 px-4 border border-gray-300 rounded-xl text-right focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent placeholder:text-gray-400 transition-all"
+                      className="w-full h-11 sm:h-12 px-4 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky/40 focus:border-sky placeholder:text-ink-subtle transition-all"
                     />
                   </div>
 
                   {/* Country */}
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                    <label className="block text-sm font-semibold text-ink-soft mb-1.5">
                       {t("step1.country")} *
                     </label>
                     <select
                       required
                       value={quickForm.guest_info.country}
                       onChange={(e) => handleCountryChange(e.target.value)}
-                      className="w-full h-11 sm:h-12 px-4 border border-gray-300 rounded-xl text-right focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white transition-all appearance-none cursor-pointer"
+                      className="w-full h-11 sm:h-12 px-4 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky/40 focus:border-sky bg-white transition-all appearance-none cursor-pointer"
                     >
                       <option value="">
                         {t("step1.countryPlaceholder") || "اختر الدولة"}
@@ -1089,7 +1099,7 @@ export default function Step1SpecialtySelection({
 
                   {/* City */}
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                    <label className="block text-sm font-semibold text-ink-soft mb-1.5">
                       {t("step1.city")} *
                     </label>
                     <select
@@ -1097,7 +1107,7 @@ export default function Step1SpecialtySelection({
                       value={quickForm.guest_info.city}
                       onChange={(e) => handleCityChange(e.target.value)}
                       disabled={!quickForm.guest_info.country}
-                      className="w-full h-11 sm:h-12 px-4 border border-gray-300 rounded-xl text-right focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white transition-all appearance-none cursor-pointer disabled:bg-gray-100 disabled:cursor-not-allowed"
+                      className="w-full h-11 sm:h-12 px-4 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky/40 focus:border-sky bg-white transition-all appearance-none cursor-pointer disabled:bg-brand-50 disabled:cursor-not-allowed"
                     >
                       <option value="">
                         {!quickForm.guest_info.country
@@ -1127,14 +1137,14 @@ export default function Step1SpecialtySelection({
 
                   {/* State / Area */}
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                    <label className="block text-sm font-semibold text-ink-soft mb-1.5">
                       {t("step1.state") || "المنطقة / الولاية"}
                     </label>
                     <select
                       value={quickForm.address_state}
                       onChange={(e) => handleStateChange(e.target.value)}
                       disabled={!quickForm.guest_info.city}
-                      className="w-full h-11 sm:h-12 px-4 border border-gray-300 rounded-xl text-right focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white transition-all appearance-none cursor-pointer disabled:bg-gray-100 disabled:cursor-not-allowed"
+                      className="w-full h-11 sm:h-12 px-4 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky/40 focus:border-sky bg-white transition-all appearance-none cursor-pointer disabled:bg-brand-50 disabled:cursor-not-allowed"
                     >
                       <option value="">
                         {!quickForm.guest_info.city
@@ -1163,7 +1173,7 @@ export default function Step1SpecialtySelection({
 
                   {/* Location Picker */}
                   <div className="sm:col-span-2">
-                    <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                    <label className="block text-sm font-semibold text-ink-soft mb-1.5">
                       {t("step3.selectLocation")}
                     </label>
                     <div className="flex flex-col sm:flex-row gap-2">
@@ -1172,12 +1182,12 @@ export default function Step1SpecialtySelection({
                         placeholder="https://maps.google.com/?q=..."
                         value={quickForm.address_link}
                         readOnly
-                        className="flex-1 h-11 sm:h-12 px-4 border border-gray-300 rounded-xl text-right bg-gray-50 text-gray-600 focus:outline-none"
+                        className="flex-1 h-11 sm:h-12 px-4 border border-line rounded-xl text-start bg-surface-subtle text-ink-soft focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => setIsLocationPickerOpen(true)}
-                        className="h-11 sm:h-12 px-5 bg-purple-600 text-white rounded-xl hover:bg-purple-700 transition-colors font-medium flex items-center justify-center gap-2 whitespace-nowrap"
+                        className="h-11 sm:h-12 px-5 bg-brand text-white rounded-xl hover:bg-brand-950 transition-colors font-medium flex items-center justify-center gap-2 whitespace-nowrap"
                       >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -1200,18 +1210,18 @@ export default function Step1SpecialtySelection({
               </div>
 
               {/* Submit Buttons */}
-              <div className="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-4 border-t border-gray-100">
+              <div className="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-4 border-t border-line-soft">
                 <button
                   type="button"
                   onClick={() => setIsQuickBookingOpen(false)}
-                  className="h-11 sm:h-12 px-6 border-2 border-gray-300 rounded-xl text-gray-700 font-medium hover:bg-gray-50 transition-colors"
+                  className="h-11 sm:h-12 px-6 border-2 border-line rounded-xl text-ink-soft font-medium hover:bg-surface-subtle transition-colors"
                 >
                   {t("modals.addPatient.cancel")}
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="h-11 sm:h-12 px-8 bg-gradient-to-r from-emerald-500 to-green-600 text-white rounded-xl font-medium hover:from-emerald-600 hover:to-green-700 disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
+                  className="h-11 sm:h-12 px-8 bg-brand text-white rounded-xl font-semibold hover:bg-brand-950 disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-cta flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <>

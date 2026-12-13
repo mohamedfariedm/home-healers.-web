@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Clock } from "lucide-react";
 import { formatRemaining, remainingMs } from "@/lib/offers";
 import { cn } from "@/lib/utils";
 
@@ -47,9 +48,14 @@ export default function OfferCountdown({
 
   return (
     <p
-      className={cn("text-sm font-medium text-[#143087]", className)}
+      className={cn(
+        "inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums",
+        ended || !time ? "bg-surface-subtle text-ink-muted" : "bg-warning-soft text-warning-strong",
+        className,
+      )}
       aria-live="polite"
     >
+      <Clock className="size-3.5 shrink-0" aria-hidden />
       {ended || !time ? endedLabel : label(time)}
     </p>
   );

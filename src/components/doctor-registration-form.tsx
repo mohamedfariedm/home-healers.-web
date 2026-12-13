@@ -272,95 +272,95 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <Label htmlFor="doctor_role" className="text-sm font-semibold text-gray-700">{tr("form.labels.doctor_role")} *</Label>
+                <Label htmlFor="doctor_role" className="text-sm font-semibold text-ink-soft">{tr("form.labels.doctor_role")} *</Label>
                 <Select value={formData.doctor_role || undefined} onValueChange={(value) => updateFormData("doctor_role", value)}>
-                  <SelectTrigger className={`mt-1 h-12 w-full rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 ${errors.doctor_role ? "border-red-500" : ""}`}>
+                  <SelectTrigger className={`mt-1 h-12 w-full rounded-xl border-line focus:ring-2 focus:ring-sky ${errors.doctor_role ? "border-danger" : ""}`}>
                     <SelectValue placeholder={tr("form.placeholders.doctor_role")} />
                   </SelectTrigger>
-                  <SelectContent className="bg-white rounded-xl shadow-lg z-50">
+                  <SelectContent className="bg-white rounded-xl shadow-card z-50">
                     <SelectItem value="Consultant">{tr("form.options.roles.consultant", "Consultant")}</SelectItem>
                     <SelectItem value="Specialist">{tr("form.options.roles.specialist", "Specialist")}</SelectItem>
                     <SelectItem value="Resident">{tr("form.options.roles.resident", "Resident")}</SelectItem>
                     <SelectItem value="Intern">{tr("form.options.roles.intern", "Intern")}</SelectItem>
                   </SelectContent>
                 </Select>
-                {errors.doctor_role && <p className="text-red-500 text-xs mt-1">{errors.doctor_role}</p>}
+                {errors.doctor_role && <p className="text-danger text-xs mt-1">{errors.doctor_role}</p>}
               </div>
               <div>
-                <Label htmlFor="gender" className="text-sm font-semibold text-gray-700">{tr("form.labels.gender")} *</Label>
+                <Label htmlFor="gender" className="text-sm font-semibold text-ink-soft">{tr("form.labels.gender")} *</Label>
                 <Select value={formData.gender || undefined} onValueChange={(value) => updateFormData("gender", value)}>
-                  <SelectTrigger className={`mt-1 h-12 w-full rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 ${errors.gender ? "border-red-500" : ""}`}>
+                  <SelectTrigger className={`mt-1 h-12 w-full rounded-xl border-line focus:ring-2 focus:ring-sky ${errors.gender ? "border-danger" : ""}`}>
                     <SelectValue placeholder={tr("form.placeholders.gender")} />
                   </SelectTrigger>
-                  <SelectContent className="bg-white rounded-xl shadow-lg z-50">
+                  <SelectContent className="bg-white rounded-xl shadow-card z-50">
                     <SelectItem value="male">{tr("form.options.gender.male", "Male")}</SelectItem>
                     <SelectItem value="female">{tr("form.options.gender.female", "Female")}</SelectItem>
                   </SelectContent>
                 </Select>
-                {errors.gender && <p className="text-red-500 text-xs mt-1">{errors.gender}</p>}
+                {errors.gender && <p className="text-danger text-xs mt-1">{errors.gender}</p>}
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <Label htmlFor="name_en" className="text-sm font-semibold text-gray-700">{tr("form.labels.name_en")} *</Label>
+                <Label htmlFor="name_en" className="text-sm font-semibold text-ink-soft">{tr("form.labels.name_en")} *</Label>
                 <Input
                   id="name_en"
                   value={formData.name.en}
                   onChange={(e) => updateFormData("name.en", e.target.value)}
                   placeholder={tr("form.placeholders.name_en")}
-                  className={`mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400 ${errors["name.en"] ? "border-red-500" : ""}`}
+                  className={`mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky placeholder:text-ink-subtle ${errors["name.en"] ? "border-danger" : ""}`}
                 />
-                {errors["name.en"] && <p className="text-red-500 text-xs mt-1">{errors["name.en"]}</p>}
+                {errors["name.en"] && <p className="text-danger text-xs mt-1">{errors["name.en"]}</p>}
               </div>
               <div>
-                <Label htmlFor="name_ar" className="text-sm font-semibold text-gray-700">{tr("form.labels.name_ar")} *</Label>
+                <Label htmlFor="name_ar" className="text-sm font-semibold text-ink-soft">{tr("form.labels.name_ar")} *</Label>
                 <Input
                   id="name_ar"
                   value={formData.name.ar}
                   onChange={(e) => updateFormData("name.ar", e.target.value)}
                   placeholder={tr("form.placeholders.name_ar")}
-                  className={`mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400 ${errors["name.ar"] ? "border-red-500" : ""}`}
+                  className={`mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky placeholder:text-ink-subtle ${errors["name.ar"] ? "border-danger" : ""}`}
                   dir="rtl"
                 />
-                {errors["name.ar"] && <p className="text-red-500 text-xs mt-1">{errors["name.ar"]}</p>}
+                {errors["name.ar"] && <p className="text-danger text-xs mt-1">{errors["name.ar"]}</p>}
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <Label htmlFor="email" className="text-sm font-semibold text-gray-700">{tr("form.labels.email")} *</Label>
+                <Label htmlFor="email" className="text-sm font-semibold text-ink-soft">{tr("form.labels.email")} *</Label>
                 <Input
                   id="email"
                   type="email"
                   value={formData.email}
                   onChange={(e) => updateFormData("email", e.target.value)}
                   placeholder={tr("form.placeholders.email")}
-                  className={`mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400 ${errors.email ? "border-red-500" : ""}`}
+                  className={`mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky placeholder:text-ink-subtle ${errors.email ? "border-danger" : ""}`}
                 />
-                {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+                {errors.email && <p className="text-danger text-xs mt-1">{errors.email}</p>}
               </div>
               <div>
-                <Label htmlFor="national_id" className="text-sm font-semibold text-gray-700">{tr("form.labels.national_id")} *</Label>
+                <Label htmlFor="national_id" className="text-sm font-semibold text-ink-soft">{tr("form.labels.national_id")} *</Label>
                 <Input
                   id="national_id"
                   value={formData.national_id}
                   onChange={(e) => updateFormData("national_id", e.target.value)}
                   placeholder={tr("form.placeholders.national_id")}
-                  className={`mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400 ${errors.national_id ? "border-red-500" : ""}`}
+                  className={`mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky placeholder:text-ink-subtle ${errors.national_id ? "border-danger" : ""}`}
                 />
-                {errors.national_id && <p className="text-red-500 text-xs mt-1">{errors.national_id}</p>}
+                {errors.national_id && <p className="text-danger text-xs mt-1">{errors.national_id}</p>}
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <Label htmlFor="nationality_id" className="text-sm font-semibold text-gray-700">{tr("form.labels.nationality")} *</Label>
+                <Label htmlFor="nationality_id" className="text-sm font-semibold text-ink-soft">{tr("form.labels.nationality")} *</Label>
                 <Select
                   value={formData.nationality_id ? formData.nationality_id.toString() : ""}
                   onValueChange={(value) => updateFormData("nationality_id", value === "" ? "" : Number(value))}
                 >
-                  <SelectTrigger className={`mt-1 h-12 w-full rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 ${errors.nationality_id ? "border-red-500" : ""}`}>
+                  <SelectTrigger className={`mt-1 h-12 w-full rounded-xl border-line focus:ring-2 focus:ring-sky ${errors.nationality_id ? "border-danger" : ""}`}>
                     <SelectValue placeholder={tr("form.placeholders.nationality")} />
                   </SelectTrigger>
-                  <SelectContent className="bg-white rounded-xl shadow-lg z-50">
+                  <SelectContent className="bg-white rounded-xl shadow-card z-50">
                     {safeNationalityOptions.map((option) => (
                       <SelectItem key={option.id} value={option.id.toString()}>
                         {option.name}
@@ -368,39 +368,39 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
                     ))}
                   </SelectContent>
                 </Select>
-                {errors.nationality_id && <p className="text-red-500 text-xs mt-1">{errors.nationality_id}</p>}
+                {errors.nationality_id && <p className="text-danger text-xs mt-1">{errors.nationality_id}</p>}
               </div>
               <div>
-                <Label htmlFor="mobile_number" className="text-sm font-semibold text-gray-700">{tr("form.labels.mobile_number")} *</Label>
+                <Label htmlFor="mobile_number" className="text-sm font-semibold text-ink-soft">{tr("form.labels.mobile_number")} *</Label>
                 <Input
                   id="mobile_number"
                   value={formData.mobile_number}
                   onChange={(e) => updateFormData("mobile_number", e.target.value)}
                   placeholder={tr("form.placeholders.mobile_number")}
-                  className={`mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400 ${errors.mobile_number ? "border-red-500" : ""}`}
+                  className={`mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky placeholder:text-ink-subtle ${errors.mobile_number ? "border-danger" : ""}`}
                 />
-                {errors.mobile_number && <p className="text-red-500 text-xs mt-1">{errors.mobile_number}</p>}
+                {errors.mobile_number && <p className="text-danger text-xs mt-1">{errors.mobile_number}</p>}
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <Label htmlFor="date_of_birth" className="text-sm font-semibold text-gray-700">{tr("form.labels.date_of_birth")} *</Label>
+                <Label htmlFor="date_of_birth" className="text-sm font-semibold text-ink-soft">{tr("form.labels.date_of_birth")} *</Label>
                 <Input
                   id="date_of_birth"
                   type="date"
                   value={formData.date_of_birth}
                   onChange={(e) => updateFormData("date_of_birth", e.target.value)}
-                  className={`mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 ${errors.date_of_birth ? "border-red-500" : ""}`}
+                  className={`mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky ${errors.date_of_birth ? "border-danger" : ""}`}
                 />
-                {errors.date_of_birth && <p className="text-red-500 text-xs mt-1">{errors.date_of_birth}</p>}
+                {errors.date_of_birth && <p className="text-danger text-xs mt-1">{errors.date_of_birth}</p>}
               </div>
               <div>
-                <Label htmlFor="blood_group" className="text-sm font-semibold text-gray-700">{tr("form.labels.blood_group")}</Label>
+                <Label htmlFor="blood_group" className="text-sm font-semibold text-ink-soft">{tr("form.labels.blood_group")}</Label>
                 <Select value={formData.blood_group || undefined} onValueChange={(value) => updateFormData("blood_group", value)}>
-                  <SelectTrigger className="mt-1 h-12 w-full rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500">
+                  <SelectTrigger className="mt-1 h-12 w-full rounded-xl border-line focus:ring-2 focus:ring-sky">
                     <SelectValue placeholder={tr("form.placeholders.blood_group")} />
                   </SelectTrigger>
-                  <SelectContent className="bg-white rounded-xl shadow-lg z-50">
+                  <SelectContent className="bg-white rounded-xl shadow-card z-50">
                     <SelectItem value="A+">A+</SelectItem>
                     <SelectItem value="A-">A-</SelectItem>
                     <SelectItem value="B+">B+</SelectItem>
@@ -420,23 +420,23 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <Label htmlFor="degree" className="text-sm font-semibold text-gray-700">{tr("form.labels.degree")} *</Label>
+                <Label htmlFor="degree" className="text-sm font-semibold text-ink-soft">{tr("form.labels.degree")} *</Label>
                 <Input
                   id="degree"
                   value={formData.degree}
                   onChange={(e) => updateFormData("degree", e.target.value)}
                   placeholder={tr("form.placeholders.degree")}
-                  className={`mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400 ${errors.degree ? "border-red-500" : ""}`}
+                  className={`mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky placeholder:text-ink-subtle ${errors.degree ? "border-danger" : ""}`}
                 />
-                {errors.degree && <p className="text-red-500 text-xs mt-1">{errors.degree}</p>}
+                {errors.degree && <p className="text-danger text-xs mt-1">{errors.degree}</p>}
               </div>
               <div>
-                <Label htmlFor="classification" className="text-sm font-semibold text-gray-700">{tr("form.labels.classification")} *</Label>
+                <Label htmlFor="classification" className="text-sm font-semibold text-ink-soft">{tr("form.labels.classification")} *</Label>
                 <Select value={formData.classification || undefined} onValueChange={(value) => updateFormData("classification", value)}>
-                  <SelectTrigger className={`mt-1 h-12 w-full rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 ${errors.classification ? "border-red-500" : ""}`}>
+                  <SelectTrigger className={`mt-1 h-12 w-full rounded-xl border-line focus:ring-2 focus:ring-sky ${errors.classification ? "border-danger" : ""}`}>
                     <SelectValue placeholder={tr("form.placeholders.classification")} />
                   </SelectTrigger>
-                  <SelectContent className="bg-white rounded-xl shadow-lg z-50">
+                  <SelectContent className="bg-white rounded-xl shadow-card z-50">
                     <SelectItem value="Senior Specialist">{tr("form.options.classification.senior_specialist", "Senior Specialist")}</SelectItem>
                     <SelectItem value="Specialist">{tr("form.options.classification.specialist", "Specialist")}</SelectItem>
                     <SelectItem value="Senior Consultant">{tr("form.options.classification.senior_consultant", "Senior Consultant")}</SelectItem>
@@ -444,17 +444,17 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
                     <SelectItem value="Registrar">{tr("form.options.classification.registrar", "Registrar")}</SelectItem>
                   </SelectContent>
                 </Select>
-                {errors.classification && <p className="text-red-500 text-xs mt-1">{errors.classification}</p>}
+                {errors.classification && <p className="text-danger text-xs mt-1">{errors.classification}</p>}
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <Label htmlFor="department" className="text-sm font-semibold text-gray-700">{tr("form.labels.department")} *</Label>
+                <Label htmlFor="department" className="text-sm font-semibold text-ink-soft">{tr("form.labels.department")} *</Label>
                 <Select value={formData.department || undefined} onValueChange={(value) => updateFormData("department", value)}>
-                  <SelectTrigger className={`mt-1 h-12 w-full rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 ${errors.department ? "border-red-500" : ""}`}>
+                  <SelectTrigger className={`mt-1 h-12 w-full rounded-xl border-line focus:ring-2 focus:ring-sky ${errors.department ? "border-danger" : ""}`}>
                     <SelectValue placeholder={tr("form.placeholders.department")} />
                   </SelectTrigger>
-                  <SelectContent className="bg-white rounded-xl shadow-lg z-50">
+                  <SelectContent className="bg-white rounded-xl shadow-card z-50">
                     <SelectItem value="Cardiology">{tr("form.options.department.cardiology", "Cardiology")}</SelectItem>
                     <SelectItem value="Neurology">{tr("form.options.department.neurology", "Neurology")}</SelectItem>
                     <SelectItem value="Orthopedics">{tr("form.options.department.orthopedics", "Orthopedics")}</SelectItem>
@@ -467,10 +467,10 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
                     <SelectItem value="Emergency Medicine">{tr("form.options.department.emergency_medicine", "Emergency Medicine")}</SelectItem>
                   </SelectContent>
                 </Select>
-                {errors.department && <p className="text-red-500 text-xs mt-1">{errors.department}</p>}
+                {errors.department && <p className="text-danger text-xs mt-1">{errors.department}</p>}
               </div>
               <div>
-                <Label htmlFor="experience" className="text-sm font-semibold text-gray-700">{tr("form.labels.experience")} *</Label>
+                <Label htmlFor="experience" className="text-sm font-semibold text-ink-soft">{tr("form.labels.experience")} *</Label>
                 <Input
                   id="experience"
                   type="number"
@@ -478,51 +478,51 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
                   onChange={(e) => updateFormData("experience", e.target.value)}
                   placeholder={tr("form.placeholders.experience")}
                   min="0"
-                  className={`mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400 ${errors.experience ? "border-red-500" : ""}`}
+                  className={`mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky placeholder:text-ink-subtle ${errors.experience ? "border-danger" : ""}`}
                 />
-                {errors.experience && <p className="text-red-500 text-xs mt-1">{errors.experience}</p>}
+                {errors.experience && <p className="text-danger text-xs mt-1">{errors.experience}</p>}
               </div>
             </div>
             <div>
-              <Label htmlFor="specialized_in" className="text-sm font-semibold text-gray-700">{tr("form.labels.specialized_in")} *</Label>
+              <Label htmlFor="specialized_in" className="text-sm font-semibold text-ink-soft">{tr("form.labels.specialized_in")} *</Label>
               <Input
                 id="specialized_in"
                 value={formData.specialized_in}
                 onChange={(e) => updateFormData("specialized_in", e.target.value)}
                 placeholder={tr("form.placeholders.specialized_in")}
-                className={`mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400 ${errors.specialized_in ? "border-red-500" : ""}`}
+                className={`mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky placeholder:text-ink-subtle ${errors.specialized_in ? "border-danger" : ""}`}
               />
-              {errors.specialized_in && <p className="text-red-500 text-xs mt-1">{errors.specialized_in}</p>}
+              {errors.specialized_in && <p className="text-danger text-xs mt-1">{errors.specialized_in}</p>}
             </div>
             <div>
-              <Label htmlFor="languages_spoken" className="text-sm font-semibold text-gray-700">{tr("form.labels.languages_spoken")}</Label>
+              <Label htmlFor="languages_spoken" className="text-sm font-semibold text-ink-soft">{tr("form.labels.languages_spoken")}</Label>
               <Input
                 id="languages_spoken"
                 value={formData.languages_spoken}
                 onChange={(e) => updateFormData("languages_spoken", e.target.value)}
                 placeholder={tr("form.placeholders.languages_spoken")}
-                className="mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400"
+                className="mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky placeholder:text-ink-subtle"
               />
             </div>
             <div>
-              <Label htmlFor="memberships" className="text-sm font-semibold text-gray-700">{tr("form.labels.memberships")}</Label>
+              <Label htmlFor="memberships" className="text-sm font-semibold text-ink-soft">{tr("form.labels.memberships")}</Label>
               <Textarea
                 id="memberships"
                 value={formData.memberships}
                 onChange={(e) => updateFormData("memberships", e.target.value)}
                 placeholder={tr("form.placeholders.memberships")}
-                className="mt-1 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400"
+                className="mt-1 rounded-xl border-line focus:ring-2 focus:ring-sky placeholder:text-ink-subtle"
                 rows={4}
               />
             </div>
             <div>
-              <Label htmlFor="awards" className="text-sm font-semibold text-gray-700">{tr("form.labels.awards")}</Label>
+              <Label htmlFor="awards" className="text-sm font-semibold text-ink-soft">{tr("form.labels.awards")}</Label>
               <Textarea
                 id="awards"
                 value={formData.awards}
                 onChange={(e) => updateFormData("awards", e.target.value)}
                 placeholder={tr("form.placeholders.awards")}
-                className="mt-1 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400"
+                className="mt-1 rounded-xl border-line focus:ring-2 focus:ring-sky placeholder:text-ink-subtle"
                 rows={4}
               />
             </div>
@@ -532,26 +532,26 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
         return (
           <div className="space-y-6">
             <div>
-              <Label htmlFor="medical_school" className="text-sm font-semibold text-gray-700">{tr("form.labels.medical_school")} *</Label>
+              <Label htmlFor="medical_school" className="text-sm font-semibold text-ink-soft">{tr("form.labels.medical_school")} *</Label>
               <Input
                 id="medical_school"
                 value={formData.medical_school}
                 onChange={(e) => updateFormData("medical_school", e.target.value)}
                 placeholder={tr("form.placeholders.medical_school")}
-                className={`mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400 ${errors.medical_school ? "border-red-500" : ""}`}
+                className={`mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky placeholder:text-ink-subtle ${errors.medical_school ? "border-danger" : ""}`}
               />
-              {errors.medical_school && <p className="text-red-500 text-xs mt-1">{errors.medical_school}</p>}
+              {errors.medical_school && <p className="text-danger text-xs mt-1">{errors.medical_school}</p>}
             </div>
             <div>
-              <Label htmlFor="certification" className="text-sm font-semibold text-gray-700">{tr("form.labels.certification")} *</Label>
+              <Label htmlFor="certification" className="text-sm font-semibold text-ink-soft">{tr("form.labels.certification")} *</Label>
               <Input
                 id="certification"
                 value={formData.certification}
                 onChange={(e) => updateFormData("certification", e.target.value)}
                 placeholder={tr("form.placeholders.certification")}
-                className={`mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400 ${errors.certification ? "border-red-500" : ""}`}
+                className={`mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky placeholder:text-ink-subtle ${errors.certification ? "border-danger" : ""}`}
               />
-              {errors.certification && <p className="text-red-500 text-xs mt-1">{errors.certification}</p>}
+              {errors.certification && <p className="text-danger text-xs mt-1">{errors.certification}</p>}
             </div>
           </div>
         )
@@ -560,48 +560,48 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <Label htmlFor="medical_registration_number" className="text-sm font-semibold text-gray-700">{tr("form.labels.medical_registration_number")} *</Label>
+                <Label htmlFor="medical_registration_number" className="text-sm font-semibold text-ink-soft">{tr("form.labels.medical_registration_number")} *</Label>
                 <Input
                   id="medical_registration_number"
                   value={formData.medical_registration_number}
                   onChange={(e) => updateFormData("medical_registration_number", e.target.value)}
                   placeholder={tr("form.placeholders.medical_registration_number")}
-                  className={`mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400 ${errors.medical_registration_number ? "border-red-500" : ""}`}
+                  className={`mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky placeholder:text-ink-subtle ${errors.medical_registration_number ? "border-danger" : ""}`}
                 />
-                {errors.medical_registration_number && <p className="text-red-500 text-xs mt-1">{errors.medical_registration_number}</p>}
+                {errors.medical_registration_number && <p className="text-danger text-xs mt-1">{errors.medical_registration_number}</p>}
               </div>
               <div>
-                <Label htmlFor="medical_license_expiry" className="text-sm font-semibold text-gray-700">{tr("form.labels.medical_license_expiry")} *</Label>
+                <Label htmlFor="medical_license_expiry" className="text-sm font-semibold text-ink-soft">{tr("form.labels.medical_license_expiry")} *</Label>
                 <Input
                   id="medical_license_expiry"
                   type="date"
                   value={formData.medical_license_expiry}
                   onChange={(e) => updateFormData("medical_license_expiry", e.target.value)}
-                  className={`mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 ${errors.medical_license_expiry ? "border-red-500" : ""}`}
+                  className={`mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky ${errors.medical_license_expiry ? "border-danger" : ""}`}
                 />
-                {errors.medical_license_expiry && <p className="text-red-500 text-xs mt-1">{errors.medical_license_expiry}</p>}
+                {errors.medical_license_expiry && <p className="text-danger text-xs mt-1">{errors.medical_license_expiry}</p>}
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <Label htmlFor="specialist" className="text-sm font-semibold text-gray-700">{tr("form.labels.specialist")} *</Label>
+                <Label htmlFor="specialist" className="text-sm font-semibold text-ink-soft">{tr("form.labels.specialist")} *</Label>
                 <Input
                   id="specialist"
                   value={formData.specialist}
                   onChange={(e) => updateFormData("specialist", e.target.value)}
                   placeholder={tr("form.placeholders.specialist")}
-                  className={`mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400 ${errors.specialist ? "border-red-500" : ""}`}
+                  className={`mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky placeholder:text-ink-subtle ${errors.specialist ? "border-danger" : ""}`}
                 />
-                {errors.specialist && <p className="text-red-500 text-xs mt-1">{errors.specialist}</p>}
+                {errors.specialist && <p className="text-danger text-xs mt-1">{errors.specialist}</p>}
               </div>
               <div>
-                <Label htmlFor="sub_specialist" className="text-sm font-semibold text-gray-700">{tr("form.labels.sub_specialist")}</Label>
+                <Label htmlFor="sub_specialist" className="text-sm font-semibold text-ink-soft">{tr("form.labels.sub_specialist")}</Label>
                 <Input
                   id="sub_specialist"
                   value={formData.sub_specialist}
                   onChange={(e) => updateFormData("sub_specialist", e.target.value)}
                   placeholder={tr("form.placeholders.sub_specialist")}
-                  className="mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400"
+                  className="mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky placeholder:text-ink-subtle"
                 />
               </div>
             </div>
@@ -611,35 +611,35 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
         return (
           <div className="space-y-6">
             <div>
-              <Label htmlFor="clinic_name" className="text-sm font-semibold text-gray-700">{tr("form.labels.clinic_name")} *</Label>
+              <Label htmlFor="clinic_name" className="text-sm font-semibold text-ink-soft">{tr("form.labels.clinic_name")} *</Label>
               <Input
                 id="clinic_name"
                 value={formData.clinic_name}
                 onChange={(e) => updateFormData("clinic_name", e.target.value)}
                 placeholder={tr("form.placeholders.clinic_name")}
-                className={`mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400 ${errors.clinic_name ? "border-red-500" : ""}`}
+                className={`mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky placeholder:text-ink-subtle ${errors.clinic_name ? "border-danger" : ""}`}
               />
-              {errors.clinic_name && <p className="text-red-500 text-xs mt-1">{errors.clinic_name}</p>}
+              {errors.clinic_name && <p className="text-danger text-xs mt-1">{errors.clinic_name}</p>}
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <Label htmlFor="from" className="text-sm font-semibold text-gray-700">{tr("form.labels.from")}</Label>
+                <Label htmlFor="from" className="text-sm font-semibold text-ink-soft">{tr("form.labels.from")}</Label>
                 <Input
                   id="from"
                   type="datetime-local"
                   value={formData.from}
                   onChange={(e) => updateFormData("from", e.target.value)}
-                  className="mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500"
+                  className="mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky"
                 />
               </div>
               <div>
-                <Label htmlFor="to" className="text-sm font-semibold text-gray-700">{tr("form.labels.to")}</Label>
+                <Label htmlFor="to" className="text-sm font-semibold text-ink-soft">{tr("form.labels.to")}</Label>
                 <Input
                   id="to"
                   type="datetime-local"
                   value={formData.to}
                   onChange={(e) => updateFormData("to", e.target.value)}
-                  className="mt-1 h-12 rounded-xl border-gray-300 focus:ring-2 focus:ring-blue-500"
+                  className="mt-1 h-12 rounded-xl border-line focus:ring-2 focus:ring-sky"
                 />
               </div>
             </div>
@@ -649,10 +649,10 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
         return (
           <div className="space-y-6">
             <div>
-              <Label htmlFor="upload_attachments" className="text-sm font-semibold text-gray-700">{tr("form.labels.upload_attachments")}</Label>
-              <div className="mt-1 border-2 border-dashed border-gray-200 rounded-xl p-8 text-center bg-gray-50 hover:bg-gray-100 transition-colors">
-                <Upload className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-                <p className="text-sm text-gray-600 mb-4">
+              <Label htmlFor="upload_attachments" className="text-sm font-semibold text-ink-soft">{tr("form.labels.upload_attachments")}</Label>
+              <div className="mt-1 border-2 border-dashed border-line-soft rounded-xl p-8 text-center bg-surface-subtle hover:bg-brand-50 transition-colors">
+                <Upload className="mx-auto h-12 w-12 text-ink-subtle mb-4" />
+                <p className="text-sm text-ink-soft mb-4">
                   {tr("form.upload.helper_text", "Upload medical license, certificates, and other documents (PDF, JPG, PNG, DOC)")}
                 </p>
                 <input
@@ -667,7 +667,7 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-10 rounded-xl border-gray-300 text-blue-600 hover:bg-blue-50"
+                  className="h-10 rounded-xl border-line text-sky-700 hover:bg-sky-50"
                   onClick={() => document.getElementById("file-upload")?.click()}
                   disabled={isLoading}
                 >
@@ -676,16 +676,16 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
               </div>
               {formData.upload_attachments.length > 0 && (
                 <div className="mt-4">
-                  <h4 className="text-sm font-semibold text-gray-700 mb-2">{tr("form.upload.list_title", "Uploaded Files:")}</h4>
+                  <h4 className="text-sm font-semibold text-ink-soft mb-2">{tr("form.upload.list_title", "Uploaded Files:")}</h4>
                   <div className="space-y-2">
                     {formData.upload_attachments.map((file, index) => (
-                      <div key={index} className="flex items-center justify-between bg-gray-50 p-3 rounded-xl">
-                        <span className="text-sm text-gray-600 truncate max-w-[70%]">{file.name}</span>
+                      <div key={index} className="flex items-center justify-between bg-surface-subtle p-3 rounded-xl">
+                        <span className="text-sm text-ink-soft truncate max-w-[70%]">{file.name}</span>
                         <Button
                           type="button"
                           variant="ghost"
                           size="sm"
-                          className="text-red-500 hover:text-red-700"
+                          className="text-danger hover:text-danger-strong"
                           onClick={() => removeFile(index)}
                           disabled={isLoading}
                         >
@@ -697,12 +697,12 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
                 </div>
               )}
             </div>
-            <div className="bg-blue-50 p-6 rounded-xl">
-              <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+            <div className="bg-sky-50 p-6 rounded-xl">
+              <h3 className="text-lg font-semibold text-ink mb-4 flex items-center">
                 <CheckCircle className="w-5 h-5 mr-2 text-green-500" />
                 {tr("form.review.title")}
               </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-gray-700">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-ink-soft">
                 <div className="space-y-2">
                   <p><strong className="font-semibold">{tr("form.review.name")}:</strong> {formData.name.en || tr("form.review.not_provided")}</p>
                   <p><strong className="font-semibold">{tr("form.review.email")}:</strong> {formData.email || tr("form.review.not_provided")}</p>
@@ -737,7 +737,7 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
     xl:max-w-5xl
     mx-auto
     my-4 sm:my-8
-    shadow-2xl
+    shadow-lift
     border-none
     rounded-xl
     bg-white
@@ -745,18 +745,18 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
     >
       <CardHeader className="pb-4">
         <div className="flex flex-col sm:flex-row items-center justify-between mb-4 gap-4">
-          <CardTitle className="text-xl sm:text-2xl font-bold text-gray-800 text-center sm:text-left">
+          <CardTitle className="text-xl sm:text-2xl font-bold text-ink text-center sm:text-left">
             {tr("form.stepper.step_of_total", "Step {{current}} of {{total}}: {{title}}", {
               current: currentStep,
               total: stepDefs.length,
               title: currentStepTitle,
             })}
           </CardTitle>
-          <div className="text-sm font-medium text-gray-500">
+          <div className="text-sm font-medium text-ink-muted">
             {tr("form.stepper.percent_complete", "{{percent}}% Complete", { percent: Math.round(progress) })}
           </div>
         </div>
-        <Progress value={progress} className="h-2 bg-gray-200 rounded-full" />
+        <Progress value={progress} className="h-2 bg-brand-100 rounded-full" />
         <div className="hidden sm:flex items-center justify-between mt-6">
           {stepDefs.map((step) => {
             const Icon = step.icon
@@ -767,17 +767,17 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
                 <div
                   className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
                     isCurrent
-                      ? "bg-blue-100 border-2 border-blue-600 text-blue-600"
+                      ? "bg-blue-100 border-2 border-blue-600 text-sky-700"
                       : isDone
-                      ? "bg-green-100 border-2 border-green-600 text-green-600"
-                      : "bg-gray-100 border-2 border-gray-300 text-gray-400"
+                      ? "bg-success-soft border-2 border-green-600 text-success"
+                      : "bg-brand-50 border-2 border-line text-ink-subtle"
                   }`}
                 >
                   <Icon className="w-6 h-6" />
                 </div>
                 <span
                   className={`text-xs font-medium text-center ${
-                    isCurrent ? "text-blue-600" : isDone ? "text-green-600" : "text-gray-400"
+                    isCurrent ? "text-sky-700" : isDone ? "text-success" : "text-ink-subtle"
                   }`}
                 >
                   {renderStepTitle(step.id)}
@@ -795,7 +795,7 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
             variant="outline"
             onClick={prevStep}
             disabled={currentStep === 1 || isLoading}
-            className="h-10 rounded-xl border-gray-300 text-gray-700 hover:bg-gray-100 flex items-center space-x-2"
+            className="h-10 rounded-xl border-line text-ink-soft hover:bg-brand-50 flex items-center space-x-2"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>{tr("form.buttons.previous")}</span>
@@ -805,7 +805,7 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
               type="button"
               onClick={handleSubmit}
               disabled={isLoading}
-              className="h-10 rounded-xl bg-green-600 hover:bg-green-700 text-white flex items-center space-x-2"
+              className="h-10 rounded-xl bg-success hover:bg-green-700 text-white flex items-center space-x-2"
             >
               <span>{tr("form.buttons.submit")}</span>
               <CheckCircle className="w-4 h-4" />
@@ -814,7 +814,7 @@ export default function DoctorRegistrationForm({ nationalityOptions }: { nationa
             <Button
               type="button"
               onClick={nextStep}
-              className="h-10 rounded-xl bg-blue-600 hover:bg-blue-700 text-white flex items-center space-x-2"
+              className="h-10 rounded-xl bg-sky-600 hover:bg-brand text-white flex items-center space-x-2"
             >
               <span>{tr("form.buttons.next")}</span>
               <ChevronRight className="w-4 h-4" />

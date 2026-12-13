@@ -9,7 +9,7 @@ function DownloadApp({ section, locale, links }: { section: any; locale: string;
   const post = section?.Posts?.[0];
 
   return (
-    <div className="relative mx-4 my-12 overflow-hidden rounded-[32px] bg-[#eff6fe] shadow-[0_18px_50px_rgba(20,48,135,0.08)] sm:mx-6 lg:mx-auto lg:max-w-7xl">
+    <div className="relative mx-4 my-12 overflow-hidden rounded-4xl border border-line-soft bg-ice-gradient shadow-soft sm:mx-6 lg:mx-auto lg:max-w-7xl">
       <div className="flex flex-col lg:flex-row">
         {/* End side with content - becomes bottom on mobile */}
         <div className="relative flex w-full flex-col justify-center p-6 lg:w-1/2 lg:p-10">

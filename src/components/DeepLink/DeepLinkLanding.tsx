@@ -87,7 +87,7 @@ export default function DeepLinkLanding({
   if (isDesktop !== true) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#143087] border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-brand border-t-transparent" />
       </div>
     );
   }
@@ -107,10 +107,10 @@ export default function DeepLinkLanding({
         /> */}
 
         <div className="flex flex-col gap-3">
-          <h1 className="text-2xl md:text-3xl font-bold text-[#143087]">
+          <h1 className="text-2xl md:text-3xl font-bold text-brand">
             {copy.title}
           </h1>
-          <p className="text-base text-gray-600 leading-relaxed">
+          <p className="text-base text-ink-soft leading-relaxed">
             {copy.description}
           </p>
         </div>
@@ -118,7 +118,7 @@ export default function DeepLinkLanding({
         <div className="flex flex-col gap-3 w-full max-w-xs">
           <a
             href={targetUrl}
-            className="w-full px-6 py-4 bg-[#143087] text-white font-semibold rounded-xl hover:bg-[#0f2666] transition-colors"
+            className="w-full px-6 py-4 bg-brand text-white font-semibold rounded-xl hover:bg-brand-950 transition-colors"
           >
             {locale === "en" ? "Open in App" : "افتح في التطبيق"}
           </a>
@@ -126,7 +126,7 @@ export default function DeepLinkLanding({
             href={androidUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full px-6 py-4 bg-white border-2 border-[#143087] text-[#143087] font-semibold rounded-xl hover:bg-[#f0f4ff] transition-colors"
+            className="w-full px-6 py-4 bg-white border-2 border-brand text-brand font-semibold rounded-xl hover:bg-brand-100 transition-colors"
           >
             {locale === "en" ? "Download the App (Google Play)" : "حمّل التطبيق (Google Play)"}
           </a>
@@ -134,7 +134,7 @@ export default function DeepLinkLanding({
             href={iosUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full px-6 py-4 bg-white border-2 border-[#143087] text-[#143087] font-semibold rounded-xl hover:bg-[#f0f4ff] transition-colors"
+            className="w-full px-6 py-4 bg-white border-2 border-brand text-brand font-semibold rounded-xl hover:bg-brand-100 transition-colors"
           >
             {locale === "en" ? "Download the App (App Store)" : "حمّل التطبيق (App Store)"}
           </a>

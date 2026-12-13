@@ -21,11 +21,11 @@ export default function OfferRating({
   const reviews = toNumber(count);
 
   return (
-    <div className={cn("flex items-center gap-1 text-sm text-[#1e1e1e]", className)}>
+    <div className={cn("flex items-center gap-1 text-sm text-ink", className)}>
       <Star className="size-4 fill-amber-400 text-amber-400" aria-hidden />
       <span className="font-semibold">{value.toFixed(1)}</span>
       {reviews !== null ? (
-        <span className="text-[#4a5568]">({formatOfferNumber(reviews, locale)})</span>
+        <span className="text-ink-soft">({formatOfferNumber(reviews, locale)})</span>
       ) : null}
     </div>
   );

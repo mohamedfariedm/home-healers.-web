@@ -50,7 +50,7 @@ interface CommonProps {
 export function SystemLine({ message }: { message: SupportMessage }) {
   return (
     <div className="my-2 flex justify-center">
-      <span className="max-w-[90%] rounded-full bg-gray-100 px-3 py-1 text-center text-xs text-gray-600">{message.body}</span>
+      <span className="max-w-[90%] rounded-full bg-brand-50 px-3 py-1 text-center text-xs text-ink-soft">{message.body}</span>
     </div>
   );
 }
@@ -75,23 +75,23 @@ export function MessageBubble({
   if (systemEvent && systemEvent !== "welcome") return <SystemLine message={message} />;
 
   const location = message.type === "location" ? parseLocation(message.body) : null;
-  const bubble = mine ? "bg-[#143087] text-white rounded-ee-sm" : "bg-white text-gray-900 border border-gray-200 rounded-es-sm";
+  const bubble = mine ? "bg-brand text-white rounded-ee-sm" : "bg-white text-ink border border-line-soft rounded-es-sm";
 
   return (
     <div className={`group flex flex-col ${mine ? "items-end" : "items-start"}`}>
-      {!mine && <span className="mb-0.5 px-1 text-[11px] text-gray-500">{t("supportName")}</span>}
+      {!mine && <span className="mb-0.5 px-1 text-[11px] text-ink-muted">{t("supportName")}</span>}
       <div className="flex max-w-[85%] items-end gap-1">
         {mine && canDelete && !message.is_deleted && (
           <button
             type="button"
             onClick={() => onDelete(message.id)}
             aria-label={t("deleteMessage")}
-            className="order-first mb-1 rounded-full p-1 text-gray-400 opacity-0 transition hover:bg-gray-100 hover:text-red-600 focus:opacity-100 group-hover:opacity-100 max-sm:opacity-60"
+            className="order-first mb-1 rounded-full p-1 text-ink-subtle opacity-0 transition hover:bg-brand-50 hover:text-danger focus:opacity-100 group-hover:opacity-100 max-sm:opacity-60"
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden />
           </button>
         )}
-        <div className={`min-w-0 rounded-2xl px-3 py-2 text-sm shadow-sm ${bubble} ${message.is_deleted ? "italic opacity-70" : ""}`}>
+        <div className={`min-w-0 rounded-2xl px-3 py-2 text-sm shadow-xs ${bubble} ${message.is_deleted ? "italic opacity-70" : ""}`}>
           {message.is_deleted ? (
             <span>{t("messageDeleted")}</span>
           ) : message.type === "image" && message.media_url ? (
@@ -125,7 +125,7 @@ export function MessageBubble({
           ) : (
             <span className="whitespace-pre-wrap break-words">{linkify(message.body ?? "")}</span>
           )}
-          <div className={`mt-1 flex items-center gap-1 text-[10px] ${mine ? "text-[#dbe6ff]" : "text-gray-400"}`}>
+          <div className={`mt-1 flex items-center gap-1 text-[10px] ${mine ? "text-brand-200" : "text-ink-subtle"}`}>
             <span>{formatTime(message.created_at, locale)}</span>
             {mine && !message.is_deleted &&
               (seen ? <CheckCheck className="h-3 w-3" aria-label={t("seen")} /> : <Check className="h-3 w-3" aria-hidden />)}
@@ -147,7 +147,7 @@ export function PendingBubble({
   return (
     <div className="flex flex-col items-end">
       <div className={`flex max-w-[85%] items-end gap-1 ${failed ? "" : "opacity-70"}`}>
-        <div className="rounded-2xl rounded-ee-sm bg-[#143087] px-3 py-2 text-sm text-white shadow-sm">
+        <div className="rounded-2xl rounded-ee-sm bg-brand px-3 py-2 text-sm text-white shadow-xs">
           {pending.type === "image" && pending.previewUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={pending.previewUrl} alt={t("photo")} className="max-h-48 rounded-lg object-cover" />
@@ -166,17 +166,17 @@ export function PendingBubble({
       <div className="mt-0.5 flex items-center gap-2 px-1 text-[11px]">
         {failed ? (
           <>
-            <span className="text-red-600">{t("failed")}</span>
-            <button type="button" onClick={() => onRetry(pending.localId)} className="inline-flex items-center gap-1 text-[#143087] hover:underline">
+            <span className="text-danger">{t("failed")}</span>
+            <button type="button" onClick={() => onRetry(pending.localId)} className="inline-flex items-center gap-1 text-brand hover:underline">
               <RotateCw className="h-3 w-3" aria-hidden />
               {t("retry")}
             </button>
-            <button type="button" onClick={() => onDiscard(pending.localId)} aria-label={t("discard")} className="text-gray-400 hover:text-gray-700">
+            <button type="button" onClick={() => onDiscard(pending.localId)} aria-label={t("discard")} className="text-ink-subtle hover:text-ink-soft">
               <X className="h-3 w-3" aria-hidden />
             </button>
           </>
         ) : (
-          <span className="text-gray-400">{t("sending")}</span>
+          <span className="text-ink-subtle">{t("sending")}</span>
         )}
       </div>
     </div>

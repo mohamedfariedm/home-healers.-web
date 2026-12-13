@@ -9,6 +9,7 @@ import {
   FaLink,
   FaTwitter,
 } from "react-icons/fa";
+import { Share2, X } from "lucide-react";
 import { toast } from "sonner";
 import Link from "next/link";
 import Image from "next/image";
@@ -190,10 +191,9 @@ export default function BlogRelatedSection({
   };
 
   return (
-    <div className="mx-auto mb-10 mt-8 flex max-w-screen-xl flex-col gap-8 px-4 sm:mt-12 sm:gap-10 lg:mt-16 lg:flex-row lg:items-start xl:px-0 reveal" dir={isRTL ? "rtl" : "ltr"} lang={lang}>
-      {/* Article — start side in both RTL and LTR */}
-      <div className="flex min-w-0 flex-1 flex-col items-stretch gap-5 sm:gap-6">
-        <div className="relative aspect-[4/3] w-full max-w-[800px] overflow-hidden rounded-[24px] bg-[#eff6fe] shadow-[0_16px_40px_rgba(20,48,135,0.1)] reveal">
+    <div className="section-shell grid gap-6 py-8 sm:gap-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start" dir={isRTL ? "rtl" : "ltr"} lang={lang}>
+      <article className="min-w-0 overflow-hidden rounded-4xl border border-line-soft bg-white shadow-card reveal">
+        <div className="relative aspect-[16/10] w-full bg-sky-50 sm:aspect-[2/1]">
           <Image
             src={resolveBlogImage(data?.image, locale)}
             alt={
@@ -202,151 +202,156 @@ export default function BlogRelatedSection({
             }
             fill
             priority
-            sizes="(max-width: 800px) 100vw, 800px"
+            sizes="(max-width: 1024px) 100vw, 800px"
             className="object-cover object-center"
           />
         </div>
 
-        <div className="flex flex-col items-stretch gap-2">
-          <span className="text-start text-sm font-medium text-[#62a0f6]">
-            {formatDate(data?.date)}
-          </span>
-
-          <div className="flex flex-col items-stretch gap-6">
-            <h1 className="break-words text-start text-xl font-semibold leading-snug text-[#1e1e1e] sm:text-2xl md:text-[30px]">
-              {getNewsTitle(data, locale)}
-            </h1>
-
-            <div
-              className="editor-content w-full min-w-0 overflow-x-auto"
-              dangerouslySetInnerHTML={{
-                __html: stripCanonicalLinks(
-                  demoteH1(normalizeCmsHtml(data?.description || "")),
-                ),
-              }}
-            />
+        <div className="flex flex-col gap-5 p-5 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 pe-12 sm:pe-0">
+            <span className="inline-flex rounded-full bg-sky-50 px-3 py-1 text-caption font-semibold text-sky-700">
+              {formatDate(data?.date)}
+            </span>
+            <button
+              type="button"
+              onClick={() => setIsPopupOpen(true)}
+              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold text-brand transition hover:border-brand hover:bg-brand hover:text-white"
+            >
+              <Share2 className="size-4" aria-hidden />
+              {t.shareArticle}
+            </button>
           </div>
+
+          <h1 className="text-balance break-words text-start text-heading font-bold leading-tight text-brand md:text-heading-lg">
+            {getNewsTitle(data, locale)}
+          </h1>
+
+          <div
+            className="editor-content w-full min-w-0 overflow-x-auto text-pretty"
+            dangerouslySetInnerHTML={{
+              __html: stripCanonicalLinks(
+                demoteH1(normalizeCmsHtml(data?.description || "")),
+              ),
+            }}
+          />
+        </div>
+      </article>
+
+      <aside className="flex w-full min-w-0 flex-col gap-4 lg:sticky lg:top-28">
+        <div className="rounded-4xl border border-line-soft bg-white p-4 shadow-card sm:p-5">
+          <h2 className="mb-4 text-start text-heading-sm font-bold text-brand">
+            {t.relatedTopics} <span className="text-sky-700">{t.related}</span>
+          </h2>
+
+          {relatedBlogs.length > 0 ? (
+            <div className="flex flex-col gap-2">
+              {relatedBlogs.map(
+                (
+                  {
+                    title,
+                    date,
+                    image,
+                    href,
+                  }: { title: string; date: string; image: string; href: string },
+                  index: number,
+                ) => (
+                  <Link
+                    {...blogLinkAnchorProps(href)}
+                    key={`${href}-${index}`}
+                    className="block min-w-0 rounded-2xl p-2 transition hover:bg-surface-subtle"
+                  >
+                    <span className="flex min-w-0 items-center gap-3">
+                      <span className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-sky-50">
+                        <img
+                          src={image}
+                          alt=""
+                          className="h-full w-full object-cover"
+                        />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="line-clamp-2 text-sm font-semibold leading-6 text-ink">
+                          {title}
+                        </span>
+                        <span className="mt-1 block text-caption text-sky-700">{date}</span>
+                      </span>
+                    </span>
+                  </Link>
+                ),
+              )}
+            </div>
+          ) : (
+            <p className="text-start text-sm text-ink-soft">{t.noRelated}</p>
+          )}
         </div>
 
-        <button type="button" className="inline-flex w-fit cursor-pointer items-center transition-transform duration-300 hover:scale-[1.03]" onClick={() => setIsPopupOpen(true)}>
-          <div className="group flex w-fit items-center gap-2 rounded-xl border border-[#143087] px-3 py-2 transition-colors duration-300 hover:bg-[#143087] hover:text-white">
-            <span className="text-sm font-medium text-[#143087] group-hover:text-white">
-              {t.shareArticle}
-            </span>
-            <div
-              className="h-6 w-6 bg-cover bg-no-repeat ltr:-scale-x-100"
-              style={{
-                backgroundImage:
-                  "url('/assets/images/shared/blog-section-bg.svg')",
-              }}
-            />
-          </div>
-        </button>
-      </div>
-
-      {/* Sidebar — end side in both RTL and LTR */}
-      <aside className="flex w-full min-w-0 flex-col gap-5 lg:sticky lg:top-28 lg:w-[348px] lg:shrink-0">
-        <h3 className="text-start text-2xl font-semibold text-[#1e1e1e] sm:text-[28px]">
-          {t.relatedTopics} <span className="text-[#62a0f6]">{t.related}</span>
-        </h3>
-
-        {relatedBlogs.length > 0 ? (
-          relatedBlogs.map(
-            (
-              {
-                title,
-                date,
-                image,
-                href,
-              }: { title: string; date: string; image: string; href: string },
-              index: number
-            ) => (
-              <Link
-                {...blogLinkAnchorProps(href)}
-                key={`${href}-${index}`}
-              >
-                <div className="flex min-w-0 cursor-pointer items-center gap-3 rounded-2xl border border-transparent p-2 pb-4 sm:gap-4 transition-transform duration-300 hover:scale-[1.03]">
-                  <div className="relative aspect-[4/3] h-20 w-[107px] shrink-0 overflow-hidden rounded-xl bg-[#eff6fe] sm:h-[88px] sm:w-[117px]">
-                    <img
-                      src={image}
-                      alt={title}
-                      width={800}
-                      height={600}
-                      className="h-full w-full object-cover object-center"
-                    />
-                  </div>
-                  <div className="flex min-w-0 flex-1 flex-col items-start gap-1 border-b border-[#d0d5dd] pb-3">
-                    <p className="line-clamp-2 break-words text-start text-base font-medium leading-7 text-[#1e1e1e] sm:text-lg sm:leading-[30px]">
-                      {title}
-                    </p>
-                    <span className="text-start text-xs text-[#62a0f6]">{date}</span>
-                  </div>
-                </div>
-              </Link>
-            )
-          )
-        ) : (
-          <p className="text-start text-gray-600">{t.noRelated}</p>
-        )}
-
-        <h3 className="mt-4 text-start text-2xl font-semibold text-[#1e1e1e] sm:text-[28px]">
-          {t.tags}
-        </h3>
-
-        <div className="flex flex-wrap justify-start gap-2 sm:gap-3">
-          {blogTags.length > 0 ? (
-            blogTags.map((tag: string, i: number) => (
-              <div key={`${tag}-${i}`} className="cursor-pointer rounded-full border border-[#d0d5dd] px-3 py-1.5 transition-transform duration-300 hover:scale-[1.03]" aria-label={(isRTL ? "هاشتاج " : "Tag ") + tag}>
-                <span className="text-sm text-[#736b7a] hover:text-white sm:text-base">
+        <div className="rounded-4xl border border-line-soft bg-white p-4 shadow-card sm:p-5">
+          <h2 className="mb-3 text-start text-heading-sm font-bold text-brand">
+            {t.tags}
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {blogTags.length > 0 ? (
+              blogTags.map((tag: string, i: number) => (
+                <span
+                  key={`${tag}-${i}`}
+                  className="rounded-full border border-sky-100 bg-sky-50 px-3 py-1.5 text-sm font-medium text-brand"
+                >
                   {tag}
                 </span>
-              </div>
-            ))
-          ) : (
-            <p className="text-start text-gray-600">{t.noTags}</p>
-          )}
+              ))
+            ) : (
+              <p className="text-start text-sm text-ink-soft">{t.noTags}</p>
+            )}
+          </div>
         </div>
       </aside>
 
       {/* Share Popup */}
       
         {isPopupOpen && (
-          <Portal><div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50" onClick={() => setIsPopupOpen(false)}>
-            <div className={`mx-4 w-full max-w-md rounded-2xl border border-[#d0d5dd] bg-gradient-to-br from-white to-[#f0f6ff] p-5 shadow-xl sm:p-8`} onClick={(e) => e.stopPropagation()} dir={isRTL ? "rtl" : "ltr"} lang={lang}>
-              <h3
-                className={`text-start text-2xl font-semibold text-[#1e1e1e] mb-6`}
-              >
-                {t.shareArticle}
-              </h3>
+          <Portal><div className="fixed inset-0 z-[80] flex items-end justify-center bg-brand-950/45 p-0 backdrop-blur-sm sm:items-center sm:p-4" onClick={() => setIsPopupOpen(false)}>
+            <div className="w-full max-w-md rounded-t-4xl border border-line-soft bg-white p-5 shadow-lift animate-sheet-up sm:rounded-4xl sm:p-7" onClick={(e) => e.stopPropagation()} dir={isRTL ? "rtl" : "ltr"} lang={lang} role="dialog" aria-modal="true" aria-label={t.shareArticle}>
+              <div className="mb-5 flex items-center justify-between gap-3">
+                <h3 className="text-start text-heading-sm font-bold text-brand">
+                  {t.shareArticle}
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setIsPopupOpen(false)}
+                  className="inline-flex size-10 items-center justify-center rounded-full bg-surface-subtle text-brand"
+                  aria-label={t.close}
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
 
               <div className="grid grid-cols-1 gap-4">
-                <button className={`flex items-center gap-3 border border-[#143087] rounded-lg px-4 py-3 text-[#143087] hover:bg-[#143087] hover:text-white transition-colors duration-300 text-start transition-transform duration-300 hover:scale-[1.03]`} onClick={handleFacebookShare} aria-label={t.shareOn.facebook}>
+                <button className={`flex min-h-12 items-center gap-3 rounded-2xl border border-line px-4 py-3 text-start font-semibold text-brand transition-colors duration-300 hover:border-brand hover:bg-brand hover:text-white`} onClick={handleFacebookShare} aria-label={t.shareOn.facebook}>
                   <FaFacebook className="text-xl" />
                   <span className="flex-1">{t.shareOn.facebook}</span>
                 </button>
 
-                <button className={`flex items-center gap-3 border border-[#143087] rounded-lg px-4 py-3 text-[#143087] hover:bg-[#143087] hover:text-white transition-colors duration-300 text-start transition-transform duration-300 hover:scale-[1.03]`} onClick={handleTwitterShare} aria-label={t.shareOn.twitter}>
+                <button className={`flex min-h-12 items-center gap-3 rounded-2xl border border-line px-4 py-3 text-start font-semibold text-brand transition-colors duration-300 hover:border-brand hover:bg-brand hover:text-white`} onClick={handleTwitterShare} aria-label={t.shareOn.twitter}>
                   <FaTwitter className="text-xl" />
                   <span className="flex-1">{t.shareOn.twitter}</span>
                 </button>
 
-                <button className={`flex items-center gap-3 border border-[#143087] rounded-lg px-4 py-3 text-[#143087] hover:bg-[#143087] hover:text-white transition-colors duration-300 text-start transition-transform duration-300 hover:scale-[1.03]`} onClick={handleInstagramShare} aria-label={t.shareOn.instagram}>
+                <button className={`flex min-h-12 items-center gap-3 rounded-2xl border border-line px-4 py-3 text-start font-semibold text-brand transition-colors duration-300 hover:border-brand hover:bg-brand hover:text-white`} onClick={handleInstagramShare} aria-label={t.shareOn.instagram}>
                   <FaInstagram className="text-xl" />
                   <span className="flex-1">{t.shareOn.instagram}</span>
                 </button>
 
-                <button className={`flex items-center gap-3 border border-[#143087] rounded-lg px-4 py-3 text-[#143087] hover:bg-[#143087] hover:text-white transition-colors duration-300 text-start transition-transform duration-300 hover:scale-[1.03]`} onClick={handleEmailShare} aria-label={t.shareOn.email}>
+                <button className={`flex min-h-12 items-center gap-3 rounded-2xl border border-line px-4 py-3 text-start font-semibold text-brand transition-colors duration-300 hover:border-brand hover:bg-brand hover:text-white`} onClick={handleEmailShare} aria-label={t.shareOn.email}>
                   <FaEnvelope className="text-xl" />
                   <span className="flex-1">{t.shareOn.email}</span>
                 </button>
 
-                <button className={`flex items-center gap-3 border border-[#143087] rounded-lg px-4 py-3 text-[#143087] hover:bg-[#143087] hover:text-white transition-colors duration-300 text-start transition-transform duration-300 hover:scale-[1.03]`} onClick={handleCopyLink} aria-label={t.shareOn.copy}>
+                <button className={`flex min-h-12 items-center gap-3 rounded-2xl border border-line px-4 py-3 text-start font-semibold text-brand transition-colors duration-300 hover:border-brand hover:bg-brand hover:text-white`} onClick={handleCopyLink} aria-label={t.shareOn.copy}>
                   <FaLink className="text-xl" />
                   <span className="flex-1">{t.shareOn.copy}</span>
                 </button>
               </div>
 
-              <button className={`mt-6 text-[#62a0f6] text-base font-medium text-start w-full hover:underline transition-transform duration-300 hover:scale-[1.03]`} onClick={() => setIsPopupOpen(false)} aria-label={t.close}>
+              <button type="button" className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-line font-semibold text-brand" onClick={() => setIsPopupOpen(false)} aria-label={t.close}>
                 {t.close}
               </button>
             </div>

@@ -29,27 +29,27 @@ export default function FreeSessionPanel({
 
   return (
     <div className="grid w-full grid-cols-1 gap-4 md:gap-5">
-      <section className="rounded-[28px] border border-[#e8eef8] bg-white p-5 shadow-[0_12px_40px_rgba(20,48,135,0.06)] sm:p-6">
+      <section className="rounded-[28px] border border-line-soft bg-white p-5 shadow-[0_12px_40px_rgba(20,48,135,0.06)] sm:p-6">
         <div className="mb-4 flex items-center gap-3">
           <span className="flex size-11 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#62a0f6_0%,#2f6fd6_55%,#143087_100%)] text-white">
             <Gift className="size-5" aria-hidden />
           </span>
           <div>
-            <h2 className="text-lg font-bold text-[#143087]">
+            <h2 className="text-lg font-bold text-brand">
               {t("claim.freeTitle")}
             </h2>
-            <p className="text-sm text-[#4a5568]">{t("claim.freeHint")}</p>
+            <p className="text-sm text-ink-soft">{t("claim.freeHint")}</p>
           </div>
         </div>
 
         <dl className="space-y-3 text-sm">
           <div className="flex justify-between gap-3">
-            <dt className="text-[#4a5568]">{t("booking.offer")}</dt>
-            <dd className="font-medium text-[#1e1e1e]">{offerTitle}</dd>
+            <dt className="text-ink-soft">{t("booking.offer")}</dt>
+            <dd className="font-medium text-ink">{offerTitle}</dd>
           </div>
           {subTotal > 0 ? (
             <div className="flex justify-between gap-3">
-              <dt className="text-[#4a5568]">
+              <dt className="text-ink-soft">
                 {t("step5.baseAmount", { ns: "booking" })}
               </dt>
               <dd className="text-[#94a3b8] line-through">
@@ -59,15 +59,15 @@ export default function FreeSessionPanel({
           ) : null}
           {discount > 0 ? (
             <div className="flex justify-between gap-3">
-              <dt className="text-[#4a5568]">{t("claim.freeDiscount")}</dt>
-              <dd className="font-medium text-emerald-600">
+              <dt className="text-ink-soft">{t("claim.freeDiscount")}</dt>
+              <dd className="font-medium text-success">
                 − {formatOfferPrice(discount, "SAR", locale)}
               </dd>
             </div>
           ) : null}
-          <div className="flex justify-between gap-3 border-t border-[#e8eef8] pt-3 text-base">
-            <dt className="font-bold text-[#143087]">{t("claim.freeTotal")}</dt>
-            <dd className="font-bold text-[#143087]">{t("claim.free")}</dd>
+          <div className="flex justify-between gap-3 border-t border-line-soft pt-3 text-base">
+            <dt className="font-bold text-brand">{t("claim.freeTotal")}</dt>
+            <dd className="font-bold text-brand">{t("claim.free")}</dd>
           </div>
         </dl>
       </section>

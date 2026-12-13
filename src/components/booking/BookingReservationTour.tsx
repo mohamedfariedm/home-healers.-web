@@ -389,7 +389,7 @@ export default function BookingReservationTour({
       )}
 
       <div
-        className={`absolute z-[20001] w-[min(420px,calc(100vw-2rem))] rounded-2xl border border-gray-100 bg-white p-5 shadow-2xl transition-all duration-300 ${
+        className={`absolute z-[20001] w-[min(420px,calc(100vw-2rem))] rounded-2xl border border-line-soft bg-white p-5 shadow-lift transition-all duration-300 ${
           isWelcome
             ? "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
             : "left-1/2 -translate-x-1/2"
@@ -397,16 +397,16 @@ export default function BookingReservationTour({
         style={tooltipStyle}
       >
         <div className="mb-3 flex items-start justify-between gap-3">
-          <div className="flex items-center gap-2 text-[#143087]">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#eff6fe]">
+          <div className="flex items-center gap-2 text-brand">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100">
               {isWelcome ? (
-                <Sparkles className="h-5 w-5 text-[#62a0f6]" />
+                <Sparkles className="h-5 w-5 text-sky" />
               ) : (
-                <Compass className="h-5 w-5 text-[#62a0f6]" />
+                <Compass className="h-5 w-5 text-sky" />
               )}
             </span>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-[#62a0f6]">
+              <p className="text-xs font-semibold uppercase tracking-wide text-sky-700">
                 {t("tour.badge")} · {tourIndex + 1}/{TOUR_STEPS.length}
               </p>
               <h2
@@ -420,14 +420,14 @@ export default function BookingReservationTour({
           <button
             type="button"
             onClick={finishTour}
-            className="shrink-0 rounded-lg p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            className="shrink-0 rounded-lg p-1.5 text-ink-subtle hover:bg-brand-50 hover:text-ink-soft"
             aria-label={t("tour.skip")}
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <p className="mb-5 text-sm leading-relaxed text-gray-600">
+        <p className="mb-5 text-sm leading-relaxed text-ink-soft">
           {t(step.descKey)}
         </p>
 
@@ -440,10 +440,10 @@ export default function BookingReservationTour({
               onClick={() => void revealStep(i)}
               className={`h-1.5 rounded-full transition-all ${
                 i === tourIndex
-                  ? "w-6 bg-[#62a0f6]"
+                  ? "w-6 bg-sky"
                   : i < tourIndex
-                    ? "w-1.5 bg-[#12b669]"
-                    : "w-1.5 bg-gray-200 hover:bg-gray-300"
+                    ? "w-1.5 bg-success"
+                    : "w-1.5 bg-brand-100 hover:bg-line"
               }`}
               aria-label={`${t("tour.badge")} ${i + 1}`}
             />
@@ -454,7 +454,7 @@ export default function BookingReservationTour({
           <button
             type="button"
             onClick={finishTour}
-            className="text-sm font-medium text-gray-500 hover:text-gray-800"
+            className="text-sm font-medium text-ink-muted hover:text-ink"
           >
             {t("tour.skip")}
           </button>
@@ -464,7 +464,7 @@ export default function BookingReservationTour({
                 type="button"
                 onClick={handleBack}
                 disabled={busy}
-                className="inline-flex items-center gap-1 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-xl border border-line-soft px-4 py-2.5 text-sm font-medium text-ink-soft hover:bg-surface-subtle disabled:opacity-50"
               >
                 <BackIcon className="h-4 w-4" />
                 {t("tour.back")}
@@ -474,7 +474,7 @@ export default function BookingReservationTour({
               type="button"
               onClick={handleNext}
               disabled={busy}
-              className="inline-flex items-center gap-1 rounded-xl bg-[#143087] px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-[#0f2470] disabled:opacity-50"
+              className="inline-flex items-center gap-1 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-soft hover:bg-brand-950 disabled:opacity-50"
             >
               {isLast ? t("tour.finish") : t("tour.next")}
               {!isLast && <NextIcon className="h-4 w-4" />}

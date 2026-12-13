@@ -55,7 +55,7 @@ async function page({ params }: { params: Promise<{ locale: string }> }) {
 
   return (
     <>
-      <div className="page-shell bg-white">
+      <div className="page-shell bg-ice-gradient pb-24 sm:pb-12">
         <PageHero
           title={t("hero.title")}
           breadcrumbItems={[
@@ -77,7 +77,9 @@ async function page({ params }: { params: Promise<{ locale: string }> }) {
 
         {homeBanners?.length > 0 &&
           homeBanners.map((banner: any, index: number) => (
-            <Bannar key={index} banner={slimBanner(banner)} />
+            <div key={index} className="section-shell pb-8">
+              <Bannar banner={slimBanner(banner)} />
+            </div>
           ))}
       </div>
     </>

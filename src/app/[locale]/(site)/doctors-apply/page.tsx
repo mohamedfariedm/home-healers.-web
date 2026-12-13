@@ -50,40 +50,43 @@ async function DoctorApplyPage({
   ]);
   const seo = getDoctorsApplySeo(settings);
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#eff6fe] via-white to-[#ebfdf2]">
+    <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#143087] via-[#1d3fa3] to-[#62a0f6] py-16 text-white sm:py-20">
-        <div className="absolute inset-0 bg-[url('/assets/images/medical-pattern.png')] opacity-10"></div>
-        <div className="container relative z-10 mx-auto px-4 text-center">
-          <h1 className="mb-5 text-3xl font-extrabold leading-tight sm:mb-6 sm:text-4xl md:text-5xl">
-            {seo?.[locale]?.h1 ||
-              t("hero.title", { defaultValue: "Join Our Medical Team" })}
-          </h1>
-          <p className="mx-auto mb-8 max-w-3xl text-base text-blue-100 sm:text-xl md:text-2xl">
-            {t("hero.subtitle", {
-              defaultValue:
-                "Apply to become part of our world-class healthcare network. Your expertise can make a difference in patients' lives.",
-            })}
-          </p>
-          <a
-            href="#apply-form"
-            data-gtm-event="doctor_apply_click"
-            data-gtm-location="doctors_apply_hero"
-            className="inline-block rounded-full bg-white px-8 py-3 font-semibold text-[#143087] shadow-[0_12px_28px_rgba(8,20,60,0.2)] transition-all duration-300 hover:bg-[#eff6fe]"
-          >
-            {t("hero.cta", { defaultValue: "Start Your Application" })}
-          </a>
-        </div>
-      </section>
+      <div className="px-3 pt-3">
+        <section className="relative isolate overflow-hidden rounded-4xl bg-brand-gradient px-4 py-14 text-white sm:py-20">
+          <div className="pointer-events-none absolute -end-24 -top-24 -z-10 size-80 rounded-full bg-sky/30 blur-3xl" aria-hidden />
+          <div className="pointer-events-none absolute -bottom-32 -start-16 -z-10 size-72 rounded-full bg-sky/20 blur-3xl" aria-hidden />
+          <div className="relative mx-auto max-w-3xl text-center">
+            <h1 className="text-balance text-heading-lg font-bold leading-tight sm:text-display">
+              {seo?.[locale]?.h1 ||
+                t("hero.title", { defaultValue: "Join Our Medical Team" })}
+            </h1>
+            <p className="mx-auto mt-4 max-w-2xl text-pretty text-body text-white/80 sm:text-body-lg">
+              {t("hero.subtitle", {
+                defaultValue:
+                  "Apply to become part of our world-class healthcare network. Your expertise can make a difference in patients' lives.",
+              })}
+            </p>
+            <a
+              href="#apply-form"
+              data-gtm-event="doctor_apply_click"
+              data-gtm-location="doctors_apply_hero"
+              className="mt-8 inline-flex min-h-12 items-center rounded-2xl bg-white px-8 font-bold text-brand shadow-lift transition hover:bg-sky-50 active:scale-[0.98]"
+            >
+              {t("hero.cta", { defaultValue: "Start Your Application" })}
+            </a>
+          </div>
+        </section>
+      </div>
 
       {/* Form Section */}
-      <main id="apply-form" className="py-12">
+      <main id="apply-form" className="scroll-mt-28 py-12 sm:py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">
+            <h2 className="mb-3 text-center text-heading font-bold text-brand">
               {t("form.title", { defaultValue: "Doctor Application Form" })}
             </h2>
-            <p className="text-gray-600 text-center mb-8 max-w-2xl mx-auto">
+            <p className="mx-auto mb-8 max-w-2xl text-center text-ink-muted">
               {t("form.subtitle", {
                 defaultValue:
                   "Please fill out the form below with accurate details to join our medical team.",

@@ -127,9 +127,9 @@ export default function OffersFiltersPanel({
     <div dir={dir} className="flex flex-col gap-6 text-start">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-[#143087]">{t("filters")}</h2>
+          <h2 className="text-lg font-semibold text-brand">{t("filters")}</h2>
           {activeCount > 0 ? (
-            <p className="text-xs text-[#4a5568]">
+            <p className="text-xs text-ink-soft">
               {t("activeFiltersCount", { count: activeCount })}
             </p>
           ) : null}
@@ -146,7 +146,7 @@ export default function OffersFiltersPanel({
       </div>
 
       <section className="flex flex-col gap-3">
-        <h3 className="text-sm font-semibold text-[#1e1e1e]">{t("filterCategory")}</h3>
+        <h3 className="text-sm font-semibold text-ink">{t("filterCategory")}</h3>
         <div className="flex max-h-56 flex-col gap-1 overflow-y-auto pe-1">
           <button
             type="button"
@@ -154,8 +154,8 @@ export default function OffersFiltersPanel({
             className={cn(
               "rounded-xl px-3 py-2 text-start text-sm transition",
               !query.category_id
-                ? "bg-[#143087] font-semibold text-white"
-                : "bg-[#f5f8ff] text-[#143087] hover:bg-[#e8f0ff]",
+                ? "bg-brand font-semibold text-white"
+                : "bg-brand-50 text-brand hover:bg-[#e8f0ff]",
             )}
           >
             {t("allCategories")}
@@ -174,8 +174,8 @@ export default function OffersFiltersPanel({
                 className={cn(
                   "rounded-xl px-3 py-2 text-start text-sm transition",
                   active
-                    ? "bg-[#143087] font-semibold text-white"
-                    : "bg-[#f5f8ff] text-[#143087] hover:bg-[#e8f0ff]",
+                    ? "bg-brand font-semibold text-white"
+                    : "bg-brand-50 text-brand hover:bg-[#e8f0ff]",
                 )}
               >
                 {localizedName(category.name, locale)}
@@ -186,7 +186,7 @@ export default function OffersFiltersPanel({
       </section>
 
       <section className="flex flex-col gap-3">
-        <h3 className="text-sm font-semibold text-[#1e1e1e]">{t("priceRange")}</h3>
+        <h3 className="text-sm font-semibold text-ink">{t("priceRange")}</h3>
         <div className="flex flex-wrap gap-1.5">
           {PRICE_PRESETS.map((preset) => {
             const active = isPresetActive(preset, query.price_min, query.price_max);
@@ -198,8 +198,8 @@ export default function OffersFiltersPanel({
                 className={cn(
                   "rounded-full px-3 py-1.5 text-xs font-semibold transition",
                   active
-                    ? "bg-[#143087] text-white"
-                    : "bg-[#eef4ff] text-[#143087] hover:bg-[#dbeafe]",
+                    ? "bg-brand text-white"
+                    : "bg-brand-100 text-brand hover:bg-sky-200",
                 )}
               >
                 {t(`pricePresets.${preset.id}`)}
@@ -219,11 +219,11 @@ export default function OffersFiltersPanel({
             commitPrice(min, max);
           }}
           aria-label={t("priceRange")}
-          className="mt-2 [&_[data-slot=slider-track]]:bg-[#d7e4f8] [&_[data-slot=slider-thumb]]:border-[#143087] [&_[data-slot=slider-thumb]]:bg-white"
+          className="mt-2 [&_[data-slot=slider-track]]:bg-brand-300 [&_[data-slot=slider-thumb]]:border-brand [&_[data-slot=slider-thumb]]:bg-white"
         />
         <div className="grid grid-cols-2 gap-2">
           <div className="flex flex-col gap-1">
-            <Label htmlFor="offer-price-min" className="text-start text-xs text-[#4a5568]">
+            <Label htmlFor="offer-price-min" className="text-start text-xs text-ink-soft">
               {t("priceMin")}
             </Label>
             <Input
@@ -247,11 +247,11 @@ export default function OffersFiltersPanel({
                 }
               }}
               placeholder="0"
-              className="h-10 border-[#d7e4f8] bg-white text-start"
+              className="h-10 border-line bg-white text-start"
             />
           </div>
           <div className="flex flex-col gap-1">
-            <Label htmlFor="offer-price-max" className="text-start text-xs text-[#4a5568]">
+            <Label htmlFor="offer-price-max" className="text-start text-xs text-ink-soft">
               {t("priceMax")}
             </Label>
             <Input
@@ -275,14 +275,14 @@ export default function OffersFiltersPanel({
                 }
               }}
               placeholder={String(PRICE_SLIDER_MAX)}
-              className="h-10 border-[#d7e4f8] bg-white text-start"
+              className="h-10 border-line bg-white text-start"
             />
           </div>
         </div>
       </section>
 
       <section className="flex flex-col gap-3">
-        <h3 className="text-sm font-semibold text-[#1e1e1e]">{t("sessionsCount")}</h3>
+        <h3 className="text-sm font-semibold text-ink">{t("sessionsCount")}</h3>
         <div className="flex flex-wrap gap-1.5">
           {SESSION_PRESETS.map((count) => {
             const active = selectedSessions.includes(count);
@@ -295,8 +295,8 @@ export default function OffersFiltersPanel({
                 className={cn(
                   "min-w-12 rounded-full px-3 py-1.5 text-sm font-semibold transition",
                   active
-                    ? "bg-[#143087] text-white"
-                    : "bg-[#eef4ff] text-[#143087] hover:bg-[#dbeafe]",
+                    ? "bg-brand text-white"
+                    : "bg-brand-100 text-brand hover:bg-sky-200",
                 )}
               >
                 {count}
@@ -307,21 +307,21 @@ export default function OffersFiltersPanel({
       </section>
 
       <section className="flex flex-col gap-3">
-        <h3 className="text-sm font-semibold text-[#1e1e1e]">{t("offerType")}</h3>
+        <h3 className="text-sm font-semibold text-ink">{t("offerType")}</h3>
         <div className="flex flex-col gap-2">
           {FLAG_FILTERS.map((flag) => {
             const checked = Boolean(query[flag.key]);
             return (
               <label
                 key={flag.key}
-                className="flex cursor-pointer items-center gap-2 rounded-xl bg-[#f5f8ff] px-3 py-2 text-sm text-[#1e1e1e]"
+                className="flex cursor-pointer items-center gap-2 rounded-xl bg-brand-50 px-3 py-2 text-sm text-ink"
               >
                 <Checkbox
                   checked={checked}
                   onCheckedChange={(value) =>
                     onChange({ [flag.key]: value ? 1 : undefined })
                   }
-                  className="border-[#d7e4f8] bg-white data-[state=checked]:border-[#143087] data-[state=checked]:bg-[#143087] data-[state=checked]:text-white"
+                  className="border-line bg-white data-[state=checked]:border-brand data-[state=checked]:bg-brand data-[state=checked]:text-white"
                 />
                 {t(flag.labelKey)}
               </label>
@@ -335,7 +335,7 @@ export default function OffersFiltersPanel({
           type="button"
           variant="outline"
           onClick={onReset}
-          className="h-11 border-[#d7e4f8] bg-white text-[#143087] hover:bg-[#eef4ff]"
+          className="h-11 border-line bg-white text-brand hover:bg-brand-100"
         >
           {t("resetFilters")}
         </Button>

@@ -163,30 +163,31 @@ export default function BlogLeadForm({ locale, blogTitle }: BlogLeadFormProps) {
   };
 
   const inputClass =
-    "bg-white w-full border border-[#d0d5dd] rounded-lg px-3.5 py-2.5 text-sm text-start placeholder:text-[#98a2b3] focus:outline-none focus:border-[#143087] focus:ring-2 focus:ring-[#143087]/10 transition";
+    "min-h-12 w-full rounded-2xl border border-line bg-white px-4 text-sm text-start text-ink placeholder:text-ink-subtle transition focus:border-sky focus:outline-none focus:ring-4 focus:ring-sky/15";
 
   return (
     <section
-      className="mx-auto mb-16 mt-10 w-full max-w-screen-xl px-4 sm:mb-20 sm:mt-16 xl:px-0"
+      className="section-shell pb-8 sm:pb-12"
       dir={isRTL ? "rtl" : "ltr"}
     >
-      <div className="max-w-[420px] mx-auto bg-white rounded-2xl border border-[#d0d5dd] shadow-[0_8px_30px_rgba(20,48,135,0.08)] overflow-hidden">
-        <div className="h-1.5 w-full bg-gradient-to-r from-[#143087] to-[#62a0f6]" />
-
-        <div className="p-6 md:p-7">
-          <h2 className="text-xl font-semibold text-[#1e1e1e] text-center">
+      <div className="mx-auto max-w-xl overflow-hidden rounded-4xl border border-line-soft bg-white shadow-card">
+        <div className="bg-brand-gradient px-6 py-7 text-center text-white sm:px-8">
+          <h2 className="text-heading-sm font-bold">
             {t("leadForm.title")}{" "}
-            <span className="text-[#62a0f6]">{t("leadForm.highlight")}</span>
+            <span className="text-sky-200">{t("leadForm.highlight")}</span>
           </h2>
-          <p className="text-sm text-[#736b7a] text-center mt-1.5 mb-6">
+          <p className="mt-2 text-sm leading-6 text-white/80">
             {t("leadForm.subtitle")}
           </p>
+        </div>
+
+        <div className="p-5 sm:p-7">
 
           <form className="flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="blog-lead-name"
-                className="text-sm font-medium text-[#1e1e1e]"
+                className="text-sm font-medium text-ink"
               >
                 {t("leadForm.name")}
               </label>
@@ -195,37 +196,37 @@ export default function BlogLeadForm({ locale, blogTitle }: BlogLeadFormProps) {
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                className={`${inputClass} ${fieldErrors.name ? "border-red-400" : ""}`}
+                className={`${inputClass} ${fieldErrors.name ? "border-danger/60" : ""}`}
                 placeholder={t("leadForm.namePlaceholder")}
                 autoComplete="name"
               />
               {fieldErrors.name && (
-                <p className="text-xs text-red-500">{fieldErrors.name}</p>
+                <p className="text-xs text-danger">{fieldErrors.name}</p>
               )}
             </div>
 
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="blog-lead-phone"
-                className="text-sm font-medium text-[#1e1e1e]"
+                className="text-sm font-medium text-ink"
               >
                 {t("leadForm.phone")}
               </label>
               <div
                 dir="ltr"
-                className={`flex items-center overflow-hidden rounded-lg border focus-within:border-[#143087] focus-within:ring-2 focus-within:ring-[#143087]/10 ${
+                className={`flex min-h-12 items-center overflow-hidden rounded-2xl border bg-white focus-within:border-sky focus-within:ring-4 focus-within:ring-sky/15 ${
                   fieldErrors.mobile_phone
-                    ? "border-red-400"
-                    : "border-[#d0d5dd]"
+                    ? "border-danger/60"
+                    : "border-line"
                 }`}
               >
-                <div className="bg-[#f2f4f8] px-3 py-2.5 flex items-center gap-1.5 shrink-0 border-e border-[#d0d5dd]">
+                <div className="flex shrink-0 items-center gap-1.5 border-e border-line bg-surface-subtle px-3 py-2.5">
                   <img
                     src="/assets/images/shared/contact/sa-flag.png"
                     className="w-5 h-5"
                     alt=""
                   />
-                  <span className="text-xs font-medium text-[#1e1e1e]">
+                  <span className="text-xs font-medium text-ink">
                     +966
                   </span>
                 </div>
@@ -236,13 +237,13 @@ export default function BlogLeadForm({ locale, blogTitle }: BlogLeadFormProps) {
                   inputMode="tel"
                   value={formData.mobile_phone}
                   onChange={handleChange}
-                  className="min-w-0 flex-1 bg-white px-3.5 py-2.5 text-start text-sm placeholder:text-[#98a2b3] focus:outline-none"
+                  className="min-w-0 flex-1 bg-white px-3.5 py-2.5 text-start text-sm placeholder:text-ink-subtle focus:outline-none"
                   placeholder={t("leadForm.phonePlaceholder")}
                   autoComplete="tel"
                 />
               </div>
               {fieldErrors.mobile_phone && (
-                <p className="text-xs text-red-500">
+                <p className="text-xs text-danger">
                   {fieldErrors.mobile_phone}
                 </p>
               )}
@@ -251,7 +252,7 @@ export default function BlogLeadForm({ locale, blogTitle }: BlogLeadFormProps) {
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="blog-lead-service"
-                className="text-sm font-medium text-[#1e1e1e]"
+                className="text-sm font-medium text-ink"
               >
                 {t("leadForm.service")}
               </label>
@@ -262,29 +263,29 @@ export default function BlogLeadForm({ locale, blogTitle }: BlogLeadFormProps) {
                   value={formData.service}
                   onChange={handleChange}
                   className={`${inputClass} appearance-none pe-10 ${
-                    formData.service ? "" : "text-[#98a2b3]"
-                  } ${fieldErrors.service ? "border-red-400" : ""}`}
+                    formData.service ? "" : "text-ink-subtle"
+                  } ${fieldErrors.service ? "border-danger/60" : ""}`}
                 >
                   <option value="" disabled>
                     {t("leadForm.servicePlaceholder")}
                   </option>
                   {SERVICE_KEYS.map((key) => (
-                    <option key={key} value={key} className="text-[#1e1e1e]">
+                    <option key={key} value={key} className="text-ink">
                       {t(`leadForm.services.${key}`)}
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#98a2b3]" />
+                <ChevronDown className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" />
               </div>
               {fieldErrors.service && (
-                <p className="text-xs text-red-500">{fieldErrors.service}</p>
+                <p className="text-xs text-danger">{fieldErrors.service}</p>
               )}
             </div>
 
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="blog-lead-notes"
-                className="text-sm font-medium text-[#1e1e1e]"
+                className="text-sm font-medium text-ink"
               >
                 {t("leadForm.notes")}
               </label>
@@ -303,8 +304,8 @@ export default function BlogLeadForm({ locale, blogTitle }: BlogLeadFormProps) {
               <p
                 className={`text-sm text-center ${
                   submitStatus.type === "success"
-                    ? "text-green-700"
-                    : "text-red-600"
+                    ? "text-success-strong"
+                    : "text-danger"
                 }`}
               >
                 {submitStatus.message}
@@ -314,7 +315,7 @@ export default function BlogLeadForm({ locale, blogTitle }: BlogLeadFormProps) {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-1 w-full bg-[#143087] hover:bg-[#0f2d6a] text-white py-2.5 rounded-lg text-sm font-medium inline-flex items-center justify-center gap-2 disabled:opacity-50 transition-colors"
+              className="mt-1 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-brand text-sm font-semibold text-white shadow-cta transition hover:bg-brand-950 disabled:opacity-50"
             >
               {isSubmitting ? t("leadForm.submitting") : t("leadForm.submit")}
               {!isSubmitting && <ArrowIcon className="w-4 h-4" />}

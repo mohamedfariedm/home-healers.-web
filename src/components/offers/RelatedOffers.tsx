@@ -56,7 +56,7 @@ export default function RelatedOffers({
 
   return (
     <section id="related-offers">
-      <h2 className="mb-4 text-xl font-semibold text-[#143087] sm:text-2xl">
+      <h2 className="mb-4 text-xl font-semibold text-brand sm:text-2xl">
         {t("related")}
       </h2>
       {loading ? (
@@ -77,7 +77,7 @@ export default function RelatedOffers({
             return (
               <article
                 key={offer.id}
-                className="min-w-[78%] snap-start overflow-hidden rounded-2xl border border-gray-100 bg-white sm:min-w-[240px]"
+                className="min-w-[78%] snap-start overflow-hidden rounded-2xl border border-line-soft bg-white sm:min-w-[240px]"
               >
                 <a
                   href={href}
@@ -86,7 +86,7 @@ export default function RelatedOffers({
                   data-gtm-label={offer.name}
                   className="block"
                 >
-                  <div className="relative aspect-[4/3] bg-[#eef4ff]">
+                  <div className="relative aspect-[4/3] bg-brand-100">
                     {image ? (
                       <Image
                         src={image}
@@ -99,10 +99,10 @@ export default function RelatedOffers({
                     ) : null}
                   </div>
                   <div className="p-3 pb-0">
-                    <p className="line-clamp-2 font-semibold text-[#1e1e1e]">
+                    <p className="line-clamp-2 font-semibold text-ink">
                       {offer.name}
                     </p>
-                    <p className="mt-1 text-sm font-bold text-[#143087]">
+                    <p className="mt-1 text-sm font-bold text-brand">
                       {formatOfferPrice(offer.price, offer.currency, locale)}
                     </p>
                   </div>
@@ -113,7 +113,7 @@ export default function RelatedOffers({
                     data-gtm-event="offer_book_click"
                     data-gtm-location="related_offers"
                     data-gtm-label={offer.name}
-                    className="inline-flex h-10 w-full items-center justify-center rounded-xl bg-primary text-sm font-semibold text-white"
+                    className="inline-flex h-10 w-full items-center justify-center rounded-2xl bg-brand shadow-cta transition hover:bg-brand-950 text-sm font-semibold text-white"
                   >
                     {t("bookNow")}
                   </a>

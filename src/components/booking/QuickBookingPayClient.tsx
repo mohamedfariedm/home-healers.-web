@@ -250,7 +250,7 @@ export default function QuickBookingPayClient({
   if (!ready || !bookingData) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center">
-        <Loader2 className="size-8 animate-spin text-[#143087]" />
+        <Loader2 className="size-8 animate-spin text-brand" />
       </div>
     );
   }
@@ -258,19 +258,19 @@ export default function QuickBookingPayClient({
   if (done) {
     return (
       <div className="mx-auto w-full max-w-xl px-4 py-16 text-center">
-        <div className="mx-auto mb-6 flex size-20 items-center justify-center rounded-full bg-emerald-50">
-          <CheckCircle className="size-10 text-emerald-600" />
+        <div className="mx-auto mb-6 flex size-20 items-center justify-center rounded-full bg-success-soft">
+          <CheckCircle className="size-10 text-success" />
         </div>
-        <h1 className="mb-3 text-2xl font-bold text-[#143087]">
+        <h1 className="mb-3 text-2xl font-bold text-brand">
           {t("step6.title")}
         </h1>
-        <p className="mb-6 text-[#4a5568]">{t("step6.cashPendingMessage")}</p>
-        <p className="mb-8 font-semibold text-[#1e1e1e]">
+        <p className="mb-6 text-ink-soft">{t("step6.cashPendingMessage")}</p>
+        <p className="mb-8 font-semibold text-ink">
           {t("step6.reservationNumber")}: HH-{reservationId}
         </p>
         <Link
           href={localePath(locale, "/")}
-          className="inline-flex h-12 items-center rounded-xl bg-primary px-6 font-semibold text-white"
+          className="inline-flex h-12 items-center rounded-2xl bg-brand shadow-cta transition hover:bg-brand-950 px-6 font-semibold text-white"
         >
           {t("step6.goHome")}
         </Link>
@@ -280,23 +280,23 @@ export default function QuickBookingPayClient({
 
   return (
     <div className="mx-auto w-full min-w-0 max-w-[1280px] px-4 pb-16 pt-4 sm:px-6 sm:pt-8 lg:px-8">
-      <nav className="mb-5 text-sm text-[#4a5568]">
+      <nav className="mb-5 text-sm text-ink-soft">
         <Link
           href={localePath(locale, "/booking")}
-          className="inline-flex items-center rounded-full bg-white px-3 py-1.5 shadow-sm hover:text-primary"
+          className="inline-flex items-center rounded-full bg-white px-3 py-1.5 shadow-xs hover:text-primary"
         >
           ← {t("step1.quickBooking") || "Quick booking"}
         </Link>
       </nav>
 
-      <section className="mb-5 rounded-[28px] border border-[#e8eef8] bg-white p-5 shadow-[0_12px_40px_rgba(20,48,135,0.06)] sm:p-6">
-        <p className="mb-1 text-sm font-semibold uppercase tracking-wide text-[#143087]">
+      <section className="mb-5 rounded-[28px] border border-line-soft bg-white p-5 shadow-[0_12px_40px_rgba(20,48,135,0.06)] sm:p-6">
+        <p className="mb-1 text-sm font-semibold uppercase tracking-wide text-brand">
           {t("step5.title")}
         </p>
-        <h1 className="text-2xl font-bold text-[#1e1e1e]">
+        <h1 className="text-2xl font-bold text-ink">
           {t("step1.quickBooking")}
         </h1>
-        <p className="mt-1 text-sm text-[#4a5568]">HH-{reservationId}</p>
+        <p className="mt-1 text-sm text-ink-soft">HH-{reservationId}</p>
       </section>
 
       <OfferPaymentPanel

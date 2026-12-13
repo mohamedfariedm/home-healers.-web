@@ -95,7 +95,7 @@ export default function Step5Payment({
     {
       id: "card",
       name: t("step5.cardPayment"),
-      icon: <CreditCard className="w-6 h-6 text-[#62a0f6]" />,
+      icon: <CreditCard className="w-6 h-6 text-sky" />,
       description: t("step5.cardDesc"),
       brands: true as const,
     },
@@ -128,7 +128,7 @@ export default function Step5Payment({
     {
       id: "cash",
       name: t("step5.cash"),
-      icon: <Banknote className="w-6 h-6 text-[#62a0f6]" />,
+      icon: <Banknote className="w-6 h-6 text-sky" />,
       description: t("step5.cashDesc"),
     },
   ];
@@ -528,64 +528,64 @@ export default function Step5Payment({
 
   return (
     <div className="relative" data-tour="tour-payment" data-booking-step>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-6">
       {/* Left Column - Booking Summary & Payment Methods */}
-      <div className="space-y-6">
+      <div className="space-y-5">
         {/* Booking Summary */}
-        <div className="bg-white rounded-2xl shadow-md p-6">
-          <div className="flex items-center gap-3 mb-6">
-            <Receipt className="w-6 h-6 text-[#62a0f6]" />
-            <h2 className="text-xl font-bold">{t("step5.bookingSummary")}</h2>
+        <div className="rounded-4xl border border-line-soft bg-white p-4 shadow-card sm:p-6">
+          <div className="mb-5 flex items-center gap-3">
+            <span className="flex size-10 items-center justify-center rounded-2xl bg-sky-100 text-sky-700"><Receipt className="size-5" aria-hidden /></span>
+            <h2 className="text-heading-sm font-bold text-brand">{t("step5.bookingSummary")}</h2>
           </div>
-          <div className="space-y-4 p-4 bg-[#eff6fe] rounded-lg">
-            <div className="flex justify-between">
-              <span className="font-medium">
+          <div className="space-y-3 rounded-3xl bg-surface-subtle p-4 text-sm">
+            <div className="flex items-baseline justify-between gap-4">
+              <span className="text-ink-muted">{t("step5.patientName")}</span>
+              <span className="text-end font-bold text-ink">
                 {bookingData.selectedPatients?.[0]?.name || t("step5.patient")}
               </span>
-              <span className="text-gray-600">{t("step5.patientName")}</span>
             </div>
-            <div className="flex justify-between">
-              <span className="font-medium">
+            <div className="flex items-baseline justify-between gap-4">
+              <span className="text-ink-muted">{t("step5.healthIssue")}</span>
+              <span className="text-end font-bold text-ink">
                 {bookingData.healthInfo.painLocation || t("step5.notSpecified")}
               </span>
-              <span className="text-gray-600">{t("step5.healthIssue")}</span>
             </div>
-            <div className="flex justify-between">
-              <span className="font-medium">
+            <div className="flex items-baseline justify-between gap-4">
+              <span className="text-ink-muted">{t("step5.visitLocation")}</span>
+              <span className="text-end font-bold text-ink">
                 {bookingData.selectedLocation?.title || t("step5.notSpecified")}
               </span>
-              <span className="text-gray-600">{t("step5.visitLocation")}</span>
             </div>
-            <div className="flex justify-between">
-              <span className="font-medium">
+            <div className="flex items-baseline justify-between gap-4">
+              <span className="text-ink-muted">{t("step5.appointmentsCount")}</span>
+              <span className="text-end font-bold text-ink">
                 {bookingData.selectedDates.length} {t("step5.appointment")}
               </span>
-              <span className="text-gray-600">{t("step5.appointmentsCount")}</span>
             </div>
-            <div className="flex justify-between">
-              <span className="font-medium">
+            <div className="flex items-baseline justify-between gap-4">
+              <span className="text-ink-muted">{t("step5.sessionsCount")}</span>
+              <span className="text-end font-bold text-ink">
                 {bookingData.sessionsCount} {t("step5.session")}
               </span>
-              <span className="text-gray-600">{t("step5.sessionsCount")}</span>
             </div>
             {bookingData.selectedPackage && (
-              <div className="flex justify-between">
-                <span className="font-medium">
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="text-ink-muted">{t("step5.selectedPackage")}</span>
+                <span className="text-end font-bold text-ink">
                   {bookingData.selectedPackage.name || t("step5.notSpecified")}
                 </span>
-                <span className="text-gray-600">{t("step5.selectedPackage")}</span>
               </div>
             )}
           </div>
         </div>
 
         {/* Payment Methods */}
-        <div className="bg-white rounded-2xl shadow-md p-6">
-          <div className="flex items-center gap-3 mb-6">
-            <CreditCard className="w-6 h-6 text-[#62a0f6]" />
-            <h2 className="text-xl font-bold">{t("step5.paymentMethod")}</h2>
+        <div className="rounded-4xl border border-line-soft bg-white p-4 shadow-card sm:p-6">
+          <div className="mb-5 flex items-center gap-3">
+            <span className="flex size-10 items-center justify-center rounded-2xl bg-sky-100 text-sky-700"><CreditCard className="size-5" aria-hidden /></span>
+            <h2 className="text-heading-sm font-bold text-brand">{t("step5.paymentMethod")}</h2>
           </div>
-          <div className="space-y-3">
+          <div className="space-y-3" role="radiogroup" aria-label={t("step5.paymentMethod")}>
             {paymentMethods.map((method) => {
               const selectable = isMethodSelectable(method.id);
               const disabledReason = getMethodDisabledReason(method.id);
@@ -597,34 +597,39 @@ export default function Step5Payment({
                 type="button"
                 onClick={() => handlePaymentMethodChange(method.id)}
                 disabled={isSummaryLoading || couponBusy || !selectable}
-                className={`w-full p-4 rounded-lg border-2 transition-all flex items-center gap-4 text-start ${
+                role="radio"
+                aria-checked={isSelected}
+                className={`w-full min-h-[4.5rem] p-4 rounded-3xl border-2 transition-all flex items-center gap-3 sm:gap-4 text-start focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky/30 ${
                   isSelected
-                    ? "border-[#62a0f6] bg-[#eff6fe]"
+                    ? "border-brand bg-sky-50 shadow-soft"
                     : selectable
-                      ? "border-gray-200 hover:border-[#62a0f6]"
-                      : "border-gray-200 bg-gray-50 opacity-60 cursor-not-allowed"
+                      ? "border-line-soft bg-white hover:border-sky/60"
+                      : "border-line-soft bg-surface-subtle opacity-60 cursor-not-allowed"
                 }`}
               >
-                <div className="w-6 h-6 rounded-full border-2 border-gray-300 flex items-center justify-center shrink-0">
-                  {isSelected && (
-                    <Check className="w-4 h-4 text-[#62a0f6]" />
-                  )}
-                </div>
-                <span className="shrink-0">{method.icon}</span>
+                <span
+                  className={`flex size-6 shrink-0 items-center justify-center rounded-full border-2 transition ${
+                    isSelected ? "border-brand bg-brand text-white" : "border-line bg-white"
+                  }`}
+                  aria-hidden
+                >
+                  {isSelected && <Check className="size-3.5" />}
+                </span>
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-line-soft bg-white">{method.icon}</span>
                 <div className="flex-1 min-w-0">
-                  <span className="flex flex-wrap items-center gap-2 font-medium">
+                  <span className="flex flex-wrap items-center gap-2 font-bold text-ink">
                     <span>{method.name}</span>
                     {"brands" in method && method.brands ? (
                       <AcceptedCardBrands />
                     ) : null}
                   </span>
                   {method.description && (
-                    <span className="text-sm text-gray-500 block mt-0.5">
+                    <span className="text-sm text-ink-muted block mt-0.5">
                       {method.description}
                     </span>
                   )}
                   {disabledReason && (
-                    <span className="text-sm text-red-600 block mt-0.5">
+                    <span className="text-sm text-danger block mt-0.5">
                       {disabledReason}
                     </span>
                   )}
@@ -637,13 +642,13 @@ export default function Step5Payment({
       </div>
 
       {/* Right Column - Pricing & Coupon */}
-      <div className="space-y-6">
+      <div className="space-y-5 lg:sticky lg:top-28 lg:self-start">
         {/* Coupon Section (hidden for package bookings) */}
         {!bookingData.selectedPackage && (
-          <div className="bg-white rounded-2xl shadow-md p-6">
-            <div className="flex items-center gap-3 mb-6">
-              <Tag className="w-6 h-6 text-[#62a0f6]" />
-              <h2 className="text-xl font-bold">{t("step5.couponSection")}</h2>
+          <div className="rounded-4xl border border-line-soft bg-white p-4 shadow-card sm:p-6">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="flex size-10 items-center justify-center rounded-2xl bg-sky-100 text-sky-700"><Tag className="size-5" aria-hidden /></span>
+              <h2 className="text-heading-sm font-bold text-brand">{t("step5.couponSection")}</h2>
             </div>
             <div className="space-y-4">
               <div className="flex min-w-0 flex-col gap-2 sm:flex-row">
@@ -663,10 +668,10 @@ export default function Step5Payment({
                     isCouponsLoading ||
                     hasAppliedCoupon
                   }
-                  className={`min-w-0 flex-1 p-3 border rounded-lg text-start focus:outline-none focus:ring-2 focus:ring-[#62a0f6] disabled:bg-gray-100 ${
+                  className={`min-h-12 min-w-0 flex-1 rounded-2xl border px-4 py-3 text-start uppercase tracking-wide focus:border-sky focus:outline-none focus:ring-4 focus:ring-sky/20 disabled:bg-brand-50 ${
                     hasAppliedCoupon
-                      ? "border-green-300 bg-green-50 text-green-800"
-                      : "border-gray-300"
+                      ? "border-success/40 bg-success-soft text-success-strong"
+                      : "border-line"
                   }`}
                 />
                 {hasAppliedCoupon ? (
@@ -674,7 +679,7 @@ export default function Step5Payment({
                     type="button"
                     onClick={removeCoupon}
                     disabled={isRemovingCoupon || !reservationId}
-                    className="shrink-0 px-4 sm:px-6 py-3 border border-red-300 text-red-600 rounded-lg hover:bg-red-50 disabled:opacity-50 flex items-center justify-center gap-2"
+                    className="min-h-12 shrink-0 px-4 sm:px-6 py-3 border border-danger/40 text-danger font-semibold rounded-2xl hover:bg-danger-soft disabled:opacity-50 flex items-center justify-center gap-2"
                   >
                     {isRemovingCoupon && (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -688,7 +693,7 @@ export default function Step5Payment({
                     disabled={
                       couponBusy || !reservationId || isCouponsLoading
                     }
-                    className="shrink-0 px-4 sm:px-6 py-3 bg-[#62a0f6] text-white rounded-lg hover:bg-[#5090e6] disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="min-h-12 shrink-0 px-4 sm:px-6 py-3 bg-brand text-white font-semibold rounded-2xl hover:bg-brand-950 disabled:bg-line disabled:text-ink-muted disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {isApplyingCoupon && (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -698,34 +703,34 @@ export default function Step5Payment({
                 )}
               </div>
               {hasAppliedCoupon && (
-                <p className="text-sm text-green-600">{t("step5.couponApplied")}</p>
+                <p className="text-sm font-medium text-success-strong">{t("step5.couponApplied")}</p>
               )}
               {couponError && (
-                <p className="text-red-600 text-sm">{couponError}</p>
+                <p className="text-danger text-sm">{couponError}</p>
               )}
             </div>
           </div>
         )}
 
         {/* Pricing Summary */}
-        <div className="bg-white rounded-2xl shadow-md p-6">
-          <div className="flex items-center gap-3 mb-6">
-            <Gift className="w-6 h-6 text-[#62a0f6]" />
-            <h2 className="text-xl font-bold">{t("step5.invoiceSummary")}</h2>
+        <div className="rounded-4xl border border-line-soft bg-white p-4 shadow-card sm:p-6">
+          <div className="mb-5 flex items-center gap-3">
+            <span className="flex size-10 items-center justify-center rounded-2xl bg-sky-100 text-sky-700"><Gift className="size-5" aria-hidden /></span>
+            <h2 className="text-heading-sm font-bold text-brand">{t("step5.invoiceSummary")}</h2>
             {isSummaryLoading && (
-              <Loader2 className="w-4 h-4 animate-spin text-[#62a0f6]" />
+              <Loader2 className="w-4 h-4 animate-spin text-sky" />
             )}
           </div>
-          <div className="space-y-4 p-4 bg-[#eff6fe] rounded-lg">
-            <div className="flex justify-between">
-              <span className="font-medium">
+          <div className="space-y-3 rounded-3xl bg-surface-subtle p-4 text-sm">
+            <div className="flex items-baseline justify-between gap-4">
+              <span className="text-ink-muted">{t("step5.baseAmount")}</span>
+              <span className="text-end font-bold text-ink">
                 {displayBaseAmount} {t("step5.currency")}
               </span>
-              <span className="text-gray-600">{t("step5.baseAmount")}</span>
             </div>
             {bookingData.selectedPackage &&
               packageListPrice > displayBaseAmount && (
-                <p className="text-sm text-gray-500 text-right">
+                <p className="text-sm text-ink-muted text-start">
                   {t("step2.insteadOf")}{" "}
                   <span className="line-through">
                     {packageListPrice} {t("step5.currency")}
@@ -734,56 +739,56 @@ export default function Step5Payment({
               )}
 
             {bookingData.selectedPackage && bookingData.pricing.discount > 0 && (
-              <div className="flex justify-between text-green-600">
-                <span className="font-medium">
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="text-ink-muted">{t("step5.packageSavings")}</span>
+                <span className="text-end font-bold text-success-strong">
                   {bookingData.pricing.discount} {t("step5.currency")}
                 </span>
-                <span>{t("step5.packageSavings")}</span>
               </div>
             )}
 
             {!bookingData.selectedPackage && providerDiscount > 0 && (
-              <div className="flex justify-between text-green-600">
-                <span className="font-medium">
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="text-ink-muted">{t("step5.paymentMethodDiscount")}</span>
+                <span className="text-end font-bold text-success-strong">
                   -{providerDiscount} {t("step5.currency")}
                 </span>
-                <span>{t("step5.paymentMethodDiscount")}</span>
               </div>
             )}
 
             {couponDiscountAmount > 0 && (
-              <div className="flex justify-between text-green-600">
-                <span className="font-medium">
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="text-ink-muted">{t("step5.couponDiscount")}</span>
+                <span className="text-end font-bold text-success-strong">
                   -{couponDiscountAmount} {t("step5.currency")}
                 </span>
-                <span>{t("step5.couponDiscount")}</span>
               </div>
             )}
 
             {nationalityTax > 0 && (
-              <div className="flex justify-between">
-                <span className="font-medium">
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="text-ink-muted">{t("step5.nationalityTax")}</span>
+                <span className="text-end font-bold text-ink">
                   {nationalityTax} {t("step5.currency")}
                 </span>
-                <span className="text-gray-600">{t("step5.nationalityTax")}</span>
               </div>
             )}
 
             {providerFees > 0 && (
-              <div className="flex justify-between">
-                <span className="font-medium">
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="text-ink-muted">{t("step5.providerFees")}</span>
+                <span className="text-end font-bold text-ink">
                   {providerFees} {t("step5.currency")}
                 </span>
-                <span className="text-gray-600">{t("step5.providerFees")}</span>
               </div>
             )}
 
-            <div className="border-t border-gray-300 pt-4">
-              <div className="flex justify-between text-lg font-bold">
-                <span className="text-[#62a0f6]">
+            <div className="border-t border-dashed border-line pt-4">
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="text-base font-bold text-ink">{t("step5.totalAmount")}</span>
+                <span className="text-heading-sm font-bold text-brand">
                   {invoiceTotal} {t("step5.currency")}
                 </span>
-                <span>{t("step5.totalAmount")}</span>
               </div>
             </div>
           </div>

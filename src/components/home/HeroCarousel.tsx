@@ -34,7 +34,7 @@ export default function HeroCarousel({ images, alt, quality = 75 }: { images: st
             aria-label={`${i + 1}`}
             aria-current={active === i}
             onClick={() => setActive(i)}
-            className={`h-2.5 w-2.5 rounded-full transition-all duration-300 ${active === i ? "bg-[url(/assets/images/homepage/hero-pagination-dot.svg)] bg-cover bg-no-repeat" : "bg-[#cee2fc]"}`}
+            className={`h-2.5 w-2.5 rounded-full transition-all duration-300 ${active === i ? "bg-[url(/assets/images/homepage/hero-pagination-dot.svg)] bg-cover bg-no-repeat" : "bg-sky-200"}`}
           />
         ))}
       </div>

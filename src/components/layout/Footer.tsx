@@ -4,7 +4,9 @@ import Image from "next/image";
 import CertificationSection from "./CertificationSection";
 import { resolveAppLinks } from "@/lib/app-links";
 import {
-  Twitter,
+  Mail,
+  MapPin,
+  Phone,
   Facebook,
   Instagram,
   Linkedin,
@@ -16,6 +18,7 @@ import {
   buildWhatsAppUrl,
   formatWhatsAppNumber,
 } from "@/lib/whatsapp";
+import { plainText } from "@/lib/plain-text";
 
 // Custom Icons for TikTok and Snapchat since they might not be in all Lucide versions or for specific styling
 const TiktokIcon = ({
@@ -267,394 +270,209 @@ function Footer({ locale = "ar", section, settings }: FooterProps) {
   ].filter((item) => item.url && item.show);
 
   // Extract dynamic content from section data
-  const contactTitle = section?.title || t.contactTitle;
-  const contactDescription = section?.Posts?.[0]?.title || t.contactDescription;
+  const contactTitle = plainText(section?.title, locale) || t.contactTitle;
+  const contactDescription =
+    plainText(section?.Posts?.[0]?.title, locale) || t.contactDescription;
+
+  const prefix = locale === "ar" ? "" : "/en";
+  const quickLinks = [
+    { href: prefix || "/", text: t.navigation.home },
+    { href: `${prefix}/about`, text: t.navigation.about },
+    { href: `${prefix}/categories`, text: t.navigation.categories },
+    { href: `${prefix}/offers`, text: t.navigation.offers },
+    { href: `${prefix}/blog`, text: t.navigation.blog },
+    { href: `${prefix}/contact`, text: t.navigation.contact },
+  ];
+
+  const headingClass = "text-body font-bold text-brand";
+  const linkClass =
+    "inline-flex items-center gap-2 rounded-lg text-body-sm text-ink-soft transition-colors hover:text-sky-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky/30";
 
   return (
     <>
       <footer className="mt-12 w-full sm:mt-16 lg:mt-20">
-        {/* Certification/Award Celebration Section */}
         <CertificationSection locale={locale} />
 
-        {/* Contact Section */}
-        <section className="w-full py-6 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-20 xl:py-[75px] bg-[#ebfdf2]">
-          <div className="flex flex-col lg:flex-row w-full gap-4 sm:gap-6 lg:gap-12 justify-between items-center max-w-7xl mx-auto">
-            {/* Text and Icon Section */}
-            <div className="flex w-full max-w-[736px] flex-col gap-3 items-end">
-              <div className="flex w-full gap-4 sm:gap-6 justify-center items-center">
-                {/* Icon */}
-                <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-[url(/assets/images/layout/footer-contact-icon.svg)] bg-cover bg-no-repeat flex-shrink-0" />
-
-                {/* Text Content */}
-                <div className="flex flex-col w-full gap-3">
-                  <h2 className="text-lg sm:text-xl font-semibold leading-7 sm:leading-8 text-[#1e1e1e] text-start">
-                    {contactTitle?.includes("استفسار") ? (
-                      <>
-                        اذا كان لديك أي{" "}
-                        <span className="text-[#1e1e1e]">استفسار</span> فلا
-                        تردد!
-                      </>
-                    ) : (
-                      contactTitle
-                    )}
-                  </h2>
-                  <p className="text-sm sm:text-base font-normal leading-6 text-[#1e1e1e] text-start">
-                    {contactDescription}
-                  </p>
+        {/* Contact call-to-action */}
+        <section className="section-shell mb-10 sm:mb-14">
+          <div className="relative isolate overflow-hidden rounded-4xl bg-brand-gradient px-6 py-8 text-white shadow-lift sm:px-10 sm:py-10 lg:px-14">
+            <div aria-hidden className="pointer-events-none absolute -end-16 -top-20 -z-10 size-72 rounded-full bg-sky/30 blur-3xl" />
+            <div aria-hidden className="pointer-events-none absolute -bottom-24 start-10 -z-10 size-72 rounded-full bg-white/10 blur-3xl" />
+            <div className="flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex items-start gap-4 sm:gap-5">
+                <div className="hidden size-16 shrink-0 rounded-2xl bg-white/95 bg-[url(/assets/images/layout/footer-contact-icon.svg)] bg-[length:70%] bg-center bg-no-repeat shadow-card sm:block" />
+                <div className="flex flex-col gap-2">
+                  <h2 className="text-heading text-white">{contactTitle}</h2>
+                  <p className="max-w-xl text-body text-white/80">{contactDescription}</p>
                 </div>
               </div>
-            </div>
-
-            {/* WhatsApp Button */}
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-gtm-event="whatsapp_click"
-              data-gtm-location="footer"
-              className="flex w-full sm:w-auto min-w-[200px] h-14 px-4 py-2 gap-2 justify-center items-center bg-[#12b669] rounded-xl text-white hover:bg-[#0ea55c] transition-colors"
-              aria-label={
-                locale === "ar"
-                  ? "تواصل معنا عبر الواتساب"
-                  : "Contact us via WhatsApp"
-              }
-            >
-              <div className="w-6 h-6 relative overflow-hidden">
-                <div className="w-5 h-5 bg-[url(/assets/images/layout/footer-whatsapp-icon.svg)] bg-cover bg-no-repeat mt-0.5 ml-0.5" />
+              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-gtm-event="whatsapp_click"
+                  data-gtm-location="footer"
+                  className="hh-btn h-14 bg-[#25D366] px-6 text-base text-white shadow-cta hover:bg-[#1ebe5d]"
+                  aria-label={locale === "ar" ? "تواصل معنا عبر الواتساب" : "Contact us via WhatsApp"}
+                >
+                  <span className="size-5 bg-[url(/assets/images/layout/footer-whatsapp-icon.svg)] bg-contain bg-center bg-no-repeat" aria-hidden />
+                  <span className="whitespace-nowrap">{t.whatsappButton}</span>
+                </a>
+                <a
+                  href={`tel:+${formatWhatsAppNumber(contactPhone)}`}
+                  data-gtm-event="phone_click"
+                  data-gtm-location="footer_cta"
+                  className="hh-btn h-14 border border-white/25 bg-white/10 px-6 text-base text-white backdrop-blur hover:bg-white/20"
+                >
+                  <Phone className="size-5" aria-hidden />
+                  <span dir="ltr" className="whitespace-nowrap tabular-nums">{contactPhone}</span>
+                </a>
               </div>
-              <span className="text-base sm:text-lg font-medium leading-7 whitespace-nowrap">
-                {t.whatsappButton}
-              </span>
-            </a>
+            </div>
           </div>
         </section>
 
-        {/* Main Footer Content */}
-        <section className="w-full bg-[#eff6fe] px-4 md:px-8 lg:px-[60px] py-10">
-          <div className="max-w-7xl mx-auto flex flex-col lg:flex-row justify-center items-start gap-10 lg:gap-20">
-            {/* Logo and Description */}
-            <div className="w-full max-w-[438px] flex flex-col items-center">
-              <div className="flex flex-col gap-8 items-center ">
-                {/* Logo */}
-                <div className="flex flex-col gap-6 items-center">
-                  <div className="flex gap-[14px] items-center">
-                    <div className="w-[63px] h-[60px] bg-[url(/assets/images/layout/footer-logo-part1.svg)] bg-cover bg-no-repeat" />
-                    <div className="w-[57px] h-[72px] bg-[url(/assets/images/layout/footer-logo-part2.svg)] bg-cover bg-no-repeat" />
-                  </div>
-                  <div className="flex flex-col gap-1 items-center text-xs font-light leading-4 text-[#1e1e1e] text-center max-w-[321px]">
-                    {brandRegistrationText.map((text, index) => (
-                      <p key={index} className="text-center">
-                        {text}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Description and Social Links */}
-                <div className="flex flex-col gap-8 items-center">
-                  <p className="text-xs font-medium leading-6 text-[#1e1e1e] text-center max-w-[380px]">
-                    {t.description}
-                  </p>
-
-                  {/* Social Media Icons */}
-                  <div className="flex gap-4 items-center flex-wrap justify-center">
-                    {dynamicSocialLinks.map((social) => (
-                      <a
-                        key={social.name}
-                        href={social.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        data-gtm-event="social_click"
-                        data-gtm-location="footer"
-                        data-gtm-label={social.name}
-                        className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#62a0f6] text-white shadow-sm transition-colors hover:bg-[#4f8ae8]"
-                        aria-label={
-                          social.ariaLabel[
-                            locale as keyof typeof social.ariaLabel
-                          ]
-                        }
-                      >
-                        <social.icon size={20} strokeWidth={1.5} />
-                      </a>
-                    ))}
-                  </div>
-                </div>
+        {/* Main footer */}
+        <section className="w-full border-t border-line-soft bg-surface-subtle">
+          <div className="section-shell grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-16">
+            {/* Brand */}
+            <div className="flex flex-col gap-5 sm:col-span-2 lg:col-span-4">
+              <div className="flex items-center gap-3" aria-hidden>
+                <div className="h-[48px] w-[50px] bg-[url(/assets/images/layout/footer-logo-part1.svg)] bg-contain bg-no-repeat" />
+                <div className="h-[58px] w-[46px] bg-[url(/assets/images/layout/footer-logo-part2.svg)] bg-contain bg-no-repeat" />
               </div>
-            </div>
-
-            {/* Links and Contact Section */}
-            <div className="flex items-start w-full justify-between flex-wrap gap-10 lg:gap-20 max-w-[832px]">
-              {/* Quick Links */}
-              <nav className="flex flex-col gap-8 items-start">
-                <div className="flex flex-col gap-2 items-start">
-                  <h3 className="text-xl font-semibold leading-[30px] text-[#143087]">
-                    {t.quickLinks}
-                  </h3>
-                  <div className="w-10 h-1.5 bg-[url(/assets/images/layout/footer-underline-quick-links.svg)] bg-cover bg-no-repeat" />
-                </div>
-
-                <ul className="flex flex-col gap-4 items-start">
-                  {[
-                    {
-                      href: `${locale === "ar" ? "" : "/en"}`,
-                      text: t.navigation.home,
-                    },
-                    {
-                      href: `${locale === "ar" ? "" : "/en"}/about`,
-                      text: t.navigation.about,
-                    },
-                    {
-                      href: `${locale === "ar" ? "" : "/en"}/categories`,
-                      text: t.navigation.categories,
-                    },
-                    {
-                      href: `${locale === "ar" ? "" : "/en"}/offers`,
-                      text: t.navigation.offers,
-                    },
-                    {
-                      href: `${locale === "ar" ? "" : "/en"}/blog`,
-                      text: t.navigation.blog,
-                    },
-                    {
-                      href: `${locale === "ar" ? "" : "/en"}/contact`,
-                      text: t.navigation.contact,
-                    },
-                  ].map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        data-gtm-event="nav_click"
-                        data-gtm-location="footer"
-                        data-gtm-label={link.text}
-                      >
-                        <span
-                          className="text-base font-normal leading-6 text-[#1e1e1e] hover:text-[#62a0f6] transition-colors cursor-pointer"
-                        >
-                          {link.text}
-                        </span>
-                      </Link>
-                    </li>
+              <p className="max-w-sm text-body-sm text-ink-soft">{t.description}</p>
+              {dynamicSocialLinks.length > 0 ? (
+                <div className="flex flex-wrap items-center gap-2">
+                  {dynamicSocialLinks.map((social) => (
+                    <a
+                      key={social.name}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-gtm-event="social_click"
+                      data-gtm-location="footer"
+                      data-gtm-label={social.name}
+                      className="flex size-10 items-center justify-center rounded-xl bg-white text-brand shadow-xs ring-1 ring-line-soft transition hover:-translate-y-0.5 hover:bg-brand hover:text-white"
+                      aria-label={social.ariaLabel[locale as keyof typeof social.ariaLabel]}
+                    >
+                      <social.icon size={18} strokeWidth={1.75} />
+                    </a>
                   ))}
-                </ul>
-              </nav>
-
-              {/* App Download */}
-              <div className="flex flex-col gap-6 items-start">
-                <div className="flex flex-col gap-2 items-start">
-                  <h3 className="text-xl font-semibold leading-[30px] text-[#143087]">
-                    {t.downloadApp}
-                  </h3>
-                  <div className="w-10 h-1.5 bg-[url(/assets/images/layout/footer-underline-download.svg)] bg-cover bg-no-repeat" />
                 </div>
+              ) : null}
+              <div className="flex flex-col gap-1 text-caption text-ink-muted">
+                {brandRegistrationText.map((text, index) => (
+                  <p key={index}>{text}</p>
+                ))}
+              </div>
+            </div>
 
-                <div className="flex flex-col gap-3 items-start">
-                  {/* Google Play Button */}
+            {/* Quick links */}
+            <nav className="flex flex-col gap-4 lg:col-span-2" aria-label={t.quickLinks}>
+              <h3 className={headingClass}>{t.quickLinks}</h3>
+              <ul className="flex flex-col gap-3">
+                {quickLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} data-gtm-event="nav_click" data-gtm-location="footer" data-gtm-label={link.text} className={linkClass}>
+                      {link.text}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            {/* Contact */}
+            <div className="flex flex-col gap-4 lg:col-span-3">
+              <h3 className={headingClass}>{t.contactUs}</h3>
+              <address className="flex flex-col gap-4 not-italic">
+                <a
+                  href={`https://www.google.com/maps/search/${encodeURIComponent(businessAddress)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass + " items-start"}
+                  aria-label={locale === "ar" ? "موقعنا على الخريطة" : "Our location on map"}
+                >
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-sky-700" aria-hidden />
+                  <span className="max-w-[16rem]">{businessAddress}</span>
+                </a>
+                <a
+                  href={`mailto:${businessEmail}`}
+                  className={linkClass}
+                  aria-label={locale === "ar" ? `راسلنا عبر البريد الإلكتروني ${businessEmail}` : `Email ${businessEmail}`}
+                >
+                  <Mail className="size-4 shrink-0 text-sky-700" aria-hidden />
+                  <span className="break-all">{businessEmail}</span>
+                </a>
+                <a
+                  href={`tel:+${formatWhatsAppNumber(contactPhone)}`}
+                  className={linkClass}
+                  aria-label={locale === "ar" ? `اتصل بنا ${contactPhone}` : `Call ${contactPhone}`}
+                >
+                  <Phone className="size-4 shrink-0 text-sky-700" aria-hidden />
+                  <span dir="ltr" className="tabular-nums">{contactPhone}</span>
+                </a>
+              </address>
+            </div>
+
+            {/* App download */}
+            <div className="flex flex-col gap-4 lg:col-span-3">
+              <h3 className={headingClass}>{t.downloadApp}</h3>
+              <div className="flex flex-row flex-wrap gap-3 lg:flex-col">
+                {[
+                  { href: androidLink, label: t.appDownload.googlePlay, icon: "footer-google-play.svg" },
+                  { href: iosLink, label: t.appDownload.appStore, icon: "footer-app-store.svg" },
+                ].map((store) => (
                   <a
-                    href={
-                      androidLink
-                    }
+                    key={store.label}
+                    href={store.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-gtm-event="download_app_click"
                     data-gtm-location="footer"
-                    data-gtm-label="Google Play"
-                    className="flex w-full sm:w-[172px] px-5 py-4 gap-4 justify-center items-center bg-[#143087] rounded-xl hover:bg-[#0f2666] transition-colors"
-                    aria-label={`${t.appDownload.text} ${t.appDownload.googlePlay}`}
+                    data-gtm-label={store.label}
+                    className="flex h-14 min-w-[10.5rem] items-center gap-3 rounded-2xl bg-brand px-4 text-white shadow-cta transition hover:-translate-y-0.5 hover:bg-brand-950"
+                    aria-label={`${t.appDownload.text} ${store.label}`}
                   >
-                    <div className="w-8 h-8 bg-[url(/assets/images/layout/footer-google-play.svg)] bg-cover bg-no-repeat" />
-                    <div className="flex flex-col gap-1 items-start">
-                      <span className="text-xs font-normal leading-4 text-white">
-                        {t.appDownload.text}
-                      </span>
-                      <span className="text-sm font-semibold leading-5 text-white">
-                        {t.appDownload.googlePlay}
-                      </span>
-                    </div>
-                  </a>
-
-                  {/* App Store Button */}
-                  <a
-                    href={
-                      iosLink
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-gtm-event="download_app_click"
-                    data-gtm-location="footer"
-                    data-gtm-label="App Store"
-                    className="flex w-full sm:w-[172px] px-5 py-4 gap-4 justify-center items-center bg-[#143087] rounded-xl hover:bg-[#0f2666] transition-colors"
-                    aria-label={`${t.appDownload.text} ${t.appDownload.appStore}`}
-                  >
-                    <div className="w-8 h-8 bg-[url(/assets/images/layout/footer-app-store.svg)] bg-cover bg-no-repeat" />
-                    <div className="flex flex-col gap-1 items-start">
-                      <span className="text-xs font-normal leading-4 text-white">
-                        {t.appDownload.text}
-                      </span>
-                      <span className="text-sm font-semibold leading-5 text-white">
-                        {t.appDownload.appStore}
-                      </span>
-                    </div>
-                  </a>
-                </div>
-              </div>
-
-              {/* Contact Info */}
-              <div className="flex flex-col gap-8 items-start">
-                <div className="flex flex-col gap-2 items-start">
-                  <h3 className="text-xl font-semibold leading-[30px] text-[#143087]">
-                    {t.contactUs}
-                  </h3>
-                  <div className="w-10 h-1.5 bg-[url(/assets/images/layout/footer-underline-contact.svg)] bg-cover bg-no-repeat" />
-                </div>
-
-                <address className="flex flex-col gap-6 items-start not-italic">
-                  {/* Address */}
-                  <a
-                    href={`https://www.google.com/maps/search/${encodeURIComponent(
-                      businessAddress
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex gap-3 justify-start items-start hover:text-[#62a0f6] transition-colors"
-                    aria-label={
-                      locale === "ar"
-                        ? "موقعنا على الخريطة"
-                        : "Our location on map"
-                    }
-                  >
-                    <div className="w-6 h-6 flex-shrink-0 mt-0.5">
-                      <div className="w-4 h-5 bg-[url(/assets/images/layout/footer-address-icon.svg)] bg-cover bg-no-repeat ml-1" />
-                    </div>
-                    <span className="text-sm font-normal leading-5 text-[#1e1e1e] max-w-[180px]">
-                      {businessAddress}
+                    <span className="size-7 shrink-0 bg-contain bg-center bg-no-repeat" style={{ backgroundImage: `url(/assets/images/layout/${store.icon})` }} aria-hidden />
+                    <span className="flex flex-col items-start leading-tight">
+                      <span className="text-[11px] text-white/75">{t.appDownload.text}</span>
+                      <span className="text-sm font-semibold">{store.label}</span>
                     </span>
                   </a>
-
-                  {/* Email */}
-                  <a
-                    href={`mailto:${businessEmail}`}
-                    className="flex gap-3 justify-start items-center hover:text-[#62a0f6] transition-colors"
-                    aria-label={
-                      locale === "ar"
-                        ? `راسلنا عبر البريد الإلكتروني ${businessEmail}`
-                        : `Email ${businessEmail}`
-                    }
-                  >
-                    <div className="w-6 h-6 flex-shrink-0">
-                      <div className="w-5 h-4 bg-[url(/assets/images/layout/footer-email-icon.svg)] bg-cover bg-no-repeat mt-1 ml-0.5" />
-                    </div>
-                    <span className="text-sm font-normal leading-5 text-[#1e1e1e]">
-                      {businessEmail}
-                    </span>
-                  </a>
-
-                  {/* Phone */}
-                  <a
-                    href={`tel:+${formatWhatsAppNumber(contactPhone)}`}
-                    className="flex gap-3 justify-start items-center hover:text-[#62a0f6] transition-colors"
-                    aria-label={
-                      locale === "ar"
-                        ? `اتصل بنا ${contactPhone}`
-                        : `Call ${contactPhone}`
-                    }
-                  >
-                    <div className="w-6 h-6 flex-shrink-0">
-                      <div className="w-5 h-5 bg-[url(/assets/images/layout/footer-phone-icon.svg)] bg-cover bg-no-repeat mt-0.5 ml-0.5" />
-                    </div>
-                    <span className="text-sm font-normal leading-5 text-[#1e1e1e]">
-                      {contactPhone}
-                    </span>
-                  </a>
-                </address>
+                ))}
               </div>
             </div>
           </div>
-        </section>
 
-        {/* Bottom Section */}
-        <section className="w-full bg-[#eff6fe]">
-          {/* Social Media Links */}
-          {/* <div className="w-full py-4 ">
-          <div className="flex flex-wrap justify-center items-center gap-6 max-w-[1200px] mx-auto px-4">
-            {dynamicSocialLinks.map((social) => (
-              <a
-                key={social.name}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center w-10 h-10 bg-[#62a0f6] rounded-xl hover:bg-[#4f8ae8] transition-colors text-white"
-                aria-label={`تابعنا على ${social.name}`}
-              >
-                <social.icon size={20} strokeWidth={1.5} />
-              </a>
-            ))}
-          </div>
-        </div> */}
-
-          {/* Copyright and Legal Links */}
-          <div className="w-full  py-4">
-            <div className="flex flex-col lg:flex-row justify-between items-center gap-4 max-w-7xl mx-auto px-4">
-              <nav className="flex flex-col sm:flex-row gap-4 items-center">
-                <Link
-                  href={`${locale === "ar" ? "" : "/en"}/terms`}
-                  data-gtm-event="nav_click"
-                  data-gtm-location="footer"
-                  data-gtm-label="terms"
-                >
-                  <span
-                    className="text-base font-medium leading-6 text-[#1e1e1e] cursor-pointer hover:text-[#62a0f6] transition-colors"
-                  >
-                    {t.legal.terms}
-                  </span>
+          {/* Legal bar */}
+          <div className="border-t border-line-soft">
+            <div className="section-shell flex flex-col items-center justify-between gap-4 py-5 md:flex-row">
+              <p className="text-caption text-ink-muted sm:text-body-sm">{copyrightText}</p>
+              <div className="flex items-center gap-2" dir={isRTL ? "rtl" : "ltr"} aria-label={locale === "ar" ? "شركاء: التأمينات الاجتماعية" : "Partners: GOSI"}>
+                <span className="text-caption text-ink-muted">{t.partnersGosiIntro}</span>
+                <span className="relative h-8 w-[92px] shrink-0">
+                  <Image
+                    src="/assets/images/gosi.webp"
+                    alt={locale === "ar" ? "شعار المؤسسة العامة للتأمينات الاجتماعية — برنامج تقدير" : "General Organization for Social Insurance (GOSI) — Taqdeer program logo"}
+                    fill
+                    className="object-contain"
+                    sizes="92px"
+                  />
+                </span>
+              </div>
+              <nav className="flex items-center gap-5">
+                <Link href={`${prefix}/terms`} data-gtm-event="nav_click" data-gtm-location="footer" data-gtm-label="terms" className={linkClass}>
+                  {t.legal.terms}
                 </Link>
-                <Link
-                  href={`${locale === "ar" ? "" : "/en"}/privacy`}
-                  data-gtm-event="nav_click"
-                  data-gtm-location="footer"
-                  data-gtm-label="privacy"
-                >
-                  <span
-                    className="text-base font-medium leading-6 text-[#1e1e1e] cursor-pointer hover:text-[#62a0f6] transition-colors"
-                  >
-                    {t.legal.privacy}
-                  </span>
+                <Link href={`${prefix}/privacy`} data-gtm-event="nav_click" data-gtm-location="footer" data-gtm-label="privacy" className={linkClass}>
+                  {t.legal.privacy}
                 </Link>
               </nav>
-              <p className="text-base font-medium leading-6 text-[#1e1e1e] text-center">
-                {copyrightText}
-              </p>
-            </div>
-          </div>
-          <section
-          className="w-full flex justify-center items-center py-1.5 px-2"
-          aria-label={
-            locale === "ar" ? "شركاء: التأمينات الاجتماعية" : "Partners: GOSI"
-          }
-        >
-          <div
-            className="inline-flex flex-nowrap items-center justify-center gap-2 sm:gap-2.5 min-w-0 max-w-full"
-            dir={isRTL ? "rtl" : "ltr"}
-          >
-            <p className="text-xs sm:text-sm text-[#1e1e1e] font-medium leading-tight shrink min-w-0">
-              {t.partnersGosiIntro}
-            </p>
-            <div className="relative shrink-0 w-[92px] h-[32px] sm:w-[120px] sm:h-[42px]">
-              <Image
-                src="/assets/images/gosi.webp"
-                alt={
-                  locale === "ar"
-                    ? "شعار المؤسسة العامة للتأمينات الاجتماعية — برنامج تقدير"
-                    : "General Organization for Social Insurance (GOSI) — Taqdeer program logo"
-                }
-                fill
-                className="object-contain object-center"
-                sizes="(max-width: 640px) 92px, 120px"
-              />
             </div>
           </div>
         </section>
-        </section>
-
       </footer>
     </>
   );

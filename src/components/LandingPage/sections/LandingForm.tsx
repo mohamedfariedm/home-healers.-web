@@ -208,17 +208,17 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
         <div key={fieldId} className="space-y-2 reveal">
           <label
             htmlFor={fieldId}
-            className="block text-start text-sm font-semibold text-[#1e1e1e] mb-2"
+            className="block text-start text-sm font-semibold text-ink mb-2"
           >
             {label}
-            {isRequired && <span className="text-red-500 ml-1">*</span>}
+            {isRequired && <span className="text-danger ml-1">*</span>}
           </label>
           <textarea
             id={fieldId}
             name={fieldId}
             value={formData[fieldId] || ""}
             onChange={handleChange}
-            className="w-full bg-gradient-to-br from-gray-50 to-white border-2 border-gray-200 rounded-xl px-5 py-4 text-sm text-start h-40 transition-all duration-300 focus:border-[#143087] focus:ring-4 focus:ring-[#143087]/10 focus:outline-none focus:shadow-lg placeholder:text-gray-400 resize-none"
+            className="w-full bg-gradient-to-br from-surface-subtle to-white border-2 border-line-soft rounded-xl px-5 py-4 text-sm text-start h-40 transition-all duration-300 focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none focus:shadow-card placeholder:text-ink-subtle resize-none"
             placeholder={placeholder}
             required={isRequired}
           />
@@ -232,13 +232,13 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
         <div key={fieldId} className="space-y-2 reveal">
           <label
             htmlFor={fieldId}
-            className="block text-start text-sm font-semibold text-[#1e1e1e] mb-2"
+            className="block text-start text-sm font-semibold text-ink mb-2"
           >
             {label}
-            {isRequired && <span className="text-red-500 ml-1">*</span>}
+            {isRequired && <span className="text-danger ml-1">*</span>}
           </label>
-          <div className="flex items-center border-2 border-gray-200 rounded-xl overflow-hidden bg-gradient-to-br from-gray-50 to-white transition-all duration-300 focus-within:border-[#143087] focus-within:ring-4 focus-within:ring-[#143087]/10 focus-within:shadow-lg">
-            <div className="bg-gradient-to-br from-[#143087] to-[#0f245f] px-4 py-3 flex items-center gap-2 shadow-md">
+          <div className="flex items-center border-2 border-line-soft rounded-xl overflow-hidden bg-gradient-to-br from-surface-subtle to-white transition-all duration-300 focus-within:border-brand focus-within:ring-4 focus-within:ring-brand/10 focus-within:shadow-card">
+            <div className="bg-gradient-to-br from-brand to-brand-950 px-4 py-3 flex items-center gap-2 shadow-soft">
               <img 
                 src="/assets/images/shared/contact/sa-flag.png" 
                 className="w-6 h-6" 
@@ -252,7 +252,7 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
               type="tel"
               value={formData[fieldId] || ""}
               onChange={handleChange}
-              className="bg-transparent flex-1 px-5 py-4 text-sm text-start focus:outline-none placeholder:text-gray-400"
+              className="bg-transparent flex-1 px-5 py-4 text-sm text-start focus:outline-none placeholder:text-ink-subtle"
               placeholder={placeholder}
               required={isRequired}
             />
@@ -265,10 +265,10 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
       <div key={fieldId} className="space-y-2 reveal">
         <label
           htmlFor={fieldId}
-          className="block text-start text-sm font-semibold text-[#1e1e1e] mb-2"
+          className="block text-start text-sm font-semibold text-ink mb-2"
         >
           {label}
-          {isRequired && <span className="text-red-500 ml-1">*</span>}
+          {isRequired && <span className="text-danger ml-1">*</span>}
         </label>
         <input
           id={fieldId}
@@ -276,7 +276,7 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
           type={fieldType}
           value={formData[fieldId] || ""}
           onChange={handleChange}
-          className="bg-gradient-to-br from-gray-50 to-white w-full border-2 border-gray-200 rounded-xl px-5 py-4 text-sm text-start transition-all duration-300 focus:border-[#143087] focus:ring-4 focus:ring-[#143087]/10 focus:outline-none focus:shadow-lg placeholder:text-gray-400"
+          className="bg-gradient-to-br from-surface-subtle to-white w-full border-2 border-line-soft rounded-xl px-5 py-4 text-sm text-start transition-all duration-300 focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none focus:shadow-card placeholder:text-ink-subtle"
           placeholder={placeholder}
           required={isRequired}
         />
@@ -294,19 +294,19 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
     >
       <div className="flex flex-col lg:flex-row gap-14 items-start w-full reveal">
         {/* Form Container with Image Inside */}
-        <div className={`flex flex-col ${image ? "lg:flex-row" : ""} gap-8 bg-gradient-to-br from-white via-gray-50/50 to-white rounded-3xl border-2 border-gray-200/50 shadow-2xl backdrop-blur-sm p-6 md:p-12 relative overflow-hidden ${
+        <div className={`flex flex-col ${image ? "lg:flex-row" : ""} gap-8 bg-gradient-to-br from-white via-surface-subtle/50 to-white rounded-3xl border-2 border-line-soft/50 shadow-lift backdrop-blur-sm p-6 md:p-12 relative overflow-hidden ${
             showContactInfo && !image ? "lg:w-1/2" : "w-full"
           } reveal`}>
           {/* Decorative background elements */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#143087]/5 to-transparent rounded-full blur-3xl -z-0" />
-          <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-[#62a0f6]/5 to-transparent rounded-full blur-3xl -z-0" />
+          <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-brand/5 to-transparent rounded-full blur-3xl -z-0" />
+          <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-sky/5 to-transparent rounded-full blur-3xl -z-0" />
           
           {/* Image Section - Inside the form container */}
           {image && (
             <div className="w-full lg:w-2/5 flex-shrink-0 relative z-10 reveal">
-              <div className="relative w-full h-[400px] lg:h-full min-h-[500px] rounded-2xl overflow-hidden shadow-xl group">
+              <div className="relative w-full h-[400px] lg:h-full min-h-[500px] rounded-2xl overflow-hidden shadow-lift group">
                 {/* Beautiful gradient overlay with animation */}
-                <div className="absolute inset-0 bg-gradient-to-br from-[#143087]/20 via-[#62a0f6]/10 to-transparent z-10 group-hover:from-[#143087]/30 transition-all duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-br from-brand/20 via-sky/10 to-transparent z-10 group-hover:from-brand/30 transition-all duration-500" />
                 
                 {/* Animated background pattern */}
                 <div className="absolute inset-0 opacity-5 z-10">
@@ -330,7 +330,7 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
                 {/* Beautiful decorative elements */}
                 <div className="absolute inset-0 border-2 border-white/30 rounded-2xl pointer-events-none z-20" />
                 <div className="absolute top-4 right-4 w-20 h-20 bg-white/20 rounded-full blur-xl z-20" />
-                <div className="absolute bottom-4 left-4 w-32 h-32 bg-[#62a0f6]/20 rounded-full blur-2xl z-20" />
+                <div className="absolute bottom-4 left-4 w-32 h-32 bg-sky/20 rounded-full blur-2xl z-20" />
               </div>
             </div>
           )}
@@ -342,12 +342,12 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
             {(title || content) && (
               <div className="text-center w-full reveal">
                 {title && (
-                  <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-[#1e1e1e] to-[#143087] bg-clip-text text-transparent mb-3">
+                  <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-ink to-brand bg-clip-text text-transparent mb-3">
                     {title}
                   </h2>
                 )}
                 {content && (
-                  <p className="text-base text-gray-600 leading-relaxed">{content}</p>
+                  <p className="text-base text-ink-soft leading-relaxed">{content}</p>
                 )}
               </div>
             )}
@@ -359,21 +359,21 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
               {formFields.map((field: any, index: number) => renderField(field, index))}
 
               {submitStatus.type && (
-                <div className={`p-5 rounded-xl border-2 shadow-lg ${
+                <div className={`p-5 rounded-xl border-2 shadow-card ${
                     submitStatus.type === "success"
-                      ? "bg-gradient-to-r from-green-50 to-emerald-50 text-green-800 border-green-300"
-                      : "bg-gradient-to-r from-red-50 to-rose-50 text-red-800 border-red-300"
+                      ? "bg-gradient-to-r from-green-50 to-emerald-50 text-success-strong border-success/40"
+                      : "bg-gradient-to-r from-red-50 to-rose-50 text-danger-strong border-danger/40"
                   } reveal`}>
                   <div className="flex items-center gap-3">
                     <div className={`w-2 h-2 rounded-full ${
-                      submitStatus.type === "success" ? "bg-green-500" : "bg-red-500"
+                      submitStatus.type === "success" ? "bg-success" : "bg-red-500"
                     } animate-pulse`} />
                     <span className="font-medium">{submitStatus.message}</span>
                   </div>
                 </div>
               )}
 
-              <button type="submit" disabled={isSubmitting} className="w-full bg-gradient-to-r from-[#143087] to-[#0f245f] hover:from-[#0f245f] hover:to-[#143087] text-white py-4 rounded-xl flex justify-center items-center gap-3 shadow-xl hover:shadow-2xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed font-semibold text-lg relative overflow-hidden group transition-transform duration-300 hover:scale-[1.03]">
+              <button type="submit" disabled={isSubmitting} className="w-full bg-gradient-to-r from-brand to-brand-950 hover:from-brand-950 hover:to-brand text-white py-4 rounded-xl flex justify-center items-center gap-3 shadow-lift hover:shadow-lift transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed font-semibold text-lg relative overflow-hidden group transition-transform duration-300 hover:scale-[1.03]">
                 <span className="relative z-10 flex items-center gap-3">
                   {isSubmitting
                     ? locale === "ar"
@@ -413,26 +413,26 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
             ]
               .filter(Boolean)
               .map(({ icon, title, description }: any, i: number) => (
-                <div key={i} className="flex gap-4 items-center bg-gradient-to-br from-[#143087] via-[#1a3fa0] to-[#0f245f] rounded-2xl p-6 lg:p-8 text-white cursor-pointer shadow-xl hover:shadow-2xl relative overflow-hidden group reveal transition-transform duration-300 hover:scale-[1.03]">
+                <div key={i} className="flex gap-4 items-center bg-gradient-to-br from-brand via-[#1a3fa0] to-brand-950 rounded-2xl p-6 lg:p-8 text-white cursor-pointer shadow-lift hover:shadow-lift relative overflow-hidden group reveal transition-transform duration-300 hover:scale-[1.03]">
                   {/* Animated background gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#62a0f6]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-sky/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   
                   {/* Icon container with glow effect */}
-                  <div className="relative z-10 w-16 h-16 bg-gradient-to-br from-[#62a0f6] to-[#4a8ae8] rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                  <div className="relative z-10 w-16 h-16 bg-gradient-to-br from-sky to-[#4a8ae8] rounded-xl flex items-center justify-center shadow-card group-hover:scale-110 transition-transform duration-300">
                     <img
                       src={icon}
                       alt={`${title} icon`}
                       className="w-7 h-7 filter brightness-0 invert"
                     />
                     {/* Glow effect */}
-                    <div className="absolute inset-0 bg-[#62a0f6] rounded-xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity" />
+                    <div className="absolute inset-0 bg-sky rounded-xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity" />
                   </div>
                   
                   <div className="flex flex-col items-start text-start gap-1 relative z-10">
                     <span className="text-lg lg:text-2xl font-bold">
                       {title}
                     </span>
-                    <span className="text-sm lg:text-base text-blue-100">{description}</span>
+                    <span className="text-sm lg:text-base text-sky-100">{description}</span>
                   </div>
                   
                   {/* Decorative corner element */}

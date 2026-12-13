@@ -48,18 +48,18 @@ export default function PhoneForm({ locale, busy, initialPhone, initialName, sub
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-1 flex-col gap-4 overflow-y-auto p-4">
-      <p className="text-sm text-gray-700">{t("intro")}</p>
+      <p className="text-sm text-ink-soft">{t("intro")}</p>
 
       <div>
-        <label htmlFor={phoneId} className="mb-1 block text-sm font-medium text-gray-800">
-          {t("phoneLabel")} <span className="text-red-600" aria-hidden>*</span>
+        <label htmlFor={phoneId} className="mb-1 block text-sm font-medium text-ink">
+          {t("phoneLabel")} <span className="text-danger" aria-hidden>*</span>
         </label>
         <div className="flex gap-2" dir="ltr">
           <select
             aria-label={t("countryLabel")}
             value={countryCode}
             onChange={(e) => setCountryCode(e.target.value)}
-            className="w-[7.5rem] shrink-0 rounded-lg border border-gray-300 bg-white px-2 py-2.5 text-sm focus:border-[#2f6fd6] focus:outline-none focus:ring-2 focus:ring-[#2f6fd6]/30"
+            className="w-[7.5rem] shrink-0 rounded-lg border border-line bg-white px-2 py-2.5 text-sm focus:border-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-700/30"
           >
             {COUNTRIES.map((c) => (
               <option key={c.code} value={c.code}>
@@ -77,18 +77,18 @@ export default function PhoneForm({ locale, busy, initialPhone, initialName, sub
             placeholder={t("phonePlaceholder")}
             aria-invalid={!!errors.phone}
             aria-describedby={errors.phone ? `${phoneId}-error` : undefined}
-            className="min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-[#2f6fd6] focus:outline-none focus:ring-2 focus:ring-[#2f6fd6]/30"
+            className="min-w-0 flex-1 rounded-lg border border-line px-3 py-2.5 text-sm focus:border-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-700/30"
           />
         </div>
         {errors.phone && (
-          <p id={`${phoneId}-error`} role="alert" className="mt-1 text-xs text-red-600">
+          <p id={`${phoneId}-error`} role="alert" className="mt-1 text-xs text-danger">
             {errors.phone}
           </p>
         )}
       </div>
 
       <div>
-        <label htmlFor={nameId} className="mb-1 block text-sm font-medium text-gray-800">
+        <label htmlFor={nameId} className="mb-1 block text-sm font-medium text-ink">
           {t("nameLabel")}
         </label>
         <input
@@ -99,9 +99,9 @@ export default function PhoneForm({ locale, busy, initialPhone, initialName, sub
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder={t("namePlaceholder")}
-          className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-[#2f6fd6] focus:outline-none focus:ring-2 focus:ring-[#2f6fd6]/30"
+          className="w-full rounded-lg border border-line px-3 py-2.5 text-sm focus:border-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-700/30"
         />
-        {errors.name && <p role="alert" className="mt-1 text-xs text-red-600">{errors.name}</p>}
+        {errors.name && <p role="alert" className="mt-1 text-xs text-danger">{errors.name}</p>}
       </div>
 
       {/* Honeypot */}
@@ -113,23 +113,23 @@ export default function PhoneForm({ locale, busy, initialPhone, initialName, sub
       </div>
 
       {errors.general && (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">
+        <p role="alert" className="rounded-lg bg-danger-soft px-3 py-2 text-xs text-danger-strong">
           {resolveError(errors.general)}
         </p>
       )}
 
-      <p className="text-xs text-gray-500">{t("phoneHint")}</p>
+      <p className="text-xs text-ink-muted">{t("phoneHint")}</p>
 
       <div className="mt-auto flex gap-2">
         {onCancel && (
-          <button type="button" onClick={onCancel} className="rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50">
+          <button type="button" onClick={onCancel} className="rounded-lg border border-line px-4 py-2.5 text-sm text-ink-soft hover:bg-surface-subtle">
             {t("cancel")}
           </button>
         )}
         <button
           type="submit"
           disabled={busy}
-          className="flex-1 rounded-lg bg-[#143087] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0f2468] disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex-1 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-950 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {busy ? t("starting") : t(submitLabel)}
         </button>

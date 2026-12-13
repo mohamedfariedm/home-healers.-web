@@ -44,12 +44,12 @@ export default function OfferShare({ url, title }: OfferShareProps) {
 
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-2">
-      <p className="text-sm font-medium text-[#143087]">{t("share")}</p>
+      <p className="text-sm font-medium text-brand">{t("share")}</p>
       {canNativeShare ? (
         <button
           type="button"
           onClick={nativeShare}
-          className="inline-flex size-10 items-center justify-center rounded-full bg-[#eef4ff] text-[#143087]"
+          className="inline-flex size-10 items-center justify-center rounded-full bg-brand-100 text-brand"
           aria-label={t("shareNative")}
         >
           <Share2 className="size-4" />
@@ -59,7 +59,7 @@ export default function OfferShare({ url, title }: OfferShareProps) {
         href={`https://wa.me/?text=${encodedText}`}
         target="_blank"
         rel="noopener"
-        className="inline-flex h-10 items-center rounded-full bg-[#eef4ff] px-3 text-sm font-medium text-[#143087]"
+        className="inline-flex h-10 items-center rounded-full bg-brand-100 px-3 text-sm font-medium text-brand"
       >
         WhatsApp
       </a>
@@ -67,7 +67,7 @@ export default function OfferShare({ url, title }: OfferShareProps) {
         href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
         target="_blank"
         rel="noopener"
-        className="inline-flex size-10 items-center justify-center rounded-full bg-[#eef4ff] text-[#143087]"
+        className="inline-flex size-10 items-center justify-center rounded-full bg-brand-100 text-brand"
         aria-label="Facebook"
       >
         <Facebook className="size-4" />
@@ -76,19 +76,19 @@ export default function OfferShare({ url, title }: OfferShareProps) {
         href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodeURIComponent(title)}`}
         target="_blank"
         rel="noopener"
-        className="inline-flex h-10 items-center rounded-full bg-[#eef4ff] px-3 text-sm font-medium text-[#143087]"
+        className="inline-flex h-10 items-center rounded-full bg-brand-100 px-3 text-sm font-medium text-brand"
       >
         X
       </a>
       <button
         type="button"
         onClick={copy}
-        className="inline-flex h-10 items-center gap-1 rounded-full bg-[#eef4ff] px-3 text-sm font-medium text-[#143087]"
+        className="inline-flex h-10 items-center gap-1 rounded-full bg-brand-100 px-3 text-sm font-medium text-brand"
       >
         <Copy className="size-4" />
         {copied ? t("copied") : t("copyLink")}
       </button>
-      <p className="hidden w-full break-all text-xs text-[#4a5568] sm:block">
+      <p className="hidden w-full break-all text-xs text-ink-soft sm:block">
         <span className="sr-only">{t("canonicalUrl")}: </span>
         {url}
       </p>

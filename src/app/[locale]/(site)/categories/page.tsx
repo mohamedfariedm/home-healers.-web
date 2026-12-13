@@ -39,7 +39,7 @@ export default async function CategoriesPage({
   );
 
   return (
-    <div className="page-shell bg-white">
+    <div className="page-shell bg-ice-gradient pb-24 sm:pb-12">
       <PageHero
         title={t("categories.hero.title", { ns: "common" })}
         breadcrumbItems={[
@@ -54,7 +54,7 @@ export default async function CategoriesPage({
         ]}
       />
 
-      <div className="mx-auto max-w-screen-xl px-4 py-10 sm:py-12 lg:py-16">
+      <div className="section-shell py-8 sm:py-12 lg:py-14">
         <CategoriesGrid
           locale={locale}
           categories={(categoriesData?.data || []).map(slimCategoryCard)}
@@ -63,7 +63,9 @@ export default async function CategoriesPage({
 
       {homeBanners?.length > 0 &&
         homeBanners.map((banner: { id?: number }, index: number) => (
-          <Bannar key={banner.id ?? index} banner={slimBanner(banner)} />
+          <div key={banner.id ?? index} className="section-shell pb-8">
+            <Bannar banner={slimBanner(banner)} />
+          </div>
         ))}
     </div>
   );

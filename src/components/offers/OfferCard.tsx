@@ -45,8 +45,8 @@ export default function OfferCard({
   return (
     <article
       className={cn(
-        "group flex h-full flex-col overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm transition-all duration-300 ease-out",
-        "hover:-translate-y-1.5 hover:border-[#143087]/20 hover:shadow-[0_18px_40px_rgba(20,48,135,0.14)]",
+        "group flex h-full flex-col overflow-hidden rounded-3xl border border-line-soft bg-white shadow-soft transition-all duration-300 ease-out",
+        "hover:-translate-y-1 hover:border-sky/40 hover:shadow-card-hover",
         compact && "min-w-[240px]",
       )}
     >
@@ -102,13 +102,13 @@ export default function OfferCard({
         </div>
       )}
       {href ? (
-        <div className="mt-auto grid grid-cols-2 gap-2 p-4 pt-0">
+        <div className="mt-auto flex gap-2 p-3 pt-0 sm:p-4 sm:pt-0">
           <a
             href={href}
             data-gtm-event="offer_click"
             data-gtm-location="offer_card"
             data-gtm-label={offer.name}
-            className="inline-flex h-10 items-center justify-center rounded-xl border border-[#143087] px-2 text-center text-xs font-semibold text-[#143087] transition-colors duration-200 hover:bg-[#eef4ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-3 sm:text-sm"
+            className="inline-flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-2xl border border-line px-3 text-center text-[13px] font-semibold text-brand transition-colors duration-200 hover:border-sky hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky sm:px-4"
           >
             {t("viewDetails")}
           </a>
@@ -117,7 +117,7 @@ export default function OfferCard({
             data-gtm-event="offer_book_click"
             data-gtm-location="offer_card"
             data-gtm-label={offer.name}
-            className="inline-flex h-10 items-center justify-center rounded-xl bg-primary px-2 text-center text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#4f8ae8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-3 sm:text-sm"
+            className="inline-flex h-11 flex-1 items-center justify-center whitespace-nowrap rounded-2xl bg-brand px-3 text-center text-[13px] font-bold text-white shadow-cta transition-colors duration-200 hover:bg-brand-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky sm:text-sm"
           >
             {t("bookNow")}
           </a>
@@ -172,7 +172,7 @@ function CardBody({
 }) {
   return (
     <>
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#eef4ff]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-brand-100">
         {image ? (
           <Image
             src={image}
@@ -183,43 +183,43 @@ function CardBody({
                 ? "(max-width: 768px) 70vw, 240px"
                 : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1440px) 33vw, 25vw"
             }
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+            className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
             priority={priority}
             quality={90}
             loading={priority ? "eager" : "lazy"}
             decoding="async"
           />
         ) : (
-          <div className="h-full w-full bg-[#dbeafe]" />
+          <div className="h-full w-full bg-sky-200" />
         )}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         {discount && discount > 0 ? (
-          <span className="absolute top-3 start-3 rounded-full bg-[#143087] px-3 py-1 text-xs font-semibold text-white">
+          <span className="absolute top-3 start-3 rounded-full bg-danger px-3 py-1 text-xs font-bold text-white shadow-soft">
             {t("off", { percent: Math.round(discount) })}
           </span>
         ) : null}
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
+      <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
         {flags.length > 0 ? (
           <div className="flex flex-wrap gap-1.5">
             {flags.map((flag) => (
               <span
                 key={flag}
-                className="rounded-full bg-[#eef4ff] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#143087]"
+                className="rounded-full bg-warning-soft px-2.5 py-0.5 text-[11px] font-bold text-warning-strong"
               >
                 {t(`flags.${flag}`)}
               </span>
             ))}
           </div>
         ) : null}
-        <Title className="line-clamp-2 break-words text-base font-semibold text-[#1e1e1e] transition-colors duration-200 group-hover:text-[#143087]">
+        <Title className="line-clamp-2 break-words text-base font-bold leading-snug text-ink transition-colors duration-200 group-hover:text-brand">
           {offerName}
         </Title>
         {sessions ? (
-          <p className="text-sm text-[#4a5568]">{t("sessions", { count: sessions })}</p>
+          <p className="text-xs font-semibold text-sky-700">{t("sessions", { count: sessions })}</p>
         ) : null}
         {shortDescription ? (
-          <p className="line-clamp-2 text-sm text-[#4a5568]">{shortDescription}</p>
+          <p className="line-clamp-2 text-sm leading-6 text-ink-muted">{shortDescription}</p>
         ) : null}
         <OfferPriceBlock
           price={price}
@@ -239,14 +239,14 @@ function CardBody({
           />
         ) : null}
         {(toNumber(displayRating) !== null || booked) && (
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+          <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-line-soft pt-2.5 text-xs">
             <OfferRating
               rating={displayRating}
               count={displayReviewsCount}
               locale={locale}
             />
             {booked ? (
-              <span className="text-[#4a5568]">{t("booked", { count: booked })}</span>
+              <span className="text-ink-muted">{t("booked", { count: booked })}</span>
             ) : null}
           </div>
         )}
@@ -259,20 +259,20 @@ export function OfferCardSkeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex h-full flex-col overflow-hidden rounded-3xl border border-gray-100 bg-white",
+        "flex h-full flex-col overflow-hidden rounded-3xl border border-line-soft bg-white",
         className,
       )}
     >
-      <div className="aspect-[4/3] w-full animate-pulse bg-[#e5eefc]" />
+      <div className="hh-skeleton aspect-[4/3] w-full rounded-none" />
       <div className="flex flex-1 flex-col gap-3 p-4">
-        <div className="h-5 w-3/4 animate-pulse rounded bg-[#e5eefc]" />
-        <div className="h-4 w-1/3 animate-pulse rounded bg-[#e5eefc]" />
-        <div className="h-10 w-full animate-pulse rounded bg-[#e5eefc]" />
-        <div className="h-5 w-1/2 animate-pulse rounded bg-[#e5eefc]" />
+        <div className="h-5 w-3/4 hh-skeleton rounded-md" />
+        <div className="h-4 w-1/3 hh-skeleton rounded-md" />
+        <div className="h-10 w-full hh-skeleton rounded-md" />
+        <div className="h-5 w-1/2 hh-skeleton rounded-md" />
       </div>
-      <div className="grid grid-cols-2 gap-2 p-4 pt-0">
-        <div className="h-10 animate-pulse rounded-xl bg-[#e5eefc]" />
-        <div className="h-10 animate-pulse rounded-xl bg-[#e5eefc]" />
+      <div className="flex gap-2 p-4 pt-0">
+        <div className="hh-skeleton h-11 w-24 rounded-2xl" />
+        <div className="hh-skeleton h-11 flex-1 rounded-2xl" />
       </div>
     </div>
   );

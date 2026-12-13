@@ -28,7 +28,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
 
     // Paragraphs and text
     p: ({ children }) => (
-      <p className="text-gray-300 mb-4 leading-relaxed">{children}</p>
+      <p className="text-ink-subtle mb-4 leading-relaxed">{children}</p>
     ),
 
     // Images
@@ -37,7 +37,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
         <img
           src={src}
           alt={alt}
-          className="max-w-full h-auto rounded-lg shadow-md"
+          className="max-w-full h-auto rounded-lg shadow-soft"
         />
       </div>
     ),
@@ -54,7 +54,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
     blockquote: ({ children }) => (
       <Card className="my-6 bg-gray-800/50">
         <CardContent className="p-4">
-          <blockquote className="border-l-4 border-gray-600 pl-4">
+          <blockquote className="border-l-4 border-ink-muted pl-4">
             {children}
           </blockquote>
         </CardContent>
@@ -77,9 +77,9 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
     code: ({ children, className }) => {
       const isInline = !className;
       return isInline ? (
-        <code className="bg-gray-800 rounded px-1 py-0.5">{children}</code>
+        <code className="bg-ink rounded px-1 py-0.5">{children}</code>
       ) : (
-        <pre className="bg-gray-800 p-4 rounded-lg overflow-x-auto mb-4">
+        <pre className="bg-ink p-4 rounded-lg overflow-x-auto mb-4">
           <code className={className}>{children}</code>
         </pre>
       );
@@ -90,7 +90,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
     strong: ({ children }) => <strong className="font-bold">{children}</strong>,
 
     // Horizontal rule
-    hr: () => <hr className="my-8 border-gray-700" />,
+    hr: () => <hr className="my-8 border-ink-soft" />,
   };
 
   return (
