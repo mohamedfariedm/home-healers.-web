@@ -25,7 +25,7 @@ export default function OfferGallery({ images, alt, label }: OfferGalleryProps) 
 
   return (
     <div className="flex min-w-0 flex-col gap-3" aria-label={label}>
-      <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl bg-brand-100 sm:aspect-[4/3] sm:rounded-3xl">
+      <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[28px] border border-line-soft bg-brand-100 shadow-[0_18px_50px_rgba(20,48,135,0.08)] sm:aspect-[4/3]">
         <button
           type="button"
           className="absolute inset-0 hidden md:block"

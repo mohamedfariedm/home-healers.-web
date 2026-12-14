@@ -116,7 +116,7 @@ export default async function OffersListingPage({
   ]);
 
   return (
-    <div className="page-shell bg-white">
+    <div className="page-shell bg-[linear-gradient(180deg,#eef4ff_0%,#f7fbff_280px,#ffffff_100%)]">
       {prev ? <link rel="prev" href={prev} /> : null}
       {next ? <link rel="next" href={next} /> : null}
       <script

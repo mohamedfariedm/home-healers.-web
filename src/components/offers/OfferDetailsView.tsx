@@ -24,7 +24,7 @@ import OfferFaqAccordion from "./OfferFaq";
 import OfferReviews from "./OfferReviews";
 import RelatedOffers from "./RelatedOffers";
 import StickyBookingBar from "./StickyBookingBar";
-import { Check } from "lucide-react";
+import { Check, ChevronLeft } from "lucide-react";
 
 type OfferDetailsViewProps = {
   offer: OfferDetails;
@@ -112,44 +112,50 @@ export default function OfferDetailsView({
     "inline-flex min-h-12 items-center justify-center rounded-2xl px-6 font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky/40";
 
   return (
-    <div className="mx-auto w-full min-w-0 max-w-[1440px] overflow-x-hidden px-4 pb-28 sm:px-6 lg:pb-16">
-      <nav aria-label="Breadcrumb" className="py-4 text-sm text-ink-muted sm:py-6">
-        <ol className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+    <div className="mx-auto w-full min-w-0 max-w-[1440px] overflow-x-clip px-4 pb-28 sm:px-6 lg:pb-16">
+      <nav aria-label="Breadcrumb" className="py-5 sm:py-6">
+        <ol className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-full bg-white px-2 py-1 shadow-[0_8px_24px_rgba(20,48,135,0.06)] ring-1 ring-line-soft">
           <li>
-            <a href={localePath(locale, "/")} className="transition hover:text-brand">
+            <a href={localePath(locale, "/")} className="rounded-full px-2.5 py-1 text-sm font-medium text-ink-muted transition hover:text-brand">
               {t("breadcrumb.home")}
             </a>
           </li>
-          <li aria-hidden className="rtl:rotate-180">›</li>
+          <li aria-hidden className="text-ink-subtle">
+            <ChevronLeft className="hh-forward size-3.5" />
+          </li>
           <li>
-            <a href={localePath(locale, OFFERS_WEBSITE_BASE_PATH)} className="transition hover:text-brand">
+            <a href={localePath(locale, OFFERS_WEBSITE_BASE_PATH)} className="rounded-full px-2.5 py-1 text-sm font-medium text-ink-muted transition hover:text-brand">
               {t("breadcrumb.offers")}
             </a>
           </li>
           {categoryName && category ? (
             <>
-              <li aria-hidden className="rtl:rotate-180">›</li>
+              <li aria-hidden className="text-ink-subtle">
+                <ChevronLeft className="hh-forward size-3.5" />
+              </li>
               <li>
                 <a
                   href={`${localePath(locale, OFFERS_WEBSITE_BASE_PATH)}?category_id=${category.id}`}
-                  className="transition hover:text-brand"
+                  className="rounded-full px-2.5 py-1 text-sm font-medium text-ink-muted transition hover:text-brand"
                 >
                   {categoryName}
                 </a>
               </li>
             </>
           ) : null}
-          <li aria-hidden className="rtl:rotate-180">›</li>
+          <li aria-hidden className="text-ink-subtle">
+            <ChevronLeft className="hh-forward size-3.5" />
+          </li>
           <li
             aria-current="page"
-            className="min-w-0 max-w-full basis-full truncate font-medium text-ink sm:basis-auto sm:max-w-[min(100%,28rem)] sm:whitespace-normal sm:break-words"
+            className="min-w-0 max-w-[min(100%,16rem)] truncate rounded-full bg-brand px-2.5 py-1 text-sm font-semibold text-white sm:max-w-[28rem]"
           >
             {offer.name}
           </li>
         </ol>
       </nav>
 
-      <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)] lg:gap-10">
+      <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(300px,380px)] lg:gap-8">
         <div className="flex min-w-0 flex-col gap-6 sm:gap-8 lg:gap-10">
           <OfferGallery
             images={gallery}
@@ -157,7 +163,7 @@ export default function OfferDetailsView({
             label={t("gallery")}
           />
 
-          <div className="lg:hidden">
+          <div className="rounded-[28px] border border-line-soft bg-white p-5 shadow-[0_18px_50px_rgba(20,48,135,0.08)] lg:hidden">
             <OfferSummary
               offer={offer}
               locale={locale}
@@ -174,6 +180,15 @@ export default function OfferDetailsView({
             />
           </div>
 
+          <RelatedOffers
+            locale={locale}
+            offerId={offer.id}
+            embedded={offer.related_offers}
+            className="lg:hidden"
+            sectionId="related-offers-mobile"
+          />
+
+          <div className="flex flex-col gap-8 rounded-[28px] border border-line-soft bg-white p-5 shadow-[0_12px_40px_rgba(20,48,135,0.06)] sm:p-8">
           {!isListEmpty(offer.highlights) ? (
             <ChipList items={offer.highlights!} title={t("highlights")} />
           ) : null}
@@ -298,15 +313,11 @@ export default function OfferDetailsView({
             <OfferReviews reviews={offer.reviews!} locale={locale} />
           ) : null}
 
-          <RelatedOffers
-            locale={locale}
-            offerId={offer.id}
-            embedded={offer.related_offers}
-          />
+          </div>
         </div>
 
-        <aside className="hidden lg:block">
-          <div className="sticky top-28 rounded-4xl border border-line-soft bg-white p-6 shadow-card">
+        <aside className="hidden w-full lg:sticky lg:top-28 lg:z-20 lg:flex lg:max-h-[calc(100dvh-7.5rem)] lg:flex-col lg:gap-4 lg:self-start lg:overflow-hidden">
+          <div className="shrink-0 rounded-[28px] border border-line-soft bg-white p-5 shadow-[0_18px_50px_rgba(20,48,135,0.08)]">
             <OfferSummary
               offer={offer}
               locale={locale}
@@ -320,8 +331,17 @@ export default function OfferDetailsView({
               canonicalUrl={canonicalUrl}
               ctaClass={ctaClass}
               showTitle
+              dense
             />
           </div>
+          <RelatedOffers
+            locale={locale}
+            offerId={offer.id}
+            embedded={offer.related_offers}
+            layout="sidebar"
+            sectionId="related-offers"
+            className="min-h-0 flex-1 overflow-y-auto"
+          />
         </aside>
       </div>
 
@@ -351,6 +371,7 @@ function OfferSummary({
   ctaClass,
   showTitle = true,
   isPageHeading = false,
+  dense = false,
 }: {
   offer: OfferDetails;
   locale: string;
@@ -365,12 +386,14 @@ function OfferSummary({
   ctaClass: string;
   showTitle?: boolean;
   isPageHeading?: boolean;
+  dense?: boolean;
 }) {
-  const titleClassName =
-    "break-words text-heading font-bold leading-tight text-brand";
+  const titleClassName = dense
+    ? "line-clamp-2 break-words text-xl font-bold leading-tight text-brand"
+    : "break-words text-heading font-bold leading-tight text-brand";
 
   return (
-    <div className="relative flex flex-col gap-4">
+    <div className={`relative flex flex-col ${dense ? "gap-3" : "gap-4"}`}>
       {discount && discount > 0 ? (
         <span className="w-fit rounded-full bg-danger px-3 py-1 text-sm font-bold text-white shadow-soft">
           {t("off", { percent: Math.round(discount) })}
@@ -429,7 +452,7 @@ function OfferSummary({
           </a>
         )}
       </div>
-      <OfferShare url={canonicalUrl} title={offer.name} />
+      <OfferShare url={canonicalUrl} title={offer.name} compact={dense} />
     </div>
   );
 }

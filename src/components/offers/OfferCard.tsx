@@ -45,8 +45,7 @@ export default function OfferCard({
   return (
     <article
       className={cn(
-        "group flex h-full flex-col overflow-hidden rounded-3xl border border-line-soft bg-white shadow-soft transition-all duration-300 ease-out",
-        "hover:-translate-y-1 hover:border-sky/40 hover:shadow-card-hover",
+        "hh-card group flex h-full flex-col overflow-hidden",
         compact && "min-w-[240px]",
       )}
     >

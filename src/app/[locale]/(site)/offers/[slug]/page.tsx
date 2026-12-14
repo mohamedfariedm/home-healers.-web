@@ -149,7 +149,7 @@ export default async function OfferDetailsPage({ params }: PageProps) {
       : null;
 
   return (
-    <div className="w-full overflow-x-hidden bg-white">
+    <div className="w-full overflow-x-clip bg-[linear-gradient(180deg,#eef4ff_0%,#f7fbff_240px,#ffffff_100%)]">
       {offer.structured_data ? (
         <script
           type="application/ld+json"

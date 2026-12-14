@@ -403,7 +403,7 @@ export default function OffersListingClient({
       </div>
 
       {featured?.slug ? (
-        <div className="mt-6 overflow-hidden rounded-2xl sm:mt-8 sm:rounded-3xl">
+        <div className="mt-6 sm:mt-8">
           <FeaturedOfferBanner offer={featured} locale={locale} />
         </div>
       ) : null}
@@ -445,7 +445,7 @@ export default function OffersListingClient({
 
       <div className="mt-8 flex flex-col gap-8 lg:flex-row">
         <aside className="hidden w-[290px] shrink-0 lg:sticky lg:top-28 lg:block lg:self-start">
-          <div className="rounded-4xl border border-line-soft bg-white p-5 text-start shadow-card">
+          <div className="rounded-[28px] border border-line-soft bg-white p-5 text-start shadow-[0_12px_40px_rgba(20,48,135,0.06)]">
             {renderFilterPanel()}
           </div>
         </aside>

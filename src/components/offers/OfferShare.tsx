@@ -8,9 +8,10 @@ import { Copy, Facebook, Share2 } from "lucide-react";
 type OfferShareProps = {
   url: string;
   title: string;
+  compact?: boolean;
 };
 
-export default function OfferShare({ url, title }: OfferShareProps) {
+export default function OfferShare({ url, title, compact = false }: OfferShareProps) {
   const { t } = useTranslation("offers");
   const [copied, setCopied] = useState(false);
   const [canNativeShare, setCanNativeShare] = useState(false);
@@ -88,10 +89,16 @@ export default function OfferShare({ url, title }: OfferShareProps) {
         <Copy className="size-4" />
         {copied ? t("copied") : t("copyLink")}
       </button>
-      <p className="hidden w-full break-all text-xs text-ink-soft sm:block">
-        <span className="sr-only">{t("canonicalUrl")}: </span>
-        {url}
-      </p>
+      {compact ? (
+        <span className="sr-only">
+          {t("canonicalUrl")}: {url}
+        </span>
+      ) : (
+        <p className="hidden w-full break-all text-xs text-ink-soft sm:block">
+          <span className="sr-only">{t("canonicalUrl")}: </span>
+          {url}
+        </p>
+      )}
     </div>
   );
 }

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "@/lib/i18n/client";
 import { toast } from "sonner";
-import { CheckCircle, Loader2 } from "lucide-react";
+import { ArrowRight, CheckCircle, Loader2 } from "lucide-react";
 import ClientAPI from "@/lib/api";
 import LocationPickerModal from "@/app/[locale]/(site)/booking/_components/modals/location-picker-modal";
 import OfferBookingForm, {
@@ -712,8 +712,9 @@ export default function OfferBookingClient({
   return (
     <div className="mx-auto w-full min-w-0 max-w-[1280px] px-4 pb-32 pt-4 sm:px-6 sm:pt-8 lg:px-8">
       <nav className="mb-5 text-sm text-ink-soft">
-        <Link href={detailsHref} className="inline-flex items-center rounded-full bg-white px-3 py-1.5 shadow-xs hover:text-primary">
-          ← {t("booking.backToOffer")}
+        <Link href={detailsHref} className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-brand shadow-xs ring-1 ring-line-soft hover:text-brand-950">
+          <ArrowRight className="hh-forward size-4" aria-hidden />
+          {t("booking.backToOffer")}
         </Link>
       </nav>
 
@@ -735,7 +736,7 @@ export default function OfferBookingClient({
             <p className="w-fit rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand">
               {t("booking.fastCheckout")}
             </p>
-            <h1 className="break-words text-2xl font-bold leading-tight text-ink sm:text-3xl">
+            <h1 className="break-words text-2xl font-semibold leading-tight tracking-tight text-brand sm:text-3xl">
               {offer.name}
             </h1>
             {sessions ? (
@@ -869,8 +870,8 @@ export default function OfferBookingClient({
       ) : null}
 
       {phase === "form" ? (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-white/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(16,24,40,0.08)] backdrop-blur">
-          <div className="mx-auto flex w-full max-w-[1280px] items-center gap-3 lg:px-4">
+        <div className="fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-4">
+          <div className="mx-auto flex w-full max-w-[1280px] items-center gap-3 rounded-2xl border border-line bg-white/95 p-3 shadow-[0_12px_32px_rgba(20,48,135,0.12)] backdrop-blur-md">
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm text-ink-soft">{offer.name}</p>
               <p className="font-bold text-brand">
