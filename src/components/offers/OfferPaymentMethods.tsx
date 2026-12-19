@@ -1,47 +1,88 @@
 "use client";
 
-import { Banknote, CreditCard } from "lucide-react";
+import { Banknote } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/client";
-import AcceptedCardBrands from "@/components/payments/AcceptedCardBrands";
-import TabbyLogo from "@/components/payments/TabbyLogo";
-import TamaraLogo from "@/components/payments/TamaraLogo";
 import { cn } from "@/lib/utils";
 
-/** Same methods the offer checkout (OfferPaymentPanel) accepts. */
-export default function OfferPaymentMethods({ className }: { className?: string }) {
-  const { t } = useTranslation("offers");
+const LOGO_BASE = "/assets/images/payments";
 
-  const chip =
-    "inline-flex h-8 items-center gap-1.5 rounded-xl border border-line-soft bg-white px-2.5 text-xs font-semibold text-ink";
+type OfferPaymentMethodsProps = {
+  className?: string;
+};
+
+/** Accepted offer checkout methods, shown with the official brand marks. */
+export default function OfferPaymentMethods({ className }: OfferPaymentMethodsProps) {
+  const { t, i18n } = useTranslation("offers");
+  const tamaraSrc =
+    i18n.language === "ar"
+      ? `${LOGO_BASE}/tamara-badge-ar.svg`
+      : `${LOGO_BASE}/tamara-badge-en.svg`;
+
+  const logos = [
+    {
+      id: "mada",
+      label: t("acceptedPayments.mada"),
+      src: `${LOGO_BASE}/mada.svg`,
+      imgClass: "h-6 w-auto",
+    },
+    {
+      id: "visa",
+      label: t("acceptedPayments.visa"),
+      src: `${LOGO_BASE}/visa.svg`,
+      imgClass: "h-4 w-auto",
+    },
+    {
+      id: "mastercard",
+      label: t("acceptedPayments.mastercard"),
+      src: `${LOGO_BASE}/mastercard.svg`,
+      imgClass: "h-7 w-auto",
+    },
+    {
+      id: "applePay",
+      label: t("acceptedPayments.applePay"),
+      src: `${LOGO_BASE}/apple-pay-mark.svg`,
+      imgClass: "h-8 w-auto",
+    },
+    {
+      id: "tabby",
+      label: t("acceptedPayments.tabby"),
+      src: `${LOGO_BASE}/tabby-badge.svg`,
+      imgClass: "h-7 w-auto",
+    },
+    {
+      id: "tamara",
+      label: t("acceptedPayments.tamara"),
+      src: tamaraSrc,
+      imgClass: "h-7 w-auto",
+    },
+  ];
 
   return (
-    <section className={cn("flex flex-col gap-2", className)} aria-label={t("acceptedPayments.title")}>
-      <p className="text-sm font-semibold text-ink-soft">{t("acceptedPayments.title")}</p>
-      <ul className="flex flex-wrap items-center gap-2">
-        <li className={chip}>
-          <CreditCard className="size-4 text-brand" aria-hidden />
-          <span>{t("acceptedPayments.card")}</span>
-          <AcceptedCardBrands />
-        </li>
-        <li className={chip}>
-          <span
-            className="inline-flex h-5 items-center rounded bg-black px-1.5 text-[10px] font-semibold text-white"
-            aria-hidden
+    <section
+      className={cn(
+        "rounded-[28px] border border-line-soft bg-white p-5 shadow-[0_12px_40px_rgba(20,48,135,0.06)] sm:p-6",
+        className,
+      )}
+      aria-label={t("acceptedPayments.title")}
+    >
+      <h2 className="mb-4 text-lg font-semibold text-brand">{t("acceptedPayments.title")}</h2>
+      <ul className="flex flex-wrap items-center gap-2.5">
+        {logos.map((logo) => (
+          <li
+            key={logo.id}
+            className="inline-flex h-12 min-w-[4.75rem] items-center justify-center rounded-2xl border border-line-soft bg-white px-3"
           >
-            Pay
-          </span>
-          <span>{t("acceptedPayments.applePay")}</span>
-        </li>
-        <li className={chip}>
-          <TabbyLogo />
-          <span className="sr-only">{t("acceptedPayments.tabby")}</span>
-        </li>
-        <li className={chip}>
-          <TamaraLogo />
-          <span className="sr-only">{t("acceptedPayments.tamara")}</span>
-        </li>
-        <li className={chip}>
-          <Banknote className="size-4 text-brand" aria-hidden />
+            {/* Official payment marks are local SVGs; next/image does not optimize SVG. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={logo.src}
+              alt={logo.label}
+              className={cn("max-w-[7.5rem] object-contain", logo.imgClass)}
+            />
+          </li>
+        ))}
+        <li className="inline-flex h-12 items-center gap-2 rounded-2xl border border-line-soft bg-white px-3 text-sm font-semibold text-ink">
+          <Banknote className="size-5 text-brand" aria-hidden />
           <span>{t("acceptedPayments.cash")}</span>
         </li>
       </ul>

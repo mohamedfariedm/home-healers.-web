@@ -164,6 +164,8 @@ export default function OfferDetailsView({
             label={t("gallery")}
           />
 
+          {!ended ? <OfferPaymentMethods /> : null}
+
           <div className="rounded-[28px] border border-line-soft bg-white p-5 shadow-[0_18px_50px_rgba(20,48,135,0.08)] lg:hidden">
             <OfferSummary
               offer={offer}
@@ -453,7 +455,6 @@ function OfferSummary({
           </a>
         )}
       </div>
-      {!ended ? <OfferPaymentMethods /> : null}
       <OfferShare url={canonicalUrl} title={offer.name} compact={dense} />
     </div>
   );

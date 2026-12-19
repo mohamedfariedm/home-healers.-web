@@ -14,6 +14,9 @@
   "acceptedPayments": {
     "title": "طرق الدفع المتاحة",
     "card": "بطاقة",
+    "mada": "مدى",
+    "visa": "Visa",
+    "mastercard": "Mastercard",
     "applePay": "Apple Pay",
     "tabby": "تابي",
     "tamara": "تمارا",

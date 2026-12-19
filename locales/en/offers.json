@@ -14,6 +14,9 @@
   "acceptedPayments": {
     "title": "Available payment methods",
     "card": "Card",
+    "mada": "mada",
+    "visa": "Visa",
+    "mastercard": "Mastercard",
     "applePay": "Apple Pay",
     "tabby": "Tabby",
     "tamara": "Tamara",

@@ -228,7 +228,7 @@ export default function BlogRelatedSection({
           </h1>
 
           <div
-            className="editor-content w-full min-w-0 overflow-x-auto text-pretty"
+            className="blog-cms-content w-full min-w-0 overflow-x-auto"
             dangerouslySetInnerHTML={{
               __html: stripCanonicalLinks(
                 demoteH1(normalizeCmsHtml(data?.description || "")),

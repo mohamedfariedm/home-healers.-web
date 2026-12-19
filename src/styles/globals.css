@@ -621,6 +621,71 @@ html {
 .editor-content :where(.ql-align-justify) {
   text-align: justify;
 }
+
+/* Blog details: keep API/CMS colors, fonts, sizes, and weights. Inline styles win. */
+.blog-cms-content {
+  direction: inherit;
+  text-align: start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-family: inherit;
+}
+
+.blog-cms-content :where(h1, h2, h3, h4, h5, h6, p, span, strong, b, em, i, u, a, ul, ol, li, blockquote, table, thead, tbody, tr, th, td) {
+  font-family: inherit;
+  font-size: revert;
+  font-weight: revert;
+  font-style: revert;
+  line-height: revert;
+  letter-spacing: revert;
+  text-transform: none;
+  color: revert;
+}
+
+.blog-cms-content :where(h1, h2, h3, h4, h5, h6, p, ul, ol, li, blockquote) {
+  margin: revert;
+}
+
+/* Keep <strong>/<b> at bold. UA "bolder" would turn API 700 headings into 900. */
+.blog-cms-content :where(strong, b) {
+  font-weight: bold;
+}
+
+.blog-cms-content :where(a) {
+  text-decoration: revert;
+}
+
+.blog-cms-content :where(ul, ol) {
+  list-style: revert;
+  padding: revert;
+  padding-inline-start: revert;
+}
+
+.blog-cms-content :where(img, video, iframe) {
+  max-width: 100%;
+  height: auto;
+}
+
+.blog-cms-content :where(table) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.blog-cms-content :where(.ql-align-right) {
+  text-align: right;
+}
+.blog-cms-content :where(.ql-align-center) {
+  text-align: center;
+}
+.blog-cms-content :where(.ql-align-left) {
+  text-align: left;
+}
+.blog-cms-content :where(.ql-align-justify) {
+  text-align: justify;
+}
 .form-input {
   @apply min-h-12 w-full rounded-xl border border-line bg-white px-4 py-3 text-start text-ink shadow-xs transition placeholder:text-ink-subtle hover:border-line-strong focus:border-sky focus:outline-none focus:ring-4 focus:ring-sky/15 aria-[invalid=true]:border-danger aria-[invalid=true]:ring-danger/15;
 }
