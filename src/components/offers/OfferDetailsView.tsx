@@ -24,6 +24,7 @@ import OfferFaqAccordion from "./OfferFaq";
 import OfferReviews from "./OfferReviews";
 import RelatedOffers from "./RelatedOffers";
 import StickyBookingBar from "./StickyBookingBar";
+import OfferPaymentMethods from "./OfferPaymentMethods";
 import { Check, ChevronLeft } from "lucide-react";
 
 type OfferDetailsViewProps = {
@@ -452,6 +453,7 @@ function OfferSummary({
           </a>
         )}
       </div>
+      {!ended ? <OfferPaymentMethods /> : null}
       <OfferShare url={canonicalUrl} title={offer.name} compact={dense} />
     </div>
   );

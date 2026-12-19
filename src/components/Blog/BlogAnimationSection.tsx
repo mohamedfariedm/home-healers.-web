@@ -86,11 +86,11 @@ const BlogAnimationSection = ({
               className="group block h-full overflow-hidden rounded-3xl border border-line-soft bg-white shadow-soft transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:border-sky/40 hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-sky reveal"
             >
               <span className="flex h-full flex-col">
-                <span className="relative block aspect-[16/10] overflow-hidden bg-sky-50">
+                <span className="relative block aspect-[4/3] overflow-hidden bg-sky-50">
                   <img
                     src={img}
                     alt=""
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                 </span>
                 <span className="flex flex-1 flex-col gap-2 p-4 sm:p-5">

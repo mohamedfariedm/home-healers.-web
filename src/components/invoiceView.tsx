@@ -54,6 +54,37 @@ const parseNum = (v: unknown) => {
 
 const fmt = (v: unknown) => parseNum(v).toFixed(2);
 
+/** Numbers, percentages and codes must stay LTR inside the RTL invoice, otherwise
+ *  "-50.00" renders as "50.00-" and "15%" as "%15" (on screen and in the PDF). */
+const Ltr = ({ children }: { children: React.ReactNode }) => <bdi dir="ltr">{children}</bdi>;
+
+const Amount = ({ value, negative = false }: { value: unknown; negative?: boolean }) => (
+  <span>
+    <Ltr>{negative ? '-' : ''}{fmt(value)}</Ltr> ر.س
+  </span>
+);
+
+const TaxLabel = ({ label }: { label: string }) =>
+  label === 'معافاه' ? <>{label}</> : <Ltr>{label}</Ltr>;
+
+/** jsPDF's built-in fonts have no Arabic glyphs, so the page footer is drawn on a canvas (which shapes RTL text). */
+const renderRtlTextImage = (text: string, widthPx: number, heightPx: number) => {
+  const canvas = document.createElement('canvas');
+  canvas.width = widthPx;
+  canvas.height = heightPx;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, widthPx, heightPx);
+  ctx.fillStyle = '#787878';
+  ctx.font = `${Math.round(heightPx * 0.6)}px Tahoma, Arial, sans-serif`;
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, widthPx / 2, heightPx / 2);
+  return canvas.toDataURL('image/png');
+};
+
 const normalizeTaxLabel = (tp?: string) => {
   if (!tp) return '0%';
   if (tp === 'معافاه') return 'معافاه';
@@ -213,7 +244,7 @@ export default function InvoiceView({ invoiceData }: InvoiceViewProps) {
           clonedDoc.body.style.direction = 'rtl';
           clonedDoc.body.style.unicodeBidi = 'embed';
         }
-        clonedDoc.querySelectorAll('[dir], .text-right, ul, ol, li, p, h1, h2, h3, h4').forEach((node) => {
+        clonedDoc.querySelectorAll('[dir]:not([dir="ltr"]), .text-right, ul, ol, li, p, h1, h2, h3, h4').forEach((node) => {
           if (node instanceof HTMLElement) {
             node.style.direction = 'rtl';
             node.style.unicodeBidi = 'embed';
@@ -355,14 +386,16 @@ export default function InvoiceView({ invoiceData }: InvoiceViewProps) {
       const pageImgHeight = (sourceHeight * contentWidth) / canvas.width;
       pdf.addImage(pageImgData, 'PNG', margin, margin, contentWidth, pageImgHeight);
 
-      pdf.setFontSize(9);
-      pdf.setTextColor(120);
-      pdf.text(
-        `صفحة ${pageIndex + 1} من ${totalPages}  |  فاتورة #${invoiceData.invoice_number}`,
-        pdfWidth / 2,
-        pdfHeight - 8,
-        { align: 'center' }
+      const footerWidthMm = contentWidth;
+      const footerHeightMm = 5;
+      const footerImg = renderRtlTextImage(
+        `صفحة ${pageIndex + 1} من ${totalPages}  |  فاتورة #\u2066${invoiceData.invoice_number}\u2069`,
+        Math.round(footerWidthMm * 12),
+        Math.round(footerHeightMm * 12)
       );
+      if (footerImg) {
+        pdf.addImage(footerImg, 'PNG', margin, pdfHeight - 8 - footerHeightMm / 2, footerWidthMm, footerHeightMm);
+      }
     }
 
     pdf.save(`invoice_${invoiceData.invoice_number}.pdf`);
@@ -416,11 +449,11 @@ export default function InvoiceView({ invoiceData }: InvoiceViewProps) {
             </div>
             <div className="flex justify-between gap-4">
               <span className="font-medium">رقم الفاتورة:</span>
-              <span>{invoiceData.invoice_number}</span>
+              <span><Ltr>{invoiceData.invoice_number}</Ltr></span>
             </div>
             <div className="flex justify-between gap-4">
               <span className="font-medium">تاريخ الفاتورة:</span>
-              <span>{formatInvoiceDate(invoiceData.invoice_date)}</span>
+              <span><Ltr>{formatInvoiceDate(invoiceData.invoice_date)}</Ltr></span>
             </div>
             <div className="flex justify-between gap-4">
               <span className="font-medium">الخدمات:</span>
@@ -430,7 +463,7 @@ export default function InvoiceView({ invoiceData }: InvoiceViewProps) {
             </div>
             <div className="flex justify-between gap-4 bg-brand-50 px-3 py-2 rounded">
               <span className="font-medium">الرصيد:</span>
-              <span className="font-bold">{fmt(balanceDue)} ر.س</span>
+              <span className="font-bold"><Amount value={balanceDue} /></span>
             </div>
           </div>
         </div>
@@ -471,15 +504,19 @@ export default function InvoiceView({ invoiceData }: InvoiceViewProps) {
                   <td className="border border-line p-3 text-right">{r.serviceLabel}</td>
                   <td className="border border-line p-3 text-right">{r.customerName}</td>
                   <td className="border border-line p-3 text-center">{r.qty}</td>
-                  <td className="border border-line p-3 text-center">{fmt(r.price)} ر.س</td>
+                  <td className="border border-line p-3 text-center"><Amount value={r.price} /></td>
                   <td className="border border-line p-3 text-center">
-                    {r.lineDiscount > 0 ? `${fmt(r.lineDiscount)} ر.س` : '—'}
+                    {r.lineDiscount > 0 ? <Amount value={r.lineDiscount} /> : '—'}
                   </td>
-                  <td className="border border-line p-3 text-center">{fmt(r.lineBeforeTax)} ر.س</td>
+                  <td className="border border-line p-3 text-center"><Amount value={r.lineBeforeTax} /></td>
                   <td className="border border-line p-3 text-center">
-                    {r.lineTax > 0 ? `${fmt(r.lineTax)} ر.س (${r.taxLabel})` : r.taxLabel === 'معافاه' ? 'معافاه' : '—'}
+                    {r.lineTax > 0 ? (
+                      <>
+                        <Amount value={r.lineTax} /> (<TaxLabel label={r.taxLabel} />)
+                      </>
+                    ) : r.taxLabel === 'معافاه' ? 'معافاه' : '—'}
                   </td>
-                  <td className="border border-line p-3 text-center">{fmt(r.lineTotal)} ر.س</td>
+                  <td className="border border-line p-3 text-center"><Amount value={r.lineTotal} /></td>
                 </tr>
               ))
             )}
@@ -506,27 +543,27 @@ export default function InvoiceView({ invoiceData }: InvoiceViewProps) {
         <div className="space-y-2 text-right">
           <div className="flex justify-between gap-4">
             <span>الإجمالي قبل الضريبة:</span>
-            <span className="font-bold">{fmt(subtotal)} ر.س</span>
+            <span className="font-bold"><Amount value={subtotal} /></span>
           </div>
           <div className="flex justify-between gap-4">
             <span>
-              إجمالي الضريبة{headerTaxLabelToShow ? ` (${headerTaxLabelToShow})` : ''}:
+              إجمالي الضريبة{headerTaxLabelToShow ? <> (<TaxLabel label={headerTaxLabelToShow} />)</> : null}:
             </span>
-            <span className="font-bold">{fmt(taxTotal)} ر.س</span>
+            <span className="font-bold"><Amount value={taxTotal} /></span>
           </div>
           {discountTotal > 0 && (
             <div className="flex justify-between gap-4">
               <span>الخصم:</span>
-              <span className="font-bold">-{fmt(discountTotal)} ر.س</span>
+              <span className="font-bold"><Amount value={discountTotal} negative /></span>
             </div>
           )}
           <div className="flex justify-between gap-4">
             <span>المجموع:</span>
-            <span className="font-bold">{fmt(grandTotal)} ر.س</span>
+            <span className="font-bold"><Amount value={grandTotal} /></span>
           </div>
           <div className="flex justify-between gap-4 border-t pt-2">
             <span className="font-bold">المبلغ المستحق:</span>
-            <span className="font-bold text-lg">{fmt(balanceDue)} ر.س</span>
+            <span className="font-bold text-lg"><Amount value={balanceDue} /></span>
           </div>
         </div>
       </div>

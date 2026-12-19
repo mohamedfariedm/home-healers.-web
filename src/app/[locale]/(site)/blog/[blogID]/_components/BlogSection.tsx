@@ -193,17 +193,18 @@ export default function BlogRelatedSection({
   return (
     <div className="section-shell grid gap-6 py-8 sm:gap-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start" dir={isRTL ? "rtl" : "ltr"} lang={lang}>
       <article className="min-w-0 overflow-hidden rounded-4xl border border-line-soft bg-white shadow-card reveal">
-        <div className="relative aspect-[16/10] w-full bg-sky-50 sm:aspect-[2/1]">
+        <div className="w-full bg-sky-50">
           <Image
             src={resolveBlogImage(data?.image, locale)}
             alt={
               (isRTL ? "صورة المقال " : "Article image ") +
               getNewsTitle(data, locale)
             }
-            fill
+            width={1600}
+            height={1000}
             priority
             sizes="(max-width: 1024px) 100vw, 800px"
-            className="object-cover object-center"
+            className="h-auto w-full"
           />
         </div>
 
@@ -261,11 +262,11 @@ export default function BlogRelatedSection({
                     className="block min-w-0 rounded-2xl p-2 transition hover:bg-surface-subtle"
                   >
                     <span className="flex min-w-0 items-center gap-3">
-                      <span className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-sky-50">
+                      <span className="relative aspect-[4/3] w-20 shrink-0 overflow-hidden rounded-xl bg-sky-50">
                         <img
                           src={image}
                           alt=""
-                          className="h-full w-full object-cover"
+                          className="h-full w-full object-contain"
                         />
                       </span>
                       <span className="min-w-0">

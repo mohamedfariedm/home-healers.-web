@@ -11,6 +11,14 @@
   "ended": "This offer has ended",
   "booked": "Booked {{count}}×",
   "off": "{{percent}}% OFF",
+  "acceptedPayments": {
+    "title": "Available payment methods",
+    "card": "Card",
+    "applePay": "Apple Pay",
+    "tabby": "Tabby",
+    "tamara": "Tamara",
+    "cash": "Cash"
+  },
   "flags": {
     "best_seller": "Best seller",
     "most_popular": "Most popular",

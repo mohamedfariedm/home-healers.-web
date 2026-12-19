@@ -58,10 +58,11 @@ export default function OurStory({
             data-gtm-label={getNewsTitle(featuredArticle, locale)}
           >
             <article className="hh-card flex h-full flex-col overflow-hidden">
-              <div className="relative aspect-[16/9] w-full overflow-hidden">
-                <div
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out-expo group-hover:scale-105"
-                  style={{ backgroundImage: `url(${imageOf(featuredArticle)})` }}
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-sky-50">
+                <img
+                  src={imageOf(featuredArticle)}
+                  alt=""
+                  className="h-full w-full object-contain transition-transform duration-700 ease-out-expo group-hover:scale-105"
                 />
               </div>
               <div className="flex flex-1 flex-col gap-3 p-6 text-start">
@@ -92,10 +93,11 @@ export default function OurStory({
                 data-gtm-label={getNewsTitle(article, locale)}
               >
                 <article className="hh-card flex gap-4 overflow-hidden p-3">
-                  <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-2xl sm:w-28">
-                    <div
-                      className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out-expo group-hover:scale-110"
-                      style={{ backgroundImage: `url(${imageOf(article)})` }}
+                  <div className="relative aspect-[4/3] w-24 shrink-0 self-center overflow-hidden rounded-2xl bg-sky-50 sm:w-28">
+                    <img
+                      src={imageOf(article)}
+                      alt=""
+                      className="h-full w-full object-contain transition-transform duration-700 ease-out-expo group-hover:scale-110"
                     />
                   </div>
                   <div className="flex min-w-0 flex-col justify-center gap-1.5 py-1 pe-2 text-start">

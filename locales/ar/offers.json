@@ -11,6 +11,14 @@
   "ended": "انتهى هذا العرض",
   "booked": "تم الحجز {{count}}×",
   "off": "خصم {{percent}}%",
+  "acceptedPayments": {
+    "title": "طرق الدفع المتاحة",
+    "card": "بطاقة",
+    "applePay": "Apple Pay",
+    "tabby": "تابي",
+    "tamara": "تمارا",
+    "cash": "نقداً"
+  },
   "flags": {
     "best_seller": "الأكثر مبيعاً",
     "most_popular": "الأكثر شعبية",
