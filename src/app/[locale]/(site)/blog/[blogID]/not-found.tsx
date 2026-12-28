@@ -1,13 +1,13 @@
-"use client";
-
 import Link from "next/link";
+import { headers } from "next/headers";
 import { SearchX } from "lucide-react";
-import { useParams } from "next/navigation";
 import EmptyState from "@/components/Shared/EmptyState";
+import { decodeHeaderPath, localeFromHeaderPath } from "@/lib/seo/header-path";
 
-export default function BlogNotFound() {
-  const params = useParams();
-  const locale = (params?.locale as string) || "ar";
+export default async function BlogNotFound() {
+  const headerList = await headers();
+  const pathname = decodeHeaderPath(headerList.get("x-hh-pathname") || "/");
+  const locale = localeFromHeaderPath(pathname);
   const prefix = locale === "ar" ? "" : "/en";
   const copy =
     locale === "en"

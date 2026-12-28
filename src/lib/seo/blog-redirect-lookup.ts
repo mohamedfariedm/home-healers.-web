@@ -21,6 +21,8 @@ const CACHE_MAX_ENTRIES = 500;
 type BlogRecord = {
   slug?: unknown;
   redirect_url?: { en?: string | null; ar?: string | null } | string | null;
+  active?: number | boolean | string;
+  date?: unknown;
 };
 
 type CacheEntry = {
@@ -108,6 +110,24 @@ async function fetchBlog(locale: string, slug: string): Promise<BlogRecord | nul
     });
   inflight.set(key, request);
   return request;
+}
+
+/** Distinguishes a confirmed missing article from a lookup failure. */
+export async function lookupBlogRecord(
+  locale: string,
+  slug: string,
+): Promise<{ state: "found" | "missing" | "error"; blog: BlogRecord | null }> {
+  const cached = readCache(locale, slug);
+  if (cached !== undefined) {
+    return cached ? { state: "found", blog: cached } : { state: "missing", blog: null };
+  }
+
+  const result = await fetchBlogUncached(locale, slug);
+  if (!result.cacheable) return { state: "error", blog: null };
+  writeCache(locale, slug, result.blog);
+  return result.blog
+    ? { state: "found", blog: result.blog }
+    : { state: "missing", blog: null };
 }
 
 export function blogSlugFromPath(pathname: string): { locale: "ar" | "en"; slug: string } | null {

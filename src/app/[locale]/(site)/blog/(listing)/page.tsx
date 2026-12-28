@@ -2,6 +2,7 @@ import { getTranslations as initTranslations } from "@/lib/i18n";
 import BlogAnimationSection from "@/components/Blog/BlogAnimationSection";
 import Bannar from "@/components/home/Bannar";
 import { buildCanonicalUrl, createMetadata } from "@/lib/seo";
+import { createBreadcrumbSchema, createCollectionPageSchema, renderJsonLd } from "@/lib/seo/structured-data";
 import { getBlogs, getSettings } from "@/lib/cached-api";
 import { slimBanner, slimBlogForHome } from "@/lib/public-payload";
 import { PageHero } from "@/components/Shared/PageHero";
@@ -75,8 +76,32 @@ async function page({
   const pageHref = (page: number) =>
     localePath(locale, page > 1 ? `/blog?page=${page}` : "/blog");
 
+  const listingUrl = buildCanonicalUrl(locale, currentPage > 1 ? `/blog?page=${currentPage}` : "/blog");
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: renderJsonLd(
+            createCollectionPageSchema({
+              name: t("hero.title"),
+              url: listingUrl,
+            }),
+          ),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: renderJsonLd(
+            createBreadcrumbSchema([
+              { name: t("hero.home"), url: buildCanonicalUrl(locale, "/") },
+              { name: t("hero.breadcrumb"), url: listingUrl },
+            ]),
+          ),
+        }}
+      />
       <div className="page-shell bg-ice-gradient pb-24 sm:pb-12">
         {currentPage > 1 ? <link rel="prev" href={pageHref(currentPage - 1)} /> : null}
         {currentPage < totalPages ? <link rel="next" href={pageHref(currentPage + 1)} /> : null}

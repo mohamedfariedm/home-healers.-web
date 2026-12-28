@@ -10,3 +10,8 @@ export function decodeHeaderPath(value: string): string {
     return value;
   }
 }
+
+/** Locale of the public request, from the encoded pathname middleware stores. */
+export function localeFromHeaderPath(pathname: string): "ar" | "en" {
+  return pathname === "/en" || pathname.startsWith("/en/") ? "en" : "ar";
+}

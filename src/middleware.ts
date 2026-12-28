@@ -4,6 +4,8 @@ import { buildMobileDeepLinkRedirectHtml, isMobileUserAgent, matchDeepLinkPath }
 import { goneHtml, isGonePath } from "./lib/routing";
 import { blogSlugFromPath, resolveBlogRedirectDestination } from "./lib/seo/blog-redirect-lookup";
 import { encodeHeaderPath } from "./lib/seo/header-path";
+import { internalNotFoundPath, missingPublicResource } from "./lib/seo/missing-resource";
+import { splitLocale } from "./lib/routing";
 
 function withPathname(request: NextRequest, pathname: string) {
   const requestHeaders = new Headers(request.headers);
@@ -71,6 +73,44 @@ export async function middleware(request: NextRequest) {
     } catch {
       // Fail open: a lookup error must not block the article or emit a bad redirect.
     }
+  }
+
+  // Next.js serves notFound() as an empty error shell. Confirmed missing
+  // resources render the existing 404 UI through an internal page, then this
+  // response keeps the original URL and a genuine 404 status.
+  const locale = splitLocale(pathname).locale;
+  const barePath = pathname === "/en" || pathname.startsWith("/en/") ? pathname.slice(3) || "/" : pathname;
+  const internalNotFoundRequest = request.headers.get("x-hh-internal-not-found") === "1";
+  let missing: Awaited<ReturnType<typeof missingPublicResource>> = null;
+  if (!internalNotFoundRequest) {
+    try {
+      missing = barePath === "/hh-not-found" ? "page" : await missingPublicResource(pathname);
+    } catch {
+      missing = null;
+    }
+  }
+  if (missing) {
+    requestHeaders.set("x-hh-not-found", missing);
+    requestHeaders.set("x-hh-internal-not-found", "1");
+    const renderUrl = new URL(internalNotFoundPath(locale), request.url);
+    const renderHeaders = new Headers();
+    renderHeaders.set("x-hh-pathname", requestHeaders.get("x-hh-pathname") || encodeHeaderPath(pathname));
+    renderHeaders.set("x-hh-search", requestHeaders.get("x-hh-search") || "");
+    renderHeaders.set("x-hh-not-found", missing);
+    renderHeaders.set("x-hh-internal-not-found", "1");
+    const rendered = await fetch(renderUrl, {
+      headers: renderHeaders,
+      redirect: "manual",
+    });
+    const html = await rendered.text();
+    return new NextResponse(html, {
+      status: 404,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "private, no-store",
+        "X-Robots-Tag": "noindex, nofollow",
+      },
+    });
   }
 
   // English keeps its prefix; Arabic is rewritten to /ar/* (no redirect, no extra round trip)

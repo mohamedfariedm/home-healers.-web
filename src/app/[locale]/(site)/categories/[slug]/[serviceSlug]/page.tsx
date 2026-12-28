@@ -4,7 +4,7 @@ import Bannar from "@/components/home/Bannar";
 import { slimBanner, slimCategoryForServicePage } from "@/lib/public-payload";
 import {
   buildCanonicalUrl,
-  buildCategoryServiceAlternates,
+  buildExactCategoryServiceAlternates,
   createMetadata,
 } from "@/lib/seo";
 import { resolveSocialImage } from "@/lib/seo/social-image";
@@ -133,11 +133,9 @@ export async function generateMetadata({
       description,
       alternates: {
         canonical,
-        languages: buildCategoryServiceAlternates(
+        languages: buildExactCategoryServiceAlternates(
           loaded.category.slug,
           loaded.service.slug,
-          localizedServiceSlug,
-          categorySlug,
         ),
       },
       openGraph: {

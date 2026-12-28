@@ -407,6 +407,8 @@ function Footer({ locale = "ar", section, settings }: FooterProps) {
                 </a>
                 <a
                   href={`tel:+${formatWhatsAppNumber(contactPhone)}`}
+                  data-gtm-event="phone_click"
+                  data-gtm-location="footer_contact"
                   className={linkClass}
                   aria-label={locale === "ar" ? `اتصل بنا ${contactPhone}` : `Call ${contactPhone}`}
                 >

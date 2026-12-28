@@ -1,9 +1,9 @@
 import { getCategory, getOfferBySlug, getServiceBySlug, getSingleBlog } from "@/lib/cached-api";
 import { localePath, OFFERS_WEBSITE_BASE_PATH, one, safeDecodeUriSlug } from "@/lib/offers";
+import { exactLocaleSlug } from "@/lib/blog-slug-locale";
 import {
   blogHref,
   categoryHref,
-  getBlogSlug,
   getCategorySlug,
   getOfferSlug,
   getServiceSlug,
@@ -48,8 +48,8 @@ export async function translatedLocalePath(
   try {
     if (parts[0] === "blog") {
       const blog = unwrapDetail<{ slug?: unknown }>(await getSingleBlog(fromLocale, decode(parts[1])));
-      const slug = getBlogSlug(blog, toLocale);
-      return slug ? blogHref(toLocale, slug) : fallback;
+      const slug = exactLocaleSlug(blog?.slug, toLocale);
+      return slug ? blogHref(toLocale, slug) : localePath(toLocale, "/blog");
     }
     if (parts[0] === "offers") {
       const offer = one<OfferDetails>(await getOfferBySlug(fromLocale, safeDecodeUriSlug(parts[1])));

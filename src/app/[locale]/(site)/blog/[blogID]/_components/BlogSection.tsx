@@ -162,6 +162,8 @@ export default function BlogRelatedSection({
                         <img
                           src={image}
                           alt={title}
+                          loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-contain"
                         />
                       </span>

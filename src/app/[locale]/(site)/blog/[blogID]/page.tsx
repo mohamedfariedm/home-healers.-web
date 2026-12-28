@@ -4,7 +4,7 @@ import BlogLeadForm from "./_components/BlogLeadForm";
 import { blogSlugMatchesLocale } from "@/lib/blog-slug-locale";
 import {
   buildCanonicalUrl,
-  buildLocalizedSlugAlternates,
+  buildExactSlugAlternates,
   createMetadata,
 } from "@/lib/seo";
 import { toIso8601Date } from "@/lib/seo/dates";
@@ -16,9 +16,9 @@ import {
   renderJsonLd,
 } from "@/lib/seo/structured-data";
 import { getBlogs, getSettings, getSingleBlog } from "@/lib/cached-api";
-import { hydrateRelatedBlogs } from "@/lib/public-payload";
+import { fillRelatedBlogs, isPublishedBlog } from "@/lib/public-payload";
 import { getLocalizedImageUrl } from "@/lib/image-url";
-import { getBlogRedirectUrl, getNewsTitle, unwrapDetail } from "@/lib/slugs";
+import { getBlogRedirectUrl, getNewsTitle, isActiveRecord, unwrapDetail } from "@/lib/slugs";
 import {
   isSamePath,
   normalizeRedirectTarget,
@@ -36,6 +36,8 @@ async function loadBlog(locale: string, param: string) {
   const bySlug = await getSingleBlog(locale, decoded);
   const slugData = unwrapDetail<Record<string, unknown>>(bySlug);
   if (!slugData || !blogSlugMatchesLocale(slugData, locale, decoded)) return null;
+  if (!isActiveRecord(slugData as { active?: number | boolean | string })) return null;
+  if (!isPublishedBlog(slugData)) return null;
 
   return { data: slugData, requested: decoded };
 }
@@ -76,6 +78,14 @@ export async function generateMetadata({
   const image = resolveSocialImage(
     getLocalizedImageUrl(data?.image, locale) || undefined,
   );
+  const publishedRaw =
+    localizedMeta(data?.date, locale) ||
+    localizedMeta(data?.created_at, locale);
+  const modifiedRaw =
+    localizedMeta(data?.updated_at, locale) || publishedRaw;
+  const datePublished = toIso8601Date(publishedRaw);
+  const dateModified = toIso8601Date(modifiedRaw) || datePublished;
+  const languages = buildExactSlugAlternates("/blog", data?.slug);
   const baseMeta = createMetadata(
     seo,
     locale,
@@ -90,7 +100,7 @@ export async function generateMetadata({
     description: description || baseMeta.description,
     alternates: {
       canonical,
-      languages: buildLocalizedSlugAlternates("/blog", data?.slug, requestedSlug),
+      ...(languages ? { languages } : {}),
     },
     openGraph: {
       ...baseMeta.openGraph,
@@ -98,7 +108,9 @@ export async function generateMetadata({
       title,
       description: description || baseMeta.description,
       url: canonical,
-      images: [{ url: image, width: 800, height: 600, alt: title }],
+      ...(datePublished ? { publishedTime: datePublished } : {}),
+      ...(dateModified ? { modifiedTime: dateModified } : {}),
+      images: [{ url: image, alt: title }],
     },
     twitter: {
       ...baseMeta.twitter,
@@ -199,9 +211,10 @@ async function page({
       <BlogRelatedSection
         data={{
           ...loaded.data,
-          related_blogs: hydrateRelatedBlogs(
+          related_blogs: fillRelatedBlogs(
+            loaded.data,
             loaded.data.related_blogs,
-            (blogsRes as any)?.catalog || blogsRes?.data || [],
+            (blogsRes as any)?.data || [],
             locale,
           ),
         }}

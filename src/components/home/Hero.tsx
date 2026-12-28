@@ -28,11 +28,11 @@ async function Hero({ locale, section }: { locale: string; section: any }) {
             {t("hh_home.hero_eyebrow")}
           </span>
 
-          <h1 className="text-display text-brand animate-fade-up [animation-delay:60ms]">
+          <h1 className="text-display text-brand hh-fade-up [animation-delay:60ms]">
             {post?.title || "Physical Therapy and Rehabilitation Services"}
           </h1>
 
-          <p className="max-w-xl text-body-lg text-ink-soft text-pretty animate-fade-up [animation-delay:120ms]">
+          <p className="max-w-xl text-body-lg text-ink-soft text-pretty hh-fade-up [animation-delay:120ms]">
             {post?.description ||
               "A specialized application and website providing in-home physical therapy and medical rehabilitation services through highly qualified specialists."}
           </p>

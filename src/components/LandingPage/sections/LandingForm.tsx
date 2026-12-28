@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import ClientAPI from "@/lib/api";
 import { GTM_EVENTS, trackEvent } from "@/lib/gtm";
+import { formatWhatsAppNumber } from "@/lib/whatsapp";
 
 interface LandingFormProps {
   section: any;
@@ -432,7 +433,18 @@ export default function LandingForm({ section, locale, settings }: LandingFormPr
                     <span className="text-lg lg:text-2xl font-bold">
                       {title}
                     </span>
-                    <span className="text-sm lg:text-base text-sky-100">{description}</span>
+                    {title === "Call Us" || title === "اتصل بنا" ? (
+                      <a
+                        href={`tel:+${formatWhatsAppNumber(String(description))}`}
+                        data-gtm-event="phone_click"
+                        data-gtm-location="landing_contact"
+                        className="text-sm lg:text-base text-sky-100 no-underline"
+                      >
+                        {description}
+                      </a>
+                    ) : (
+                      <span className="text-sm lg:text-base text-sky-100">{description}</span>
+                    )}
                   </div>
                   
                   {/* Decorative corner element */}

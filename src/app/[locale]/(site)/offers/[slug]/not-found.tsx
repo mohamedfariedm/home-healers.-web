@@ -1,11 +1,11 @@
-"use client";
-
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { headers } from "next/headers";
+import { decodeHeaderPath, localeFromHeaderPath } from "@/lib/seo/header-path";
 
-export default function OfferNotFound() {
-  const params = useParams();
-  const locale = (params?.locale as string) || "ar";
+export default async function OfferNotFound() {
+  const headerList = await headers();
+  const pathname = decodeHeaderPath(headerList.get("x-hh-pathname") || "/");
+  const locale = localeFromHeaderPath(pathname);
   const prefix = locale === "ar" ? "" : "/en";
   const copy =
     locale === "en"

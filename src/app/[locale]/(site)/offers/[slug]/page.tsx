@@ -2,8 +2,7 @@ import { getTranslations as initTranslations } from "@/lib/i18n";
 import OfferDetailsView from "@/components/offers/OfferDetailsView";
 import {
   buildCanonicalUrl,
-  buildLanguageAlternates,
-  buildLocalizedSlugAlternates,
+  buildExactSlugAlternates,
   ogLocale,
 } from "@/lib/seo";
 import { createBreadcrumbSchema, renderJsonLd } from "@/lib/seo/structured-data";
@@ -57,12 +56,8 @@ export async function generateMetadata({
       canonical,
       languages:
         offer.slug && typeof offer.slug === "object"
-          ? buildLocalizedSlugAlternates(
-              OFFERS_WEBSITE_BASE_PATH,
-              offer.slug,
-              offerSlug,
-            )
-          : buildLanguageAlternates(path),
+          ? buildExactSlugAlternates(OFFERS_WEBSITE_BASE_PATH, offer.slug)
+          : undefined,
     },
     openGraph: {
       type: "website",

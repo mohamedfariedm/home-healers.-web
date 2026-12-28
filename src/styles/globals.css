@@ -817,6 +817,14 @@ html {
 .scrollbar-none { scrollbar-width: none; }
 .scrollbar-none::-webkit-scrollbar { display: none; }
 
+/* Same fade-up motion as the hero, starting just above opacity 0 so LCP can paint. */
+@keyframes hh-fade-up {
+  from { opacity: 0.01; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.hh-fade-up {
+  animation: hh-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 @keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
 @keyframes slide-in-rtl { from { transform: translateX(-100%) } to { transform: none } }
 @keyframes slide-in-ltr { from { transform: translateX(100%) } to { transform: none } }

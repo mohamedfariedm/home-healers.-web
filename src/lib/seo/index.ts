@@ -1,3 +1,4 @@
+import { exactLocaleSlug } from "@/lib/blog-slug-locale";
 import { resolveSocialImage } from "@/lib/seo/social-image";
 
 const SITE_URL = process.env.NEXT_PUBLIC_WEBSITE_URL || "https://home-healers.com";
@@ -51,6 +52,77 @@ export function buildLanguageAlternates(path = ""): Record<string, string> {
         [HREFLANG.en]: buildCanonicalUrl("en", path),
         "x-default": ar,
     };
+}
+
+const SITE_HOST = "home-healers.com";
+
+/** Keep a CMS canonical only when it is https on the public host. Otherwise use the page URL. */
+export function normalizeCanonicalOverride(override: unknown, fallback: string): string {
+  if (typeof override !== "string" || !override.trim()) return fallback;
+  try {
+    const url = new URL(override.trim());
+    if (url.protocol !== "https:" || url.hostname !== SITE_HOST) return fallback;
+    for (const key of [...url.searchParams.keys()]) {
+      const lower = key.toLowerCase();
+      if (
+        lower.startsWith("utm_") ||
+        lower === "gclid" ||
+        lower === "fbclid" ||
+        (lower === "page" && url.searchParams.get(key) === "1")
+      ) {
+        url.searchParams.delete(key);
+      }
+    }
+    url.hash = "";
+    if (url.pathname.length > 1 && url.pathname.endsWith("/")) {
+      url.pathname = url.pathname.replace(/\/+$/, "");
+    }
+    return url.toString();
+  } catch {
+    return fallback;
+  }
+}
+
+/**
+ * Reciprocal hreflang only when both languages have their own slug.
+ * A missing translation emits no hreflang pair.
+ */
+export function buildExactSlugAlternates(
+  basePath: string,
+  slug: unknown,
+): Record<string, string> | undefined {
+  const arSlug = exactLocaleSlug(slug, "ar");
+  const enSlug = exactLocaleSlug(slug, "en");
+  if (!arSlug || !enSlug) return undefined;
+  const ar = buildCanonicalUrl("ar", `${basePath}/${encodeURIComponent(arSlug)}`);
+  return {
+    [HREFLANG.ar]: ar,
+    [HREFLANG.en]: buildCanonicalUrl("en", `${basePath}/${encodeURIComponent(enSlug)}`),
+    "x-default": ar,
+  };
+}
+
+export function buildExactCategoryServiceAlternates(
+  categorySlug: unknown,
+  serviceSlug: unknown,
+): Record<string, string> | undefined {
+  const arCat = exactLocaleSlug(categorySlug, "ar");
+  const enCat = exactLocaleSlug(categorySlug, "en");
+  const arService = exactLocaleSlug(serviceSlug, "ar");
+  const enService = exactLocaleSlug(serviceSlug, "en");
+  if (!arCat || !enCat || !arService || !enService) return undefined;
+  const ar = buildCanonicalUrl(
+    "ar",
+    `/categories/${encodeURIComponent(arCat)}/${encodeURIComponent(arService)}`,
+  );
+  return {
+    [HREFLANG.ar]: ar,
+    [HREFLANG.en]: buildCanonicalUrl(
+      "en",
+      `/categories/${encodeURIComponent(enCat)}/${encodeURIComponent(enService)}`,
+    ),
+    "x-default": ar,
+  };
 }
 
 /** Build hreflang alternates when each locale has its own slug segment. */
@@ -133,9 +205,10 @@ export function createMetadata(
         robots?: typeof INDEXABLE_ROBOTS | typeof NOINDEX_ROBOTS;
     },
 ) {
+    const selfCanonical = buildCanonicalUrl(locale, path);
     const canonical = options?.preferPathCanonical
-        ? buildCanonicalUrl(locale, path)
-        : seo?.[locale]?.canonical || buildCanonicalUrl(locale, path);
+        ? selfCanonical
+        : normalizeCanonicalOverride(seo?.[locale]?.canonical, selfCanonical);
     const title = seo?.[locale]?.title || defaults.title || "Home Healers";
     const description =
         seo?.[locale]?.description ||

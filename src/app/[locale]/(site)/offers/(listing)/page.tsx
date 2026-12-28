@@ -17,6 +17,7 @@ import {
 } from "@/lib/offers";
 import {
   createBreadcrumbSchema,
+  createCollectionPageSchema,
   renderJsonLd,
 } from "@/lib/seo/structured-data";
 import { slimCategoryCard, slimOfferCard } from "@/lib/public-payload";
@@ -108,6 +109,17 @@ export default async function OffersListingPage({
     <div className="page-shell bg-[linear-gradient(180deg,#eef4ff_0%,#f7fbff_280px,#ffffff_100%)]">
       {prev ? <link rel="prev" href={prev} /> : null}
       {next ? <link rel="next" href={next} /> : null}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: renderJsonLd(
+            createCollectionPageSchema({
+              name: t("title"),
+              url: buildCanonicalUrl(locale, OFFERS_WEBSITE_BASE_PATH),
+            }),
+          ),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: renderJsonLd(breadcrumbSchema) }}

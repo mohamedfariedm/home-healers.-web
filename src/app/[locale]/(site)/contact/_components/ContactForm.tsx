@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { useTranslation } from "@/lib/i18n/client";
 import { GTM_EVENTS, trackEvent } from "@/lib/gtm";
 import ClientAPI from "@/lib/api";
+import { formatWhatsAppNumber } from "@/lib/whatsapp";
 
 export default function ContactSection({ settings }: { settings?: any }) {
   const { t, i18n } = useTranslation("contactUs");
@@ -25,6 +26,7 @@ export default function ContactSection({ settings }: { settings?: any }) {
     phone: "",
     message: "",
   });
+  const [honeypot, setHoneypot] = useState("");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData(prev => ({
@@ -37,6 +39,10 @@ export default function ContactSection({ settings }: { settings?: any }) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (status === "sending") return;
+    if (honeypot.trim()) {
+      setStatus("success");
+      return;
+    }
     setStatus("sending");
     try {
       const res = await ClientAPI.getContactMessage(formData, i18n.language);
@@ -60,6 +66,16 @@ export default function ContactSection({ settings }: { settings?: any }) {
         </div>
 
         <form className="w-full max-w-[590px] space-y-6" onSubmit={handleSubmit}>
+          <input
+            type="text"
+            name="company"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="absolute -left-[9999px] h-px w-px overflow-hidden opacity-0"
+          />
           <div className="space-y-2">
             <label htmlFor="name" className="block text-start text-sm font-medium text-ink">{t("formSection.name")}</label>
             <input
@@ -159,7 +175,18 @@ export default function ContactSection({ settings }: { settings?: any }) {
       </div>
       <div className="flex flex-col items-start text-start gap-2">
         <span className="text-lg font-bold text-brand lg:text-heading-sm">{title}</span>
-        <span className="[overflow-wrap:anywhere] text-sm text-ink-soft lg:text-base">{description}</span>
+        {i === 2 && description ? (
+          <a
+            href={`tel:+${formatWhatsAppNumber(String(description))}`}
+            data-gtm-event="phone_click"
+            data-gtm-location="contact_page"
+            className="[overflow-wrap:anywhere] text-sm text-ink-soft no-underline lg:text-base"
+          >
+            {description}
+          </a>
+        ) : (
+          <span className="[overflow-wrap:anywhere] text-sm text-ink-soft lg:text-base">{description}</span>
+        )}
       </div>
     </div>
   </div>

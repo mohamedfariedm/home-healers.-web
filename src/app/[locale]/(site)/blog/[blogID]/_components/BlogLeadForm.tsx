@@ -52,6 +52,7 @@ export default function BlogLeadForm({ locale, blogTitle }: BlogLeadFormProps) {
     service: "",
     notes: "",
   });
+  const [honeypot, setHoneypot] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{
@@ -105,6 +106,10 @@ export default function BlogLeadForm({ locale, blogTitle }: BlogLeadFormProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (honeypot.trim()) {
+      setSubmitStatus({ type: "success", message: t("leadForm.success") });
+      return;
+    }
     if (!validate()) return;
 
     setIsSubmitting(true);
@@ -184,6 +189,16 @@ export default function BlogLeadForm({ locale, blogTitle }: BlogLeadFormProps) {
         <div className="p-5 sm:p-7">
 
           <form className="flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
+            <input
+              type="text"
+              name="company"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute -left-[9999px] h-px w-px overflow-hidden opacity-0"
+            />
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="blog-lead-name"

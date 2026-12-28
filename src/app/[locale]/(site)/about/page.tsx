@@ -6,8 +6,8 @@ import {
   DeferredDoctorsSection,
   DeferredPartnersSection,
 } from "@/components/AboutUs/DeferredAboutSections";
-import { createMetadata } from "@/lib/seo";
-import { createFaqPageSchema, renderJsonLd } from "@/lib/seo/structured-data";
+import { buildCanonicalUrl, createMetadata } from "@/lib/seo";
+import { createFaqPageSchema, createWebPageSchema, renderJsonLd } from "@/lib/seo/structured-data";
 import { formatFaqData } from "@/utils/faq-helpers";
 import {
   getAboutUs,
@@ -71,9 +71,17 @@ async function page({ params }: { params: Promise<{ locale: string }> }) {
   );
 
   const faqSchema = createFaqPageSchema(formatFaqData(faqsData?.data || [], locale));
+  const aboutSchema = createWebPageSchema("AboutPage", {
+    name: t("breadcrumb.title"),
+    url: buildCanonicalUrl(locale, "/about"),
+  });
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: renderJsonLd(aboutSchema) }}
+      />
       {faqSchema ? (
         <script
           type="application/ld+json"

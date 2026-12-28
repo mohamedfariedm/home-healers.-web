@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildCanonicalUrl, buildLanguageAlternates, buildLocalizedSlugAlternates, htmlLang } from "../src/lib/seo/index.ts";
+import { buildCanonicalUrl, buildExactSlugAlternates, buildLanguageAlternates, buildLocalizedSlugAlternates, htmlLang, normalizeCanonicalOverride } from "../src/lib/seo/index.ts";
 import { toIso8601Date } from "../src/lib/seo/dates.ts";
 import { isValidSocialImageUrl, resolveSocialImage } from "../src/lib/seo/social-image.ts";
 import {
@@ -18,10 +18,12 @@ import {
 import { parseRevalidateInput, isAllowedRevalidatePath } from "../src/lib/seo/revalidate.ts";
 import { canOptimizeImageSrc, isDataImageUrl } from "../src/lib/safe-image.ts";
 import { unwrapDetail } from "../src/lib/slugs.ts";
-import { createArticleSchema, createFaqPageSchema, renderJsonLd } from "../src/lib/seo/structured-data.ts";
+import { createArticleSchema, createCollectionPageSchema, createFaqPageSchema, createWebPageSchema, renderJsonLd } from "../src/lib/seo/structured-data.ts";
 import { blogSlugFromPath, clearBlogRedirectCache, resolveBlogRedirectDestination } from "../src/lib/seo/blog-redirect-lookup.ts";
 import { secretsMatch } from "../src/lib/timing-safe-secret.ts";
 import { decodeHeaderPath, encodeHeaderPath } from "../src/lib/seo/header-path.ts";
+import { internalNotFoundPath } from "../src/lib/seo/missing-resource.ts";
+import { fillRelatedBlogs } from "../src/lib/public-payload.ts";
 
 test("encodes Arabic pathnames so they can be stored in HTTP headers", () => {
   const arabicPath = "/categories/general-nursing/باقات-التمريض";
@@ -48,11 +50,37 @@ test("emits ar-SA, en-SA, and x-default hreflang alternates", () => {
   assert.equal(htmlLang("en"), "en-SA");
 });
 
+test("omits hreflang when a translation slug is missing", () => {
+  assert.equal(buildExactSlugAlternates("/blog", { ar: "مقال" }), undefined);
+  const languages = buildExactSlugAlternates("/blog", { ar: "مقال", en: "article" });
+  assert.equal(languages?.["en-SA"], "https://home-healers.com/en/blog/article");
+});
+
+test("normalizes canonical overrides and rejects foreign hosts", () => {
+  assert.equal(
+    normalizeCanonicalOverride("https://home-healers.com/blog?utm_source=x&page=1", "https://home-healers.com/blog"),
+    "https://home-healers.com/blog",
+  );
+  assert.equal(
+    normalizeCanonicalOverride("https://evil.example/blog", "https://home-healers.com/blog"),
+    "https://home-healers.com/blog",
+  );
+});
+
 test("builds locale-specific blog hreflang URLs from CMS slugs", () => {
   const languages = buildLocalizedSlugAlternates("/blog", { ar: "مقال", en: "article" }, "fallback");
   assert.equal(languages["ar-SA"], "https://home-healers.com/blog/%D9%85%D9%82%D8%A7%D9%84");
   assert.equal(languages["en-SA"], "https://home-healers.com/en/blog/article");
   assert.equal(languages["x-default"], languages["ar-SA"]);
+});
+
+test("emits collection and page schema without invented fields", () => {
+  const collection = createCollectionPageSchema({ name: "Blog", url: "https://home-healers.com/blog" });
+  assert.equal(collection["@type"], "CollectionPage");
+  const contact = createWebPageSchema("ContactPage", { name: "Contact", url: "https://home-healers.com/contact" });
+  assert.equal(contact["@type"], "ContactPage");
+  const article = createArticleSchema({ headline: "Title", url: "https://home-healers.com/blog/a" });
+  assert.equal(article.isPartOf["@type"], "WebSite");
 });
 
 test("converts CMS dates to ISO 8601 and rejects invalid values", () => {
@@ -213,4 +241,24 @@ test("fails open and drops redirect loops when the CMS lookup is unsafe", async 
     globalThis.fetch = originalFetch;
     clearBlogRedirectCache();
   }
+});
+
+test("renders confirmed missing pages through the internal 404 route", () => {
+  assert.equal(internalNotFoundPath("ar"), "/hh-not-found");
+  assert.equal(internalNotFoundPath("en"), "/en/hh-not-found");
+});
+
+test("fills related articles from the same category when editor picks are short", () => {
+  const current = { id: 1, category_id: 9, slug: { ar: "current", en: "current-en" } };
+  const related = [{ id: 2, slug: { ar: "picked", en: "picked-en" }, category_id: 9 }];
+  const catalog = [
+    current,
+    related[0],
+    { id: 3, slug: { ar: "same-a", en: "same-a-en" }, category_id: 9, date: "2020-01-01" },
+    { id: 4, slug: { ar: "same-b", en: "same-b-en" }, category_id: 9, date: "2020-01-01" },
+    { id: 5, slug: { ar: "other", en: "other-en" }, category_id: 8, date: "2020-01-01" },
+  ];
+  const filled = fillRelatedBlogs(current, related, catalog, "ar");
+  assert.equal(filled.length, 3);
+  assert.deepEqual(filled.map((item) => item.id), [2, 3, 4]);
 });
