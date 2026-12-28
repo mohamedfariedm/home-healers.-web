@@ -5,16 +5,26 @@
       {
         "appID": "PPD9X797M6.com.home.healers.app",
         "paths": [
-          "/doctor",
-          "/doctor/*",
-          "/service",
-          "/service/*",
-          "/reservation",
-          "/reservation/*",
-          "/offers",
-          "/offers/*",
-          "/home",
-          "/home/*"
+          "/app/doctor",
+          "/app/doctor/*",
+          "/app/service",
+          "/app/service/*",
+          "/app/reservation",
+          "/app/reservation/*",
+          "/app/offers",
+          "/app/offers/*",
+          "/app/home",
+          "/app/home/*",
+          "/en/app/doctor",
+          "/en/app/doctor/*",
+          "/en/app/service",
+          "/en/app/service/*",
+          "/en/app/reservation",
+          "/en/app/reservation/*",
+          "/en/app/offers",
+          "/en/app/offers/*",
+          "/en/app/home",
+          "/en/app/home/*"
         ]
       }
     ]

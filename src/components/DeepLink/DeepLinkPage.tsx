@@ -1,17 +1,14 @@
 import DeepLinkLanding from "@/components/DeepLink/DeepLinkLanding";
 import { getSettings } from "@/lib/cached-api";
 import {
+  APP_DEEP_LINK_PREFIX,
   buildDeepLinkPath,
-  buildWebsiteRedirectPath,
   DEFAULT_APP_STORE_URL,
   DEFAULT_PLAY_STORE_URL,
   DEEP_LINK_COPY,
-  getMobilePlatform,
   type DeepLinkRoute,
 } from "@/lib/deep-link";
 import { createNoIndexMetadata } from "@/lib/seo";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_WEBSITE_URL || "https://home-healers.com";
@@ -47,7 +44,7 @@ export async function generateDeepLinkMetadata(
 ) {
   const copy = DEEP_LINK_COPY[route][locale === "en" ? "en" : "ar"];
 
-  return createNoIndexMetadata(locale, `/${route}`, {
+  return createNoIndexMetadata(locale, `/${APP_DEEP_LINK_PREFIX}/${route}`, {
     title: copy.title,
     description: copy.description,
   });
@@ -61,12 +58,6 @@ export default async function DeepLinkPage({
   const { locale, segments } = await params;
   const resolvedSearchParams = await searchParams;
   const queryId = getQueryId(route, resolvedSearchParams);
-
-  const headersList = await headers();
-  const userAgent = headersList.get("user-agent") || "";
-  if (getMobilePlatform(userAgent) === "desktop") {
-    redirect(buildWebsiteRedirectPath(locale, route, segments));
-  }
 
   const settings = await getSettings(locale);
   const settingsData = settings?.data?.[0]?.setting;

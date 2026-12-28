@@ -13,6 +13,9 @@ export const DEEP_LINK_ROUTE_NAMES: DeepLinkRoute[] = [
   "home",
 ];
 
+/** Mobile-only prefix. Unprefixed paths stay on the website. */
+export const APP_DEEP_LINK_PREFIX = "app";
+
 export const APP_SCHEME = "homehealers";
 export const DEFAULT_PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.home.healers.app";
@@ -37,14 +40,14 @@ export function buildDeepLinkPath(
   const id = queryId || pathId;
 
   if (id && queryKey) {
-    return `/${route}?${queryKey}=${encodeURIComponent(id)}`;
+    return `/${APP_DEEP_LINK_PREFIX}/${route}?${queryKey}=${encodeURIComponent(id)}`;
   }
 
   if (id && route === "offers") {
-    return `/${route}/${encodeURIComponent(id)}`;
+    return `/${APP_DEEP_LINK_PREFIX}/${route}/${encodeURIComponent(id)}`;
   }
 
-  return `/${route}`;
+  return `/${APP_DEEP_LINK_PREFIX}/${route}`;
 }
 
 export function extractLocaleFromPathname(pathname: string): string {
@@ -52,53 +55,110 @@ export function extractLocaleFromPathname(pathname: string): string {
   return "ar";
 }
 
-export function parseDeepLinkRequest(
+function stripLocalePrefix(pathname: string): string {
+  return pathname.replace(/^\/(en|ar)(?=\/|$)/, "") || pathname;
+}
+
+function matchRoutePath(
   pathname: string,
-  searchParams: URLSearchParams,
-): { locale: string; route: DeepLinkRoute; id?: string } | null {
-  const locale = extractLocaleFromPathname(pathname);
-  const normalized = pathname.replace(/^\/(en|ar)(?=\/|$)/, "") || pathname;
+  prefix: string,
+): { route: DeepLinkRoute; rest: string } | null {
+  const normalized = stripLocalePrefix(pathname);
+  const base = prefix ? `/${prefix}` : "";
 
   for (const route of DEEP_LINK_ROUTE_NAMES) {
-    if (normalized === `/${route}` || normalized.startsWith(`/${route}/`)) {
-      const queryKey = ROUTE_QUERY_KEYS[route];
-      let id: string | undefined;
-
-      if (queryKey) {
-        id = searchParams.get(queryKey) ?? undefined;
-      }
-
-      if (!id && normalized.startsWith(`/${route}/`)) {
-        id = normalized.slice(`/${route}/`.length).split("/")[0] || undefined;
-      }
-
-      return { locale, route, id };
+    const routePath = `${base}/${route}`;
+    if (normalized === routePath || normalized.startsWith(`${routePath}/`)) {
+      return {
+        route,
+        rest: normalized.slice(routePath.length).replace(/^\//, ""),
+      };
     }
   }
 
   return null;
 }
 
-/** Desktop deep links go to the homepage. Offers stay on /offers (the website page). */
-export function buildWebsiteRedirectPath(
-  locale: string,
-  route?: DeepLinkRoute,
-  segments?: string[],
-): string {
-  if (route === "offers") {
-    const slug = segments?.[0];
-    const base = locale === "en" ? "/en" : "";
-    if (slug) {
-      return `${base}/offers/${encodeURIComponent(slug)}`;
-    }
-    return `${base}/offers` || "/";
+export function parseDeepLinkRequest(
+  pathname: string,
+  searchParams: URLSearchParams,
+): { locale: string; route: DeepLinkRoute; id?: string } | null {
+  const locale = extractLocaleFromPathname(pathname);
+  const matched = matchRoutePath(pathname, APP_DEEP_LINK_PREFIX);
+  if (!matched) return null;
+
+  const queryKey = ROUTE_QUERY_KEYS[matched.route];
+  let id: string | undefined;
+
+  if (queryKey) {
+    id = searchParams.get(queryKey) ?? undefined;
   }
-  return locale === "en" ? "/en" : "/";
+
+  if (!id && matched.rest) {
+    id = matched.rest.split("/")[0] || undefined;
+  }
+
+  return { locale, route: matched.route, id };
 }
 
-export function isOffersWebsitePath(pathname: string): boolean {
-  const normalized = pathname.replace(/^\/(en|ar)(?=\/|$)/, "") || pathname;
-  return normalized === "/offers" || normalized.startsWith("/offers/");
+export function parseLegacyWebRequest(
+  pathname: string,
+  searchParams: URLSearchParams,
+): { locale: string; route: DeepLinkRoute; id?: string } | null {
+  const locale = extractLocaleFromPathname(pathname);
+  const matched = matchRoutePath(pathname, "");
+  if (!matched || matched.route === "offers") return null;
+
+  const queryKey = ROUTE_QUERY_KEYS[matched.route];
+  let id: string | undefined;
+
+  if (queryKey) {
+    id = searchParams.get(queryKey) ?? undefined;
+  }
+
+  if (!id && matched.rest) {
+    id = matched.rest.split("/")[0] || undefined;
+  }
+
+  return { locale, route: matched.route, id };
+}
+
+function localeBase(locale: string): string {
+  return locale === "en" ? "/en" : "";
+}
+
+/** Unprefixed legacy paths stay on the website. Offers already have a web page. */
+export function buildLegacyWebsitePath(
+  locale: string,
+  route: DeepLinkRoute,
+  id?: string,
+): string {
+  const base = localeBase(locale);
+
+  if (route === "home") {
+    return base || "/";
+  }
+
+  if (route === "offers") {
+    if (id) return `${base}/offers/${encodeURIComponent(id)}`;
+    return `${base}/offers` || "/offers";
+  }
+
+  if (route === "service") {
+    const booking = `${base}/booking` || "/booking";
+    return id ? `${booking}?categoryId=${encodeURIComponent(id)}` : booking;
+  }
+
+  if (route === "doctor") {
+    const booking = `${base}/booking` || "/booking";
+    return id ? `${booking}?doctorId=${encodeURIComponent(id)}` : booking;
+  }
+
+  if (route === "reservation" && id) {
+    return `${base}/invoice/${encodeURIComponent(id)}`;
+  }
+
+  return base || "/";
 }
 
 const LOOPBACK_HOST = /^(localhost|127\.0\.0\.1)(:\d+)?$/i;
@@ -152,14 +212,17 @@ export function isFacebookOrInstagram(userAgent: string): boolean {
   return /FBAN|FBAV|FB_IAB|Instagram/i.test(userAgent);
 }
 
-/** Android App Link intent. Pass fallbackUrl on mobile for auto Play Store redirect. */
+/**
+ * Android App Link intent. Fallback should be the custom scheme so an
+ * installed app still opens when App Links fail; store comes after timeout.
+ */
 export function buildAndroidAppLinkIntentUrl(
   targetUrl: string,
   fallbackUrl?: string,
   packageName = "com.home.healers.app",
 ): string {
   const url = new URL(targetUrl);
-  const intentPath = `${url.host}${url.pathname}${url.search}`;
+  const intentPath = `${url.host}${url.pathname}${url.search}${url.hash}`;
   const fallback = fallbackUrl
     ? `;S.browser_fallback_url=${encodeURIComponent(fallbackUrl)}`
     : "";

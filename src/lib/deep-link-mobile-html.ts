@@ -3,7 +3,7 @@ const PLAY_STORE =
 const APP_STORE =
   "https://apps.apple.com/us/app/home-healers/id6756982513";
 
-import { DEEP_LINK_ROUTE_NAMES } from "./deep-link";
+import { APP_DEEP_LINK_PREFIX, DEEP_LINK_ROUTE_NAMES } from "./deep-link";
 
 export { DEEP_LINK_ROUTE_NAMES };
 
@@ -11,7 +11,8 @@ export function matchDeepLinkPath(pathname: string): string | null {
   const normalized = pathname.replace(/^\/(en|ar)(?=\/|$)/, "") || pathname;
 
   for (const route of DEEP_LINK_ROUTE_NAMES) {
-    if (normalized === `/${route}` || normalized.startsWith(`/${route}/`)) {
+    const routePath = `/${APP_DEEP_LINK_PREFIX}/${route}`;
+    if (normalized === routePath || normalized.startsWith(`${routePath}/`)) {
       return normalized;
     }
   }
@@ -69,26 +70,35 @@ export function buildMobileDeepLinkRedirectHtml({
         return "homehealers://open?target_url=" + encodeURIComponent(url);
       }
 
-      function androidIntent(url, fallback) {
+      function androidIntent(url) {
         var u = new URL(url);
-        var path = u.host + u.pathname + u.search;
-        return "intent://" + path + "#Intent;scheme=https;package=com.home.healers.app;S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end";
+        var path = u.host + u.pathname + u.search + u.hash;
+        return "intent://" + path + "#Intent;scheme=https;package=com.home.healers.app;S.browser_fallback_url=" + encodeURIComponent(appOpenUrl(url)) + ";end";
       }
+
+      var cancelled = false;
+      function cancelFallback() {
+        cancelled = true;
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) cancelFallback();
+      });
+      window.addEventListener("pagehide", cancelFallback);
 
       function scheduleStoreFallback() {
         setTimeout(function () {
-          if (!document.hidden) {
+          if (!cancelled && !document.hidden) {
             location.replace(storeUrl);
           }
         }, 2500);
       }
 
-      if (isAndroid && !isFacebookOrInstagram) {
-        location.replace(androidIntent(targetUrl, storeUrl));
-        return;
-      }
+      try {
+        // Android: intent first (Chrome + in-app browsers). iOS: custom scheme.
+        // Custom scheme is the intent fallback so Play Store is not opened immediately.
+        location.replace(isAndroid ? androidIntent(targetUrl) : appOpenUrl(targetUrl));
+      } catch (e) {}
 
-      location.replace(appOpenUrl(targetUrl));
       scheduleStoreFallback();
     })();
   </script>

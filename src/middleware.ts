@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { buildWebsiteRedirectPath, getPublicOrigin, isOffersWebsitePath, parseDeepLinkRequest } from "./lib/deep-link";
+import { buildLegacyWebsitePath, getPublicOrigin, parseLegacyWebRequest } from "./lib/deep-link";
 import { buildMobileDeepLinkRedirectHtml, isMobileUserAgent, matchDeepLinkPath } from "./lib/deep-link-mobile-html";
 import { goneHtml, isGonePath } from "./lib/routing";
 
@@ -13,7 +13,7 @@ export function middleware(request: NextRequest) {
   const origin = getPublicOrigin(request);
 
   const deepLinkPath = matchDeepLinkPath(pathname);
-  if (deepLinkPath && !isOffersWebsitePath(pathname)) {
+  if (deepLinkPath) {
     if (isMobileUserAgent(ua)) {
       const appUrl = new URL(request.url);
       appUrl.searchParams.delete("web");
@@ -26,10 +26,13 @@ export function middleware(request: NextRequest) {
         { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache, no-store, must-revalidate" } },
       );
     }
-    const parsed = parseDeepLinkRequest(pathname, request.nextUrl.searchParams);
-    if (parsed) {
-      return NextResponse.redirect(new URL(buildWebsiteRedirectPath(parsed.locale, parsed.route, parsed.id ? [parsed.id] : undefined), origin));
-    }
+  }
+
+  const legacy = parseLegacyWebRequest(pathname, request.nextUrl.searchParams);
+  if (legacy) {
+    return NextResponse.redirect(
+      new URL(buildLegacyWebsitePath(legacy.locale, legacy.route, legacy.id), origin),
+    );
   }
 
   const gone = isGonePath(pathname);

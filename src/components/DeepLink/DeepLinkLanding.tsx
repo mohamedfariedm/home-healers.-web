@@ -6,7 +6,6 @@ import {
   buildAndroidAppLinkIntentUrl,
   buildAppOpenUrl,
   getMobilePlatform,
-  isFacebookOrInstagram,
   STORE_FALLBACK_MS,
   type DeepLinkRoute,
   DEEP_LINK_COPY,
@@ -63,23 +62,17 @@ export default function DeepLinkLanding({
 
     setIsDesktop(false);
     const storeUrl = platform === "android" ? androidUrl : iosUrl;
+    const schemeUrl = buildAppOpenUrl(targetUrl);
 
-    // Facebook / Instagram: custom scheme, then store if app did not open
-    if (isFacebookOrInstagram(ua)) {
-      window.location.replace(buildAppOpenUrl(targetUrl));
+    // Android (Chrome + Facebook/Instagram): intent first, custom scheme fallback.
+    // Store only after timeout so an installed app is not skipped.
+    if (platform === "android") {
+      window.location.replace(buildAndroidAppLinkIntentUrl(targetUrl, schemeUrl));
       return scheduleStoreFallback(storeUrl);
     }
 
-    // Android: App Link intent — opens app or Play Store automatically
-    if (platform === "android") {
-      window.location.replace(
-        buildAndroidAppLinkIntentUrl(targetUrl, storeUrl),
-      );
-      return;
-    }
-
-    // iOS: custom scheme, then App Store if app did not open
-    window.location.replace(buildAppOpenUrl(targetUrl));
+    // iOS / in-app browsers: custom scheme, then App Store if app did not open
+    window.location.replace(schemeUrl);
     return scheduleStoreFallback(storeUrl);
   }, [targetUrl, androidUrl, iosUrl]);
 
