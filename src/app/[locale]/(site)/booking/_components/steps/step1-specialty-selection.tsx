@@ -17,7 +17,15 @@ const LocationPickerModal = dynamic(
 );
 import { getPackageCategoryList } from "@/lib/package-categories";
 import { localizedName } from "@/lib/offers";
-import { persistReservationId } from "@/lib/checkout-storage";
+import { persistBookingAccess } from "@/lib/checkout-storage";
+import {
+  defaultIdentityType,
+  extractGuestIdentityError,
+  guestIdentityPayload,
+  identityValidationMessage,
+  validateIdentity,
+} from "@/lib/booking-identity";
+import IdentityFields from "@/components/booking/IdentityFields";
 import { GTM_EVENTS, trackEvent } from "@/lib/gtm";
 import {
   quickBookingPayPath,
@@ -59,6 +67,7 @@ export default function Step1SpecialtySelection({
   >([]);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [identityError, setIdentityError] = useState<string | null>(null);
 
   const initialQuickForm = {
     pain_location: "",
@@ -79,6 +88,7 @@ export default function Step1SpecialtySelection({
       date_of_birth: "",
       gender: "male",
       national_id: "",
+      identity_type: "national_id",
       blood_group: "",
       languages_spoken: "ar",
     },
@@ -325,6 +335,7 @@ export default function Step1SpecialtySelection({
         ...p.guest_info,
         nationality: selected?.name ?? "",
         nationality_id: selected?.id,
+        identity_type: defaultIdentityType(selected?.id, selected?.name),
       },
     }));
   };
@@ -345,6 +356,20 @@ export default function Step1SpecialtySelection({
       toast.error(t("step1.city") + " / " + t("step1.country"));
       return;
     }
+
+    const identityCode = validateIdentity({
+      nationalityId: quickForm.guest_info.nationality_id,
+      nationalityName: quickForm.guest_info.nationality,
+      identityType: quickForm.guest_info.identity_type,
+      nationalId: quickForm.guest_info.national_id,
+    });
+    if (identityCode) {
+      const message = identityValidationMessage(identityCode, t);
+      setIdentityError(message);
+      toast.error(message);
+      return;
+    }
+    setIdentityError(null);
 
     setIsSubmitting(true);
 
@@ -373,7 +398,12 @@ export default function Step1SpecialtySelection({
             : {}),
           date_of_birth: quickForm.guest_info.date_of_birth,
           gender: quickForm.guest_info.gender,
-          national_id: quickForm.guest_info.national_id,
+          ...guestIdentityPayload({
+            nationalityId,
+            nationalityName: quickForm.guest_info.nationality,
+            identityType: quickForm.guest_info.identity_type,
+            nationalId: quickForm.guest_info.national_id,
+          }),
           blood_group: quickForm.guest_info.blood_group,
           languages_spoken: quickForm.guest_info.languages_spoken,
         },
@@ -383,6 +413,12 @@ export default function Step1SpecialtySelection({
         address_link: quickForm.address_link,
       };
       const res = await ClientAPI.createQueiqReservation(payload, locale);
+      const fieldError = extractGuestIdentityError(res);
+      if (fieldError) {
+        setIdentityError(fieldError);
+        toast.error(fieldError);
+        return;
+      }
       const created = Array.isArray(res?.data) ? res.data[0] : res?.data;
 
       if (res?.status === false || !created?.id) {
@@ -406,7 +442,7 @@ export default function Step1SpecialtySelection({
       setQuickForm(initialQuickForm);
       resetLocationCascade();
 
-      persistReservationId(created.id);
+      persistBookingAccess(created);
       saveQuickBookingCheckout({
         reservationId: created.id,
         created,
@@ -422,6 +458,7 @@ export default function Step1SpecialtySelection({
           date_of_birth: quickForm.guest_info.date_of_birth,
           gender: quickForm.guest_info.gender as "male" | "female",
           national_id: quickForm.guest_info.national_id,
+          identity_type: quickForm.guest_info.identity_type,
           blood_group: quickForm.guest_info.blood_group,
         },
         location: {
@@ -979,25 +1016,46 @@ export default function Step1SpecialtySelection({
                     </select>
                   </div>
 
-                  {/* National ID */}
-                  <div>
-                    <label className="block text-sm font-semibold text-ink-soft mb-1.5">
-                      {t("step1.nationalId")}
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="الهوية / الإقامة"
-                      value={quickForm.guest_info.national_id}
-                      onChange={(e) =>
+                  <div className="sm:col-span-2">
+                    <IdentityFields
+                      nationalityId={quickForm.guest_info.nationality_id}
+                      nationalityName={quickForm.guest_info.nationality}
+                      identityType={quickForm.guest_info.identity_type}
+                      nationalId={quickForm.guest_info.national_id}
+                      onIdentityTypeChange={(type) => {
+                        setIdentityError(null);
                         setQuickForm((p) => ({
                           ...p,
                           guest_info: {
                             ...p.guest_info,
-                            national_id: e.target.value,
+                            identity_type: type,
                           },
-                        }))
-                      }
-                      className="w-full h-11 sm:h-12 px-4 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky/40 focus:border-sky placeholder:text-ink-subtle transition-all"
+                        }));
+                      }}
+                      onNationalIdChange={(value) => {
+                        setIdentityError(null);
+                        setQuickForm((p) => ({
+                          ...p,
+                          guest_info: {
+                            ...p.guest_info,
+                            national_id: value,
+                          },
+                        }));
+                      }}
+                      error={identityError}
+                      labels={{
+                        type: t("identity.type"),
+                        number: t("identity.number"),
+                        numberPlaceholder: t("identity.numberPlaceholder"),
+                        types: {
+                          national_id: t("identity.types.national_id"),
+                          iqama: t("identity.types.iqama"),
+                          gcc_id: t("identity.types.gcc_id"),
+                          passport: t("identity.types.passport"),
+                        },
+                      }}
+                      inputClassName="w-full h-11 sm:h-12 px-4 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky/40 focus:border-sky placeholder:text-ink-subtle transition-all"
+                      selectClassName="w-full h-11 sm:h-12 px-4 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky/40 focus:border-sky bg-white transition-all appearance-none cursor-pointer"
                     />
                   </div>
 

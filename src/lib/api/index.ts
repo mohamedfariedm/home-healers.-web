@@ -1,5 +1,6 @@
 import { fetchData } from "./core";
 import { compactQuery, one, safeDecodeUriSlug } from "./helpers";
+import { getPersistedBookingToken } from "@/lib/checkout-storage";
 
 export { ClientApiError, isClientApiError } from "./client-api-error";
 export { one, safeDecodeUriSlug, compactQuery } from "./helpers";
@@ -8,6 +9,10 @@ type Q = Record<string, unknown>;
 const enc = encodeURIComponent;
 const payLocale = (l: string) => (l.toLowerCase().startsWith("en") ? "en" : "ar");
 const strict = { throwOnError: true, noCache: true } as const;
+const bookingTokenParams = (id: number | string) => {
+  const token = getPersistedBookingToken(id);
+  return token ? { booking_token: token } : undefined;
+};
 
 /** 1:1 with the legacy ClientAPI surface (same endpoints, payloads, headers). */
 const ClientAPI = {
@@ -66,8 +71,16 @@ const ClientAPI = {
     fetchData("client/reservations/apply-coupon", l, { method: "POST", body: payload, authToken, throwOnError: true }),
   removeCouponFromReservation: (payload: { reservationId: number; coupon_id: string }, l: string, authToken?: string) =>
     fetchData("client/reservations/remove-coupon", l, { method: "POST", body: payload, authToken, throwOnError: true }),
-  getReservation: (id: number | string, l: string) => fetchData(`client/reservations/${id}`, l, { noCache: true }),
-  getInvoices: (id: string | number, l: string) => fetchData(`client/invoice/${id}`, l, { noCache: true }),
+  getReservation: (id: number | string, l: string) =>
+    fetchData(`client/reservations/${id}`, l, {
+      noCache: true,
+      params: bookingTokenParams(id),
+    }),
+  getInvoices: (id: string | number, l: string) =>
+    fetchData(`client/invoice/${id}`, l, {
+      noCache: true,
+      params: bookingTokenParams(id),
+    }),
   submitReservationReview: (
     id: number | string,
     payload: { doctor_rate: number; doctor_comment: string; reservation_rate: number; reservation_comment: string },
@@ -75,7 +88,12 @@ const ClientAPI = {
   ) => fetchData(`client/reservations/review/${id}`, l, { method: "POST", body: payload }),
 
   // ---- Payments ----
-  getPaymentSummary: (id: number, l: string, authToken?: string) => fetchData(`client/payment/summary/${id}`, l, { authToken, noCache: true }),
+  getPaymentSummary: (id: number, l: string, authToken?: string) =>
+    fetchData(`client/payment/summary/${id}`, l, {
+      authToken,
+      noCache: true,
+      params: bookingTokenParams(id),
+    }),
   payReservationWithWallet: (id: number, l: string) => fetchData("client/payment/wallet/pay", l, { method: "POST", body: { reservation_id: id }, throwOnError: true }),
   payReservationWithCash: (id: number, l: string) => fetchData("client/payment/cash/pay", l, { method: "POST", body: { reservation_id: id }, throwOnError: true }),
   payReservationWithTelr: (id: number, l: string) => fetchData("client/payment/telr/pay", l, { method: "POST", body: { reservation_id: id, method: "web" }, throwOnError: true }),

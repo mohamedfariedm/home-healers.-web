@@ -61,7 +61,7 @@ export default function OurStory({
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-sky-50">
                 <img
                   src={imageOf(featuredArticle)}
-                  alt=""
+                  alt={getNewsTitle(featuredArticle, locale)}
                   className="h-full w-full object-contain transition-transform duration-700 ease-out-expo group-hover:scale-105"
                 />
               </div>
@@ -96,7 +96,7 @@ export default function OurStory({
                   <div className="relative aspect-[4/3] w-24 shrink-0 self-center overflow-hidden rounded-2xl bg-sky-50 sm:w-28">
                     <img
                       src={imageOf(article)}
-                      alt=""
+                      alt={getNewsTitle(article, locale)}
                       className="h-full w-full object-contain transition-transform duration-700 ease-out-expo group-hover:scale-110"
                     />
                   </div>

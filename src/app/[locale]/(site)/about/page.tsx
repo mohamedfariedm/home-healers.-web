@@ -1,10 +1,9 @@
 import { getTranslations as initTranslations } from "@/lib/i18n";
 import AboutAppTwoColumns from "@/components/home/AboutAppTwoColumns";
 import Bannar from "@/components/home/Bannar";
-import { FeaturesSection, HeroBanner } from "@/components/AboutUs";
+import { FaqSection, FeaturesSection, HeroBanner } from "@/components/AboutUs";
 import {
   DeferredDoctorsSection,
-  DeferredFaqSection,
   DeferredPartnersSection,
 } from "@/components/AboutUs/DeferredAboutSections";
 import { createMetadata } from "@/lib/seo";
@@ -112,7 +111,7 @@ async function page({ params }: { params: Promise<{ locale: string }> }) {
           data={slimHomeSection(doctorsSection, 2)}
           locale={locale}
         />
-        <DeferredFaqSection
+        <FaqSection
           faqsData={faqsData?.data}
           data={slimHomeSection(faqSection, 2)}
           locale={locale}

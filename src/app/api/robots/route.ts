@@ -1,6 +1,6 @@
 const SITE_URL = process.env.NEXT_PUBLIC_WEBSITE_URL || "https://home-healers.com";
 
-const DISALLOW = ["/admin", "/api", "/invoice", "/success", "/failed", "/canceled", "/review", "/reservations/review", "/invite-doctor"];
+const DISALLOW = ["/admin", "/api", "/app", "/invoice", "/success", "/failed", "/canceled", "/review", "/reservations/review", "/invite-doctor"];
 
 const ROBOTS_TXT = `User-agent: *
 Allow: /

@@ -19,6 +19,7 @@ import {
 } from "@/lib/offers";
 import { getOfferSlug } from "@/lib/slugs";
 import { getOfferBySlug } from "@/lib/cached-api";
+import { resolveSocialImage } from "@/lib/seo/social-image";
 import type { OfferDetails } from "@/types/offers";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -35,8 +36,8 @@ export async function generateMetadata({
   const decodedSlug = safeDecodeUriSlug(slug);
   const res = await getOfferBySlug(locale, decodedSlug);
   const offer = one<OfferDetails>(res);
-  if (!offer || res?._httpStatus === 404) {
-    return { robots: { index: false, follow: false } };
+  if (!offer || res?._httpStatus === 404 || res?._httpStatus === 410) {
+    notFound();
   }
 
   const title = offer.meta_title || offer.name;
@@ -44,7 +45,9 @@ export async function generateMetadata({
   const offerSlug = getOfferSlug(offer, locale) || decodedSlug;
   const path = `${OFFERS_WEBSITE_BASE_PATH}/${encodeURIComponent(offerSlug)}`;
   const canonical =buildCanonicalUrl(locale, path);
-  const image = toAbsoluteUrl(offerOgImage(offer)) || DEFAULT_OFFER_OG_IMAGE;
+  const image = resolveSocialImage(
+    toAbsoluteUrl(offerOgImage(offer)) || DEFAULT_OFFER_OG_IMAGE,
+  );
 
   return {
     title,

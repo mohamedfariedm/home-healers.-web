@@ -12,6 +12,8 @@ type PageHeroProps = {
   description?: ReactNode;
   children?: ReactNode;
   className?: string;
+  /** Decorative banner. Disable when a later content image is the LCP candidate. */
+  priority?: boolean;
 };
 
 const HERO_BG = "/assets/images/shared/hero-banner/hero-bg-main.webp";
@@ -24,6 +26,7 @@ export function PageHero({
   description,
   children,
   className,
+  priority = true,
 }: PageHeroProps) {
   const Title = titleAs;
 
@@ -38,7 +41,8 @@ export function PageHero({
             alt=""
             width={1920}
             height={600}
-            fetchPriority="high"
+            fetchPriority={priority ? "high" : "low"}
+            loading={priority ? "eager" : "lazy"}
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover object-center"
           />

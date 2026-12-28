@@ -4,7 +4,7 @@ const RETIRED_ROOTS = new Set(["our-services", "backges", "services"]);
 const TOP_LEVEL = new Set([
   "about", "contact", "blog", "offers", "categories", "booking", "claim-offer", "privacy", "terms",
   "doctors-apply", "failed", "success", "canceled", "review", "reservations", "invoice", "invite-doctor",
-  "doctor", "home", "reservation", "service",
+  "doctor", "home", "reservation", "service", "app",
 ]);
 
 export function splitLocale(pathname: string): { locale: "ar" | "en"; path: string } {

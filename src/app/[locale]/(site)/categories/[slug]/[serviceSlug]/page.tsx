@@ -7,6 +7,7 @@ import {
   buildCategoryServiceAlternates,
   createMetadata,
 } from "@/lib/seo";
+import { resolveSocialImage } from "@/lib/seo/social-image";
 import {
   createBreadcrumbSchema,
   createServiceSchema,
@@ -116,8 +117,7 @@ export async function generateMetadata({
         : "") ||
       `Services in ${loaded.category.name}`;
 
-    const image =
-      loaded.service.image?.[0]?.original || "/assets/images/favicon.ico";
+    const image = resolveSocialImage(loaded.service.image?.[0]?.original);
 
     const baseMeta = createMetadata(
       null,

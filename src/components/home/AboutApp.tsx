@@ -88,7 +88,7 @@ function AboutApp({
                             toSecureMediaUrl(category.image?.[0]?.original) ||
                             "/assets/images/homehellers/Injury.svg"
                           }
-                          alt=""
+                          alt={category.name || ""}
                           width={40}
                           height={40}
                           sizes="40px"

@@ -3,6 +3,15 @@ import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import { toast } from "sonner";
 import { sortSaudiFirst } from "@/lib/saudi-nationality";
+import {
+  defaultIdentityType,
+  identityValidationMessage,
+  resolveIdentityType,
+  validateIdentity,
+  type IdentityType,
+} from "@/lib/booking-identity";
+import IdentityFields from "@/components/booking/IdentityFields";
+import { useTranslation } from "@/lib/i18n/client";
 import type { Patient } from "@/types/booking";
 
 interface AddPatientModalProps {
@@ -11,6 +20,7 @@ interface AddPatientModalProps {
   onSave: (patient: Patient, isEditing?: boolean) => void;
   patient: Patient | null;
   nationalityOptions?: { id: number; name: string }[];
+  identityError?: string | null;
 }
 
 export default function AddPatientModal({
@@ -19,13 +29,16 @@ export default function AddPatientModal({
   onSave,
   patient,
   nationalityOptions = [],
+  identityError = null,
 }: AddPatientModalProps) {
+  const { t } = useTranslation("booking");
   const [formData, setFormData] = useState<Omit<Patient, "id">>({
     name: "",
     relationship: "",
     nationality: "",
     nationality_id: undefined,
     idNumber: "",
+    identityType: "national_id",
     phone: "",
     email: "",
     gender: "male",
@@ -59,13 +72,22 @@ export default function AddPatientModal({
         relationship: patient.relationship,
         nationality: patient.nationality,
         nationality_id: patient.nationality_id,
-        idNumber: patient.idNumber,
+        idNumber: patient.idNumber || "",
+        identityType: resolveIdentityType(
+          patient.identityType,
+          patient.nationality_id,
+          patient.nationality,
+          patient.idNumber,
+        ),
         phone: patient.phone,
         email: patient.email,
         gender: patient.gender,
         birthDate: patient.birthDate,
         bloodType: patient.bloodType,
       });
+      setErrors(
+        identityError ? { idNumber: identityError } : {},
+      );
     } else {
       setFormData({
         name: "",
@@ -73,6 +95,7 @@ export default function AddPatientModal({
         nationality: "",
         nationality_id: undefined,
         idNumber: "",
+        identityType: "national_id",
         phone: "",
         email: "",
         gender: "male",
@@ -81,25 +104,32 @@ export default function AddPatientModal({
       });
       setErrors({});
     }
-  }, [patient, isOpen]);
+  }, [patient, isOpen, identityError]);
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
 
-    // Required fields only
-    if (!formData.name.trim()) newErrors.name = "الاسم مطلوب";
-    if (!formData.nationality) newErrors.nationality = "الجنسية مطلوبة";
-    if (!formData.phone.trim()) newErrors.phone = "رقم الهاتف مطلوب";
-    if (!formData.birthDate) newErrors.birthDate = "تاريخ الميلاد مطلوب";
+    if (!formData.name.trim()) newErrors.name = t("modals.addPatient.nameRequired");
+    if (!formData.nationality) newErrors.nationality = t("modals.addPatient.nationalityRequired");
+    if (!formData.phone.trim()) newErrors.phone = t("modals.addPatient.phoneRequired");
+    if (!formData.birthDate) newErrors.birthDate = t("modals.addPatient.birthDateRequired");
 
-    // Optional: Email format check (if provided)
-    if (formData.email && !/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = "البريد الإلكتروني غير صحيح";
+    const identityCode = validateIdentity({
+      nationalityId: formData.nationality_id,
+      nationalityName: formData.nationality,
+      identityType: formData.identityType,
+      nationalId: formData.idNumber,
+    });
+    if (identityCode) {
+      newErrors.idNumber = identityValidationMessage(identityCode, t);
     }
 
-    // Optional: Phone format check (if provided)
+    if (formData.email && !/\S+@\S+\.\S+/.test(formData.email)) {
+      newErrors.email = t("modals.addPatient.emailInvalid");
+    }
+
     if (formData.phone && !/^[0-9+\-\s()]+$/.test(formData.phone)) {
-      newErrors.phone = "رقم الهاتف غير صحيح";
+      newErrors.phone = t("modals.addPatient.phoneInvalid");
     }
 
     setErrors(newErrors);
@@ -113,6 +143,12 @@ export default function AddPatientModal({
       const newPatient: Patient = {
         id: patient?.id || Date.now(),
         ...formData,
+        identityType: resolveIdentityType(
+          formData.identityType,
+          formData.nationality_id,
+          formData.nationality,
+          formData.idNumber,
+        ),
       };
       onSave(newPatient, !!patient);
       if (!patient) {
@@ -122,6 +158,7 @@ export default function AddPatientModal({
           nationality: "",
           nationality_id: undefined,
           idNumber: "",
+          identityType: "national_id",
           phone: "",
           email: "",
           gender: "male",
@@ -130,7 +167,11 @@ export default function AddPatientModal({
         });
         setErrors({});
       }
-      toast.success(patient ? "تم تعديل المريض بنجاح" : "تم إضافة المريض بنجاح");
+      toast.success(
+        patient
+          ? t("modals.addPatient.patientUpdated")
+          : t("modals.addPatient.patientAdded"),
+      );
       onClose();
     }
   };
@@ -151,7 +192,9 @@ export default function AddPatientModal({
       <div className="relative w-full max-w-4xl max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-4xl bg-white shadow-lift animate-sheet-up sm:max-h-[90vh] sm:rounded-3xl sm:animate-none">
         <div className="sticky top-0 z-10 bg-white/95 backdrop-blur rounded-t-4xl sm:rounded-t-3xl border-b border-line-soft p-4 sm:p-6 flex justify-between items-center">
           <h2 className="text-heading-sm font-bold text-brand">
-            {patient ? "تعديل بيانات المريض" : "إضافة مريض جديد"}
+            {patient
+              ? t("modals.addPatient.editPatient")
+              : t("modals.addPatient.title")}
           </h2>
           <button
             onClick={onClose}
@@ -162,16 +205,15 @@ export default function AddPatientModal({
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-6">
-          {/* Full Name - REQUIRED */}
           <div>
             <label className="block text-sm font-medium mb-2 text-danger">
-              * الاسم الكامل
+              * {t("modals.addPatient.name")}
             </label>
             <input
               type="text"
               value={formData.name}
               onChange={(e) => handleInputChange("name", e.target.value)}
-              placeholder="أدخل الاسم الكامل"
+              placeholder={t("modals.addPatient.name")}
               className={`w-full p-3 border rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky ${
                 errors.name ? "border-danger" : "border-line"
               }`}
@@ -181,19 +223,17 @@ export default function AddPatientModal({
             )}
           </div>
 
-          {/* Relationship & Nationality */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* صلة القرابة - NOT REQUIRED */}
             <div>
               <label className="block text-sm font-medium mb-2">
-                صلة القرابة
+                {t("modals.addPatient.relationship")}
               </label>
               <select
                 value={formData.relationship}
                 onChange={(e) => handleInputChange("relationship", e.target.value)}
                 className="w-full p-3 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky"
               >
-                <option value="">اختر صلة القرابة (اختياري)</option>
+                <option value="">{t("modals.addPatient.relationship")}</option>
                 {relationships.map((rel) => (
                   <option key={rel} value={rel}>
                     {rel}
@@ -202,10 +242,9 @@ export default function AddPatientModal({
               </select>
             </div>
 
-            {/* الجنسية - REQUIRED */}
             <div>
               <label className="block text-sm font-medium mb-2 text-danger">
-                * الجنسية
+                * {t("modals.addPatient.nationality")}
               </label>
               <select
                 value={
@@ -222,6 +261,7 @@ export default function AddPatientModal({
                       ...prev,
                       nationality: selected.name,
                       nationality_id: selected.id,
+                      identityType: defaultIdentityType(selected.id, selected.name),
                     }));
                     if (errors.nationality) {
                       setErrors((prev) => ({ ...prev, nationality: "" }));
@@ -232,7 +272,7 @@ export default function AddPatientModal({
                   errors.nationality ? "border-danger" : "border-line"
                 }`}
               >
-                <option value="">اختر الجنسية</option>
+                <option value="">{t("modals.addPatient.nationality")}</option>
                 {nationalityChoices.map((nat) => (
                   <option key={nat.id} value={String(nat.id)}>
                     {nat.name}
@@ -245,32 +285,45 @@ export default function AddPatientModal({
             </div>
           </div>
 
-          {/* رقم الهوية - NOT REQUIRED */}
-          <div>
-            <label className="block text-sm font-medium mb-2">
-              رقم الهوية
-            </label>
-            <input
-              type="text"
-              value={formData.idNumber}
-              onChange={(e) => handleInputChange("idNumber", e.target.value)}
-              placeholder="أدخل رقم الهوية (اختياري)"
-              className="w-full p-3 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky"
-            />
-          </div>
+          <IdentityFields
+            nationalityId={formData.nationality_id}
+            nationalityName={formData.nationality}
+            identityType={formData.identityType}
+            nationalId={formData.idNumber}
+            onIdentityTypeChange={(type: IdentityType) => {
+              setFormData((prev) => ({ ...prev, identityType: type }));
+              if (errors.idNumber) {
+                setErrors((prev) => ({ ...prev, idNumber: "" }));
+              }
+            }}
+            onNationalIdChange={(value) => handleInputChange("idNumber", value)}
+            error={errors.idNumber || identityError}
+            labels={{
+              type: t("identity.type"),
+              number: t("identity.number"),
+              numberPlaceholder: t("identity.numberPlaceholder"),
+              types: {
+                national_id: t("identity.types.national_id"),
+                iqama: t("identity.types.iqama"),
+                gcc_id: t("identity.types.gcc_id"),
+                passport: t("identity.types.passport"),
+              },
+            }}
+            labelClassName="block text-sm font-medium mb-2 text-danger"
+            inputClassName="w-full p-3 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky"
+            selectClassName="w-full p-3 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky"
+          />
 
-          {/* Phone & Email */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* رقم الهاتف - REQUIRED */}
             <div>
               <label className="block text-sm font-medium mb-2 text-danger">
-                * رقم الهاتف
+                * {t("modals.addPatient.phone")}
               </label>
               <input
                 type="tel"
                 value={formData.phone}
                 onChange={(e) => handleInputChange("phone", e.target.value)}
-                placeholder="أدخل رقم الهاتف"
+                placeholder={t("modals.addPatient.phone")}
                 className={`w-full p-3 border rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky ${
                   errors.phone ? "border-danger" : "border-line"
                 }`}
@@ -280,16 +333,15 @@ export default function AddPatientModal({
               )}
             </div>
 
-            {/* البريد الإلكتروني - NOT REQUIRED */}
             <div>
               <label className="block text-sm font-medium mb-2">
-                البريد الإلكتروني
+                {t("modals.addPatient.email")}
               </label>
               <input
                 type="email"
                 value={formData.email}
                 onChange={(e) => handleInputChange("email", e.target.value)}
-                placeholder="أدخل البريد الإلكتروني (اختياري)"
+                placeholder={t("modals.addPatient.email")}
                 className={`w-full p-3 border rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky ${
                   errors.email ? "border-danger" : "border-line"
                 }`}
@@ -300,9 +352,8 @@ export default function AddPatientModal({
             </div>
           </div>
 
-          {/* Gender */}
           <div>
-            <label className="block text-sm font-medium mb-2">الجنس</label>
+            <label className="block text-sm font-medium mb-2">{t("modals.addPatient.gender")}</label>
             <div className="flex gap-4">
               <button
                 type="button"
@@ -313,7 +364,7 @@ export default function AddPatientModal({
                     : "border-line hover:border-sky"
                 }`}
               >
-                ذكر
+                {t("modals.addPatient.male")}
               </button>
               <button
                 type="button"
@@ -324,16 +375,15 @@ export default function AddPatientModal({
                     : "border-line hover:border-sky"
                 }`}
               >
-                أنثى
+                {t("modals.addPatient.female")}
               </button>
             </div>
           </div>
 
-          {/* Birth Date & Blood Type */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <label className="block text-sm font-medium mb-2 text-danger">
-                * تاريخ الميلاد
+                * {t("modals.addPatient.birthDate")}
               </label>
               <input
                 type="date"
@@ -350,14 +400,14 @@ export default function AddPatientModal({
 
             <div>
               <label className="block text-sm font-medium mb-2">
-                فصيلة الدم
+                {t("modals.addPatient.bloodType")}
               </label>
               <select
                 value={formData.bloodType}
                 onChange={(e) => handleInputChange("bloodType", e.target.value)}
                 className="w-full p-3 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky"
               >
-                <option value="">اختر فصيلة الدم (اختياري)</option>
+                <option value="">{t("modals.addPatient.bloodType")}</option>
                 {bloodTypes.map((type) => (
                   <option key={type} value={type}>
                     {type}
@@ -367,20 +417,19 @@ export default function AddPatientModal({
             </div>
           </div>
 
-          {/* Buttons */}
           <div className="flex gap-4 pt-6">
             <button
               type="button"
               onClick={onClose}
               className="flex-1 px-6 py-3 border border-line text-ink-soft rounded-xl hover:bg-surface-subtle"
             >
-              إلغاء
+              {t("modals.addPatient.cancel")}
             </button>
             <button
               type="submit"
               className="flex-1 px-6 py-3 bg-brand text-white rounded-xl hover:bg-brand-950"
             >
-              {patient ? "حفظ التعديلات" : "حفظ المريض"}
+              {t("modals.addPatient.save")}
             </button>
           </div>
         </form>

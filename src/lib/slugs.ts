@@ -179,8 +179,6 @@ export function blogHref(locale: string, blogSlug: string): string {
   return localePath(locale, `/blog/${encodeURIComponent(blogSlug)}`);
 }
 
-const UNSAFE_REDIRECT_PROTOCOL = /^(javascript|data|vbscript):/i;
-
 export type BlogRedirectUrl = {
   en: string | null;
   ar: string | null;
@@ -189,7 +187,8 @@ export type BlogRedirectUrl = {
 function normalizeRedirectTarget(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const target = raw.trim();
-  if (!target || UNSAFE_REDIRECT_PROTOCOL.test(target)) return null;
+  if (!target || /^(javascript|data|vbscript):/i.test(target)) return null;
+  if (target.startsWith("//")) return null;
   if (/^https?:\/\//i.test(target)) return target;
   if (target.startsWith("/")) return target;
   return null;

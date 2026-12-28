@@ -1,6 +1,7 @@
 const RESERVATION_ID_KEY = "reservationId";
 const TELR_ATTEMPT_ID_KEY = "telrAttemptId";
 const PENDING_PAYMENT_KEY = "pendingPayment";
+const BOOKING_TOKENS_KEY = "bookingTokens";
 
 export type PendingPaymentProvider = "telr" | "tamara";
 
@@ -25,6 +26,60 @@ export type PendingPaymentState = {
 export function persistReservationId(id: number): void {
   if (typeof window === "undefined") return;
   localStorage.setItem(RESERVATION_ID_KEY, String(id));
+}
+
+function readBookingTokens(): Record<string, string> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = localStorage.getItem(BOOKING_TOKENS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    if (!parsed || typeof parsed !== "object") return {};
+    return Object.fromEntries(
+      Object.entries(parsed).filter(
+        (entry): entry is [string, string] =>
+          typeof entry[1] === "string" && Boolean(entry[1].trim()),
+      ),
+    );
+  } catch {
+    return {};
+  }
+}
+
+export function persistBookingToken(
+  reservationId: number | string,
+  token: string,
+): void {
+  if (typeof window === "undefined") return;
+  const trimmed = token.trim();
+  if (!trimmed) return;
+  const next = { ...readBookingTokens(), [String(reservationId)]: trimmed };
+  localStorage.setItem(BOOKING_TOKENS_KEY, JSON.stringify(next));
+}
+
+export function getPersistedBookingToken(
+  reservationId: number | string,
+): string | null {
+  if (typeof window === "undefined") return null;
+  return readBookingTokens()[String(reservationId)] ?? null;
+}
+
+export function persistBookingAccess(reservation: unknown): void {
+  if (!reservation || typeof reservation !== "object") return;
+  const record = reservation as Record<string, unknown>;
+  const nested =
+    record.data && typeof record.data === "object"
+      ? Array.isArray(record.data)
+        ? record.data[0]
+        : record.data
+      : record;
+  if (!nested || typeof nested !== "object") return;
+  const created = nested as Record<string, unknown>;
+  const id = Number(created.id);
+  if (Number.isFinite(id) && id > 0) persistReservationId(id);
+  const token =
+    typeof created.booking_token === "string" ? created.booking_token.trim() : "";
+  if (Number.isFinite(id) && id > 0 && token) persistBookingToken(id, token);
 }
 
 export function getPersistedReservationId(): number | null {
@@ -128,4 +183,5 @@ export function clearCheckoutStorage(): void {
   localStorage.removeItem("bookingData");
   localStorage.removeItem(TELR_ATTEMPT_ID_KEY);
   localStorage.removeItem(PENDING_PAYMENT_KEY);
+  localStorage.removeItem(BOOKING_TOKENS_KEY);
 }

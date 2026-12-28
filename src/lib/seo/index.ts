@@ -1,3 +1,5 @@
+import { resolveSocialImage } from "@/lib/seo/social-image";
+
 const SITE_URL = process.env.NEXT_PUBLIC_WEBSITE_URL || "https://home-healers.com";
 
 /** Google hreflang language-REGION. Routing locales stay `ar` / `en`. */
@@ -177,7 +179,7 @@ export function createMetadata(
             alternateLocale: locale === "ar" ? ["en_SA"] : ["ar_SA"],
             images: [
                 {
-                    url: seo?.[locale]?.og_image || "/assets/images/favicon.ico",
+                    url: resolveSocialImage(seo?.[locale]?.og_image),
                     width: 1200,
                     height: 630,
                     alt: title,
@@ -189,7 +191,7 @@ export function createMetadata(
             card: "summary_large_image",
             title: seo?.[locale]?.twitter_title || title,
             description: seo?.[locale]?.twitter_description || description,
-            images: [seo?.[locale]?.twitter_image || "/assets/images/favicon.ico"],
+            images: [resolveSocialImage(seo?.[locale]?.twitter_image || seo?.[locale]?.og_image)],
         },
     };
 

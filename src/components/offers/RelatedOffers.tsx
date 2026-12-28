@@ -83,7 +83,7 @@ export default function RelatedOffers({
             {image ? (
               <Image
                 src={image}
-                alt=""
+                alt={offer.name}
                 fill
                 sizes="72px"
                 className="object-cover"

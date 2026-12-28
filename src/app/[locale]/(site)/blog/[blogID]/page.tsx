@@ -1,25 +1,32 @@
 import { getTranslations as initTranslations } from "@/lib/i18n";
 import BlogRelatedSection from "./_components/BlogSection";
 import BlogLeadForm from "./_components/BlogLeadForm";
-import BlogRedirect from "./_components/BlogRedirect";
 import { blogSlugMatchesLocale } from "@/lib/blog-slug-locale";
 import {
   buildCanonicalUrl,
   buildLocalizedSlugAlternates,
   createMetadata,
 } from "@/lib/seo";
-import { createArticleSchema, renderJsonLd } from "@/lib/seo/structured-data";
+import { toIso8601Date } from "@/lib/seo/dates";
+import { resolveBlogRedirectDestination } from "@/lib/seo/blog-redirect-lookup";
+import { resolveSocialImage } from "@/lib/seo/social-image";
+import {
+  createArticleSchema,
+  createBreadcrumbSchema,
+  renderJsonLd,
+} from "@/lib/seo/structured-data";
 import { getBlogs, getSettings, getSingleBlog } from "@/lib/cached-api";
 import { hydrateRelatedBlogs } from "@/lib/public-payload";
 import { getLocalizedImageUrl } from "@/lib/image-url";
+import { getBlogRedirectUrl, getNewsTitle, unwrapDetail } from "@/lib/slugs";
 import {
-  getBlogRedirectUrl,
-  getNewsTitle,
-  unwrapDetail,
-} from "@/lib/slugs";
+  isSamePath,
+  normalizeRedirectTarget,
+  toAbsoluteRedirectUrl,
+} from "@/lib/seo/redirects";
 import { PageHero } from "@/components/Shared/PageHero";
 import { localePath } from "@/lib/offers";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 
 
 async function loadBlog(locale: string, param: string) {
@@ -54,7 +61,9 @@ export async function generateMetadata({
   const settings = await getSettings(locale);
   const seo = settings?.data?.[0]?.setting?.seo?.["blogs"];
   const loaded = await loadBlog(locale, blogID);
-  const data = loaded?.data;
+  if (!loaded) notFound();
+
+  const data = loaded.data;
   const requestedSlug = decodeURIComponent(blogID);
   const path = `/blog/${encodeURIComponent(requestedSlug)}`;
   const canonical = buildCanonicalUrl(locale, path);
@@ -64,7 +73,9 @@ export async function generateMetadata({
     "Home Healers";
   const description = localizedMeta(data?.meta_description, locale);
 
-  const image = getLocalizedImageUrl(data?.image, locale) || undefined;
+  const image = resolveSocialImage(
+    getLocalizedImageUrl(data?.image, locale) || undefined,
+  );
   const baseMeta = createMetadata(
     seo,
     locale,
@@ -87,15 +98,13 @@ export async function generateMetadata({
       title,
       description: description || baseMeta.description,
       url: canonical,
-      images: image
-        ? [{ url: image, width: 800, height: 600, alt: title }]
-        : baseMeta.openGraph?.images,
+      images: [{ url: image, width: 800, height: 600, alt: title }],
     },
     twitter: {
       ...baseMeta.twitter,
       title,
       description: description || baseMeta.description,
-      images: image ? [image] : baseMeta.twitter?.images,
+      images: [image],
     },
   };
 }
@@ -116,31 +125,57 @@ async function page({
     notFound();
   }
 
-  const redirectTarget = getBlogRedirectUrl(loaded.data, locale);
   const blogSlug = loaded.requested;
+  const currentPath = localePath(locale, `/blog/${encodeURIComponent(blogSlug)}`);
+  const resolved = await resolveBlogRedirectDestination(locale, blogSlug, currentPath);
+  const fallbackRaw = normalizeRedirectTarget(getBlogRedirectUrl(loaded.data, locale));
+  const fallback = fallbackRaw ? toAbsoluteRedirectUrl(fallbackRaw) : null;
+  const redirectTarget =
+    resolved ||
+    (fallback && !isSamePath(fallback, currentPath) ? fallback : null);
+  if (redirectTarget) {
+    permanentRedirect(redirectTarget);
+  }
 
   const articleTitle = getNewsTitle(loaded.data, locale);
-  const articleImage = getLocalizedImageUrl(loaded.data?.image, locale) || undefined;
-  const publisher = loaded.data?.publisher as { name?: string } | undefined;
+  const articleImage = resolveSocialImage(
+    getLocalizedImageUrl(loaded.data?.image, locale) || undefined,
+  );
+  const publishedRaw =
+    localizedMeta(loaded.data?.date, locale) ||
+    localizedMeta(loaded.data?.created_at, locale);
+  const modifiedRaw =
+    localizedMeta(loaded.data?.updated_at, locale) || publishedRaw;
+  const datePublished = toIso8601Date(publishedRaw);
+  const dateModified = toIso8601Date(modifiedRaw) || datePublished;
+  const canonical = buildCanonicalUrl(
+    locale,
+    `/blog/${encodeURIComponent(blogSlug || decodeURIComponent(blogID))}`,
+  );
   const articleSchema = createArticleSchema({
     headline: articleTitle || "Home Healers",
     description: localizedMeta(loaded.data?.meta_description, locale),
     image: articleImage,
-    datePublished: localizedMeta(loaded.data?.date, locale) || localizedMeta(loaded.data?.created_at, locale),
-    dateModified: localizedMeta(loaded.data?.updated_at, locale) || localizedMeta(loaded.data?.date, locale),
-    authorName: publisher?.name || "Home Healers",
-    url: buildCanonicalUrl(
-      locale,
-      `/blog/${encodeURIComponent(blogSlug || decodeURIComponent(blogID))}`,
-    ),
+    datePublished,
+    dateModified,
+    url: canonical,
+    inLanguage: locale === "en" ? "en-SA" : "ar-SA",
   });
+  const breadcrumbSchema = createBreadcrumbSchema([
+    { name: t("hero.home", { ns: "blog" }), url: buildCanonicalUrl(locale, "/") },
+    { name: t("hero.breadcrumb", { ns: "blog" }), url: buildCanonicalUrl(locale, "/blog") },
+    { name: articleTitle || t("hero.breadcrumb", { ns: "blog" }), url: canonical },
+  ]);
 
   return (
     <div className="relative w-full bg-ice-gradient pb-24 sm:pb-12">
-      {redirectTarget ? <BlogRedirect to={redirectTarget} /> : null}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: renderJsonLd(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: renderJsonLd(breadcrumbSchema) }}
       />
       <PageHero
         titleAs="p"

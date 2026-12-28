@@ -1,15 +1,4 @@
-import DeepLinkPage, {
-  generateDeepLinkMetadata,
-} from "@/components/DeepLink/DeepLinkPage";
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  return generateDeepLinkMetadata("reservation", locale);
-}
+import LegacyWebRedirect from "@/components/DeepLink/LegacyWebRedirect";
 
 export default function Page({
   params,
@@ -19,7 +8,7 @@ export default function Page({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <DeepLinkPage
+    <LegacyWebRedirect
       route="reservation"
       params={params}
       searchParams={searchParams}

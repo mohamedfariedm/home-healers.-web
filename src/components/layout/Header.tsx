@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { ArrowLeft, CalendarCheck, Stethoscope } from "lucide-react";
 import { getTranslations } from "@/lib/i18n";
+import { languageHrefs } from "@/lib/seo/alternate-path";
+import { decodeHeaderPath } from "@/lib/seo/header-path";
 import { cn } from "@/lib/utils";
 import NavLinks from "./NavLinks";
 import MobileMenu from "./MobileMenu";
@@ -10,6 +13,10 @@ export default async function Header({ locale }: { locale: string }) {
   const { t } = await getTranslations(locale, ["common"]);
   const isRTL = locale === "ar";
   const prefix = isRTL ? "" : "/en";
+  const headerList = await headers();
+  const pathname = decodeHeaderPath(headerList.get("x-hh-pathname") || (isRTL ? "/" : "/en"));
+  const search = decodeHeaderPath(headerList.get("x-hh-search") || "");
+  const hrefs = await languageHrefs(locale, `${pathname}${search}`);
 
   const items = [
     { label: t("home"), href: "/" },
@@ -86,7 +93,7 @@ export default async function Header({ locale }: { locale: string }) {
               <div className="hidden 2xl:block">{doctorCta("header_desktop")}</div>
               {bookCta("header_desktop")}
             </div>
-            <LanguageChanger locale={locale} />
+            <LanguageChanger locale={locale} hrefs={hrefs} />
             <MobileMenu
               isRTL={isRTL}
               openLabel={t("a11y.open_menu")}

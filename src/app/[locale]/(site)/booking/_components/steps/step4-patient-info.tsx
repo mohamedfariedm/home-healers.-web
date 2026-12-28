@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { useTranslation } from "@/lib/i18n/client";
 import type { BookingData, Patient } from "@/types/booking";
 import { resolveBookingSpecialtyLabel } from "@/lib/resolve-booking-specialty";
+import { patientHasUsableIdentity } from "@/lib/booking-identity";
 import BookingStepNav from "../booking-step-nav";
 
 interface Step4Props {
@@ -45,6 +46,11 @@ export default function Step4PatientInfo({
     if (isSelected) {
       updatedPatients = bookingData.selectedPatients.filter((p) => p.id !== patient.id);
     } else {
+      if (!patientHasUsableIdentity(patient)) {
+        toast.error(t("identity.missingOnPatient"));
+        onOpenAddPatient(patient);
+        return;
+      }
       updatedPatients = [...bookingData.selectedPatients, patient];
     }
     updateBookingData({ selectedPatients: updatedPatients });
@@ -305,6 +311,11 @@ export default function Step4PatientInfo({
                         <p className="text-xs text-ink-muted">
                           {patient.gender === "male" ? t("step1.male") : t("step1.female")} - {patient.nationality}
                         </p>
+                        {!patientHasUsableIdentity(patient) ? (
+                          <p className="text-xs text-danger mt-1">
+                            {t("identity.missingOnPatient")}
+                          </p>
+                        ) : null}
                       </div>
                     </div>
                     <div className="flex gap-2">

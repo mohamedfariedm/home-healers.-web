@@ -5,7 +5,9 @@ import "@/styles/globals.css";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
 import { dirOf, isLocale } from "@/lib/i18n";
 import { htmlLang } from "@/lib/seo";
-import { createOrganizationSchema, createWebsiteSchema, defaultOrganizationData, renderJsonLd } from "@/lib/seo/structured-data";
+import { organizationFromSettings } from "@/lib/seo/organization";
+import { createOrganizationSchema, createWebsiteSchema, renderJsonLd } from "@/lib/seo/structured-data";
+import { getSettings } from "@/lib/cached-api";
 
 const alexandria = Alexandria({
   subsets: ["arabic", "latin"],
@@ -45,7 +47,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  const org = createOrganizationSchema(defaultOrganizationData);
+  const settings = await getSettings(locale).catch(() => null);
+  const org = createOrganizationSchema(organizationFromSettings(settings));
   const site = createWebsiteSchema({ name: "Home Healers", url: SITE_URL, description: "Professional healthcare services at your doorstep" });
 
   return (

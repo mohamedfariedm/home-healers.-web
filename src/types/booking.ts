@@ -168,6 +168,7 @@ export interface Patient {
   nationality: string
   nationality_id?: number
   idNumber: string
+  identityType?: "national_id" | "iqama" | "gcc_id" | "passport"
   phone: string
   email: string
   gender: "male" | "female"

@@ -1,61 +1,85 @@
 import { getTranslations as initTranslations } from "@/lib/i18n";
 import BlogAnimationSection from "@/components/Blog/BlogAnimationSection";
 import Bannar from "@/components/home/Bannar";
-import { createMetadata } from "@/lib/seo";
+import { buildCanonicalUrl, createMetadata } from "@/lib/seo";
 import { getBlogs, getSettings } from "@/lib/cached-api";
 import { slimBanner, slimBlogForHome } from "@/lib/public-payload";
 import { PageHero } from "@/components/Shared/PageHero";
 import { localePath } from "@/lib/offers";
-
-type props = {
-  params: { locale: string };
-  searchParams: {
-    page: string | undefined;
-    tag: string | undefined;
-    sort: string | undefined;
-  };
-};
-
-interface ArticleData {
-  name: string;
-  description: string;
-  url: string;
-}
+import {
+  BLOG_ITEMS_PER_PAGE,
+  isBlogPageOutOfRange,
+  paginateBlogArticles,
+  parseBlogPage,
+} from "@/lib/seo/blog-pagination";
+import { notFound } from "next/navigation";
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ page?: string | string[] }>;
 }) {
   const { locale } = await params;
+  const page = parseBlogPage((await searchParams).page);
   const settings = await getSettings(locale);
   const seo = settings?.data[0]?.setting?.seo["blogs"];
+  const path = page > 1 ? `/blog?page=${page}` : "/blog";
 
-  return createMetadata(
+  const meta = createMetadata(
     seo,
     locale,
-    "/blog",
+    path,
     {
       title: "Home Healers | Blog",
       description: "Health articles and physiotherapy tips from Home Healers",
     },
+    { preferPathCanonical: page > 1 },
   );
+
+  if (page <= 1) return meta;
+
+  return {
+    ...meta,
+    alternates: {
+      ...meta.alternates,
+      canonical: buildCanonicalUrl(locale, path),
+    },
+  };
 }
-async function page({ params }: { params: Promise<{ locale: string }> }) {
+
+async function page({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ page?: string | string[] }>;
+}) {
   const { locale } = await params;
+  const currentPage = parseBlogPage((await searchParams).page);
   const { t } = await initTranslations(locale, ["blog"]);
   const [{ data }, settings] = await Promise.all([
     getBlogs(locale).catch(() => ({ data: [] })),
     getSettings(locale),
   ]);
 
+  const articles = (data || []).map(slimBlogForHome);
+  if (isBlogPageOutOfRange(articles.length, currentPage, BLOG_ITEMS_PER_PAGE)) notFound();
+  const { pageArticles, totalPages } = paginateBlogArticles(articles, currentPage);
+
   const homeBanners = settings?.data?.[0]?.setting?.banners?.filter(
     (banner: any) => banner.page === "blogs"&& banner.type === "web"
   );
 
+  const pageHref = (page: number) =>
+    localePath(locale, page > 1 ? `/blog?page=${page}` : "/blog");
+
   return (
     <>
       <div className="page-shell bg-ice-gradient pb-24 sm:pb-12">
+        {currentPage > 1 ? <link rel="prev" href={pageHref(currentPage - 1)} /> : null}
+        {currentPage < totalPages ? <link rel="next" href={pageHref(currentPage + 1)} /> : null}
         <PageHero
           title={t("hero.title")}
           breadcrumbItems={[
@@ -71,8 +95,10 @@ async function page({ params }: { params: Promise<{ locale: string }> }) {
         />
 
         <BlogAnimationSection
-          data={(data || []).map(slimBlogForHome)}
+          data={pageArticles}
           locale={locale}
+          currentPage={currentPage}
+          totalPages={totalPages}
         />
 
         {homeBanners?.length > 0 &&

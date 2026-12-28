@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import LandingPageRenderer from "@/components/LandingPage/LandingPageRenderer";
 import { getSettings } from "@/lib/cached-api";
 import { buildCanonicalUrl, buildLanguageAlternates, ogLocale } from "@/lib/seo";
+import { resolveSocialImage } from "@/lib/seo/social-image";
 import { Metadata } from "next";
 
 
@@ -45,7 +46,7 @@ export async function generateMetadata({
       openGraph: {
         title: seo.og_title?.[locale] || metaTitle,
         description: seo.og_description?.[locale] || metaDescription,
-        images: seo.og_image ? [seo.og_image] : [],
+        images: [resolveSocialImage(seo.og_image)],
         type: seo.og_type || "website",
         url: seo.og_url || canonical,
         siteName: seo.og_site_name || "Home Healers",
@@ -55,7 +56,7 @@ export async function generateMetadata({
         card: seo.twitter_card || "summary_large_image",
         title: seo.twitter_title?.[locale] || metaTitle,
         description: seo.twitter_description?.[locale] || metaDescription,
-        images: seo.twitter_image ? [seo.twitter_image] : [],
+        images: [resolveSocialImage(seo.twitter_image || seo.og_image)],
         site: seo.twitter_site,
         creator: seo.twitter_creator,
       },

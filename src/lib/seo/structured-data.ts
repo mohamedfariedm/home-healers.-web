@@ -198,21 +198,28 @@ export function createArticleSchema(options: {
   image?: string;
   datePublished?: string;
   dateModified?: string;
-  authorName?: string;
   url: string;
+  inLanguage?: string;
 }): object {
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
+    "@id": `${options.url}#article`,
     headline: options.headline,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": options.url,
     },
     url: options.url,
+    author: {
+      "@type": "Organization",
+      name: "Home Healers",
+      url: defaultOrganizationData.url,
+    },
     publisher: {
       "@type": "Organization",
       name: "Home Healers",
+      url: defaultOrganizationData.url,
       logo: {
         "@type": "ImageObject",
         url: defaultOrganizationData.logo,
@@ -226,12 +233,7 @@ export function createArticleSchema(options: {
   }
   if (options.datePublished) schema.datePublished = options.datePublished;
   if (options.dateModified) schema.dateModified = options.dateModified;
-  if (options.authorName) {
-    schema.author = {
-      "@type": "Person",
-      name: options.authorName,
-    };
-  }
+  if (options.inLanguage) schema.inLanguage = options.inLanguage;
 
   return schema;
 }

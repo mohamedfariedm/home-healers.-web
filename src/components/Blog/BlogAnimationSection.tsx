@@ -1,9 +1,7 @@
-"use client";
-
-import React, { useMemo, useState } from "react";
 import { ArrowLeft, ChevronLeft, ChevronRight, Newspaper } from "lucide-react";
 import Link from "next/link";
 import { getLocalizedImageUrl } from "@/lib/image-url";
+import { localePath } from "@/lib/offers";
 import {
   blogLinkAnchorProps,
   blogLinkHref,
@@ -13,34 +11,24 @@ import {
 import EmptyState from "@/components/Shared/EmptyState";
 import { cn } from "@/lib/utils";
 
-const ITEMS_PER_PAGE = 9;
-
 type BlogAnimationSectionProps = {
   locale: string;
   data: any[];
+  currentPage?: number;
+  totalPages?: number;
 };
+
+function pageHref(locale: string, page: number) {
+  return localePath(locale, page > 1 ? `/blog?page=${page}` : "/blog");
+}
 
 const BlogAnimationSection = ({
   locale,
   data = [],
+  currentPage = 1,
+  totalPages = 1,
 }: BlogAnimationSectionProps) => {
   const isRTL = locale === "ar";
-  const [activePage, setActivePage] = useState(1);
-
-  const totalPages = useMemo(
-    () => Math.max(1, Math.ceil((data?.length || 0) / ITEMS_PER_PAGE)),
-    [data],
-  );
-  const startIndex = (activePage - 1) * ITEMS_PER_PAGE;
-  const currentCards = useMemo(
-    () => data?.slice(startIndex, startIndex + ITEMS_PER_PAGE) || [],
-    [data, startIndex],
-  );
-
-  const goTo = (page: number) => {
-    setActivePage(page);
-    document.getElementById("blog-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
 
   const formatDate = (dateString: string) => formatApiDate(dateString, locale);
   const formatPage = (page: number) =>
@@ -73,7 +61,7 @@ const BlogAnimationSection = ({
   return (
     <div id="blog-grid" className="section-shell scroll-mt-28 py-8 sm:py-12">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
-        {currentCards.map((card: any) => {
+        {data.map((card: any) => {
           const href = blogLinkHref(locale, card);
           const title = getNewsTitle(card, locale);
           const img =
@@ -89,7 +77,7 @@ const BlogAnimationSection = ({
                 <span className="relative block aspect-[4/3] overflow-hidden bg-sky-50">
                   <img
                     src={img}
-                    alt=""
+                    alt={title}
                     className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                 </span>
@@ -116,31 +104,38 @@ const BlogAnimationSection = ({
 
       {totalPages > 1 && (
         <nav className="mt-8 flex items-center justify-center gap-2" aria-label={isRTL ? "ترقيم المقالات" : "Article pages"}>
-          <button
-            type="button"
-            onClick={() => goTo(Math.max(1, activePage - 1))}
-            disabled={activePage === 1}
-            aria-label={t.prev}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-white text-brand transition hover:border-brand disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            {isRTL ? <ChevronRight className="size-5" /> : <ChevronLeft className="size-5" />}
-          </button>
+          {currentPage === 1 ? (
+            <span
+              aria-disabled="true"
+              aria-label={t.prev}
+              className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-white text-brand opacity-40"
+            >
+              {isRTL ? <ChevronRight className="size-5" /> : <ChevronLeft className="size-5" />}
+            </span>
+          ) : (
+            <Link
+              href={pageHref(locale, currentPage - 1)}
+              aria-label={t.prev}
+              className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-white text-brand transition hover:border-brand"
+            >
+              {isRTL ? <ChevronRight className="size-5" /> : <ChevronLeft className="size-5" />}
+            </Link>
+          )}
 
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
-            const isActive = page === activePage;
+            const isActive = page === currentPage;
             const withinWindow =
               page === 1 ||
               page === totalPages ||
-              (page >= activePage - 1 && page <= activePage + 1);
-            const showEllipsisBefore = page === activePage - 2 && activePage > 3;
-            const showEllipsisAfter = page === activePage + 2 && activePage < totalPages - 2;
+              (page >= currentPage - 1 && page <= currentPage + 1);
+            const showEllipsisBefore = page === currentPage - 2 && currentPage > 3;
+            const showEllipsisAfter = page === currentPage + 2 && currentPage < totalPages - 2;
 
             if (withinWindow) {
               return (
-                <button
+                <Link
                   key={page}
-                  type="button"
-                  onClick={() => goTo(page)}
+                  href={pageHref(locale, page)}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
                     "inline-flex size-11 items-center justify-center rounded-full text-sm font-semibold transition",
@@ -150,7 +145,7 @@ const BlogAnimationSection = ({
                   )}
                 >
                   {formatPage(page)}
-                </button>
+                </Link>
               );
             }
             if (showEllipsisBefore || showEllipsisAfter) {
@@ -163,15 +158,23 @@ const BlogAnimationSection = ({
             return null;
           })}
 
-          <button
-            type="button"
-            onClick={() => goTo(Math.min(totalPages, activePage + 1))}
-            disabled={activePage === totalPages}
-            aria-label={t.next}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-white text-brand transition hover:border-brand disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            {isRTL ? <ChevronLeft className="size-5" /> : <ChevronRight className="size-5" />}
-          </button>
+          {currentPage === totalPages ? (
+            <span
+              aria-disabled="true"
+              aria-label={t.next}
+              className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-white text-brand opacity-40"
+            >
+              {isRTL ? <ChevronLeft className="size-5" /> : <ChevronRight className="size-5" />}
+            </span>
+          ) : (
+            <Link
+              href={pageHref(locale, currentPage + 1)}
+              aria-label={t.next}
+              className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-white text-brand transition hover:border-brand"
+            >
+              {isRTL ? <ChevronLeft className="size-5" /> : <ChevronRight className="size-5" />}
+            </Link>
+          )}
         </nav>
       )}
     </div>

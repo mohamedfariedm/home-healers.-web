@@ -12,6 +12,7 @@ import {
   createMetadata,
   getLocalizedValue,
 } from "@/lib/seo";
+import { resolveSocialImage } from "@/lib/seo/social-image";
 import {
   categoryHref,
   getActiveServices,
@@ -71,10 +72,10 @@ export async function generateMetadata({
     getLocalizedValue(loaded.category.og_title, locale) || title;
   const ogDescription =
     getLocalizedValue(loaded.category.og_description, locale) || description;
-  const image =
+  const image = resolveSocialImage(
     loaded.category.image?.[0]?.original ||
-    loaded.category.icon?.[0]?.original ||
-    "/assets/images/favicon.ico";
+      loaded.category.icon?.[0]?.original,
+  );
 
   const baseMeta = createMetadata(
     null,

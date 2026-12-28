@@ -28,6 +28,40 @@ export function stripCanonicalLinks(html: string): string {
   return html.replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi, "");
 }
 
+function readAttr(attrs: string, name: string): string {
+  const match = attrs.match(new RegExp(`\\b${name}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, "i"));
+  return match ? match[2] ?? match[3] ?? match[4] ?? "" : "";
+}
+
+function upsertAttr(attrs: string, name: string, value: string): string {
+  const pattern = new RegExp(`\\b${name}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, "i");
+  if (pattern.test(attrs)) return attrs;
+  return `${attrs} ${name}="${value}"`;
+}
+
+/**
+ * Make in-article images safer for layout and crawling:
+ * lazy-load, keep existing alt/src (including base64), add decoding.
+ * Does not invent width/height when the CMS HTML does not provide them.
+ */
+export function enhanceArticleHtml(html: string): string {
+  if (!html) return "";
+  let index = 0;
+  return html.replace(/<img\b([^>]*)>/gi, (_full, rawAttrs: string) => {
+    let attrs = rawAttrs || "";
+    const isFirst = index === 0;
+    index += 1;
+    if (!isFirst) attrs = upsertAttr(attrs, "loading", "lazy");
+    attrs = upsertAttr(attrs, "decoding", "async");
+    if (!/\balt\s*=/.test(attrs)) attrs = `${attrs} alt=""`;
+    const width = readAttr(attrs, "width");
+    const height = readAttr(attrs, "height");
+    if (width && !/^\d+$/.test(width)) attrs = attrs.replace(/\bwidth\s*=\s*("([^"]*)"|'([^']*)'|[^\s>]+)/i, "");
+    if (height && !/^\d+$/.test(height)) attrs = attrs.replace(/\bheight\s*=\s*("([^"]*)"|'([^']*)'|[^\s>]+)/i, "");
+    return `<img${attrs}>`;
+  });
+}
+
 /** Decode entity-escaped HTML from CMS text editors (e.g. &lt;p&gt; → <p>). */
 export function normalizeCmsHtml(html: string): string {
   if (!html || typeof html !== "string") return "";

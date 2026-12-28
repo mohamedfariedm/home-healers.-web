@@ -6,6 +6,7 @@ import {
   formatLocalDateTime,
   timePeriodFromStart,
 } from "@/lib/offer-booking";
+import { guestIdentityPayload } from "@/lib/booking-identity";
 
 export const PENDING_CLAIM_KEY = "hh_pending_offer_claim";
 export const CLAIM_FORM_DRAFT_KEY = "hh_claim_offer_draft";
@@ -37,6 +38,8 @@ export type ClaimFormDraft = {
     nationalityId?: number;
     gender: "male" | "female";
     birthDate: string;
+    nationalId?: string;
+    identityType?: string;
   };
   selectedCategoryId: number | null;
   selectedDoctorId: number | null;
@@ -253,6 +256,8 @@ export function buildClaimReservationPayload(input: {
     email?: string;
     nationality: string;
     nationalityId?: number;
+    identityType?: string;
+    nationalId?: string;
     gender: "male" | "female";
     birthDate: string;
   };
@@ -302,7 +307,12 @@ export function buildClaimReservationPayload(input: {
         : {}),
       date_of_birth: String(input.guest.birthDate || "").trim(),
       gender: input.guest.gender,
-      national_id: "",
+      ...guestIdentityPayload({
+        nationalityId,
+        nationalityName: input.guest.nationality,
+        identityType: input.guest.identityType,
+        nationalId: input.guest.nationalId,
+      }),
       blood_group: "",
       languages_spoken: "ar",
     },

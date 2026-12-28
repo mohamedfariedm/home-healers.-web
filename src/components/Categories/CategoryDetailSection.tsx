@@ -59,7 +59,7 @@ const CategoryDetailSection = ({
       <div className="flex flex-col gap-5 rounded-4xl border border-line-soft bg-white p-5 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-7 reveal">
         <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:text-start">
           <span className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-3xl bg-sky-50 ring-1 ring-sky-100">
-            <img src={image} alt="" className="h-full w-full object-cover" />
+            <img src={image} alt={category.name || ""} className="h-full w-full object-cover" />
           </span>
           <div>
             <h2 className="text-heading font-bold text-brand">{category.name}</h2>

@@ -24,7 +24,7 @@ function AboutCollage({
       <div className="absolute inset-y-0 start-0 w-[58%] overflow-hidden rounded-3xl shadow-card">
         <Image
           src="/assets/images/homehellers/about-photo-1.webp"
-          alt=""
+          alt={alt}
           fill
           priority
           sizes="(max-width: 1280px) 60vw, 350px"
@@ -50,7 +50,7 @@ function AboutCollage({
       <div className="absolute bottom-0 end-0 h-[54.5%] w-[66%] overflow-hidden rounded-3xl border-[10px] border-white bg-white shadow-lift sm:border-[14px]">
         <Image
           src="/assets/images/homehellers/about-photo-2.webp"
-          alt=""
+          alt={alt}
           fill
           sizes="(max-width: 1280px) 65vw, 400px"
           className="object-cover object-center"
