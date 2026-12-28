@@ -68,6 +68,18 @@ function recordOf(payload: unknown): Record<string, unknown> | null {
   return data as Record<string, unknown>;
 }
 
+/** Offer detail API returns `data` as an object or a one-item array. */
+function offerRecordOf(payload: unknown): Record<string, unknown> | null {
+  const objectRecord = recordOf(payload);
+  if (objectRecord) return objectRecord;
+  if (!payload || typeof payload !== "object") return null;
+  const data = (payload as { data?: unknown }).data;
+  if (!Array.isArray(data) || data.length === 0) return null;
+  const first = data[0];
+  if (!first || typeof first !== "object" || Array.isArray(first)) return null;
+  return first as Record<string, unknown>;
+}
+
 function serviceBelongsToCategory(
   category: Record<string, unknown>,
   service: Record<string, unknown>,
@@ -139,7 +151,7 @@ export async function missingPublicResource(
   if (parts[0] === "offers" && (parts.length === 2 || (parts.length === 3 && parts[2] === "book"))) {
     const lookup = await fetchJson(`client/offers/${encodeURIComponent(parts[1])}`, locale);
     if (lookup.state === "error") return null;
-    const offer = recordOf(lookup.data);
+    const offer = offerRecordOf(lookup.data);
     if (lookup.state === "missing" || !offer) return "offer";
     return null;
   }
