@@ -1135,7 +1135,7 @@ export default function ClaimOfferClient({
   if (!claimReady) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center">
-        <Loader2 className="size-8 animate-spin text-[#143087]" />
+        <Loader2 className="size-8 animate-spin text-brand" />
       </div>
     );
   }
@@ -1143,13 +1143,13 @@ export default function ClaimOfferClient({
   if (!claim && phase === "form" && !reservationId) {
     return (
       <div className="mx-auto w-full max-w-xl px-4 py-16 text-center">
-        <h1 className="mb-3 text-2xl font-bold text-[#143087]">
+        <h1 className="mb-3 text-2xl font-bold text-brand">
           {t("claim.unavailableTitle")}
         </h1>
-        <p className="mb-8 text-[#4a5568]">{t("claim.unavailableBody")}</p>
+        <p className="mb-8 text-ink-soft">{t("claim.unavailableBody")}</p>
         <Link
           href={localePath(locale, "/")}
-          className="inline-flex h-12 items-center rounded-xl bg-[#143087] px-6 font-semibold text-white"
+          className="inline-flex h-12 items-center rounded-xl bg-brand px-6 font-semibold text-white"
         >
           {t("booking.goHome")}
         </Link>
@@ -1160,21 +1160,21 @@ export default function ClaimOfferClient({
   if (phase === "done") {
     return (
       <div className="mx-auto w-full max-w-xl px-4 py-16 text-center">
-        <div className="mx-auto mb-6 flex size-20 items-center justify-center rounded-full bg-emerald-50">
-          <CheckCircle className="size-10 text-emerald-600" />
+        <div className="mx-auto mb-6 flex size-20 items-center justify-center rounded-full bg-success-soft">
+          <CheckCircle className="size-10 text-success" />
         </div>
-        <h1 className="mb-3 text-2xl font-bold text-[#143087]">
+        <h1 className="mb-3 text-2xl font-bold text-brand">
           {t("booking.confirmedTitle")}
         </h1>
-        <p className="mb-6 text-[#4a5568]">{t("booking.confirmedBody")}</p>
+        <p className="mb-6 text-ink-soft">{t("booking.confirmedBody")}</p>
         {reservationId ? (
-          <p className="mb-8 font-semibold text-[#1e1e1e]">
+          <p className="mb-8 font-semibold text-ink">
             {t("booking.reservationNumber")}: HH-{reservationId}
           </p>
         ) : null}
         <Link
           href={localePath(locale, "/")}
-          className="inline-flex h-12 items-center rounded-xl bg-[#143087] px-6 font-semibold text-white"
+          className="inline-flex h-12 items-center rounded-xl bg-brand px-6 font-semibold text-white"
         >
           {t("booking.goHome")}
         </Link>
@@ -1186,7 +1186,7 @@ export default function ClaimOfferClient({
 
   return (
     <div className="mx-auto w-full min-w-0 max-w-[1280px] px-4 pb-32 pt-4 sm:px-6 sm:pt-8 lg:px-8">
-      <section className="mb-5 overflow-hidden rounded-[28px] border border-[#e8eef8] bg-white shadow-[0_12px_40px_rgba(20,48,135,0.08)]">
+      <section className="mb-5 overflow-hidden rounded-[28px] border border-line-soft bg-white shadow-[0_12px_40px_rgba(20,48,135,0.08)]">
         <div className="bg-[linear-gradient(135deg,#62a0f6_0%,#2f6fd6_55%,#143087_100%)] px-5 py-6 text-white sm:px-8">
           <p className="mb-2 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
             <Tag className="size-3.5" />
@@ -1291,7 +1291,7 @@ export default function ClaimOfferClient({
             type="button"
             onClick={handleBackToEdit}
             disabled={paying}
-            className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-sm font-semibold text-[#143087] shadow-sm ring-1 ring-[#e8eef8] transition hover:bg-[#f4f7ff] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-sm font-semibold text-brand shadow-xs ring-1 ring-brand-200 transition hover:bg-[#f4f7ff] disabled:opacity-50"
           >
             <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden />
             {t("claim.backToEdit")}
@@ -1309,7 +1309,7 @@ export default function ClaimOfferClient({
               isConfirming={paying}
             />
           ) : isFreeOffer ? (
-            <section className="rounded-[28px] border border-amber-200 bg-amber-50 p-6 text-center">
+            <section className="rounded-[28px] border border-warning/30 bg-warning-soft p-6 text-center">
               <p className="font-semibold text-amber-900">
                 {t("claim.errors.freeNotApplied")}
               </p>
@@ -1362,12 +1362,12 @@ export default function ClaimOfferClient({
         <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-white/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(16,24,40,0.08)] backdrop-blur">
           <div className="mx-auto flex w-full max-w-[1280px] items-center gap-3 lg:px-4">
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm text-[#4a5568]">
+              <p className="truncate text-sm text-ink-soft">
                 {selectedDoctor
                   ? claim?.offerTitle || t("claim.defaultTitle")
                   : t("claim.completeDetails")}
               </p>
-              <p className="font-bold text-[#143087]">
+              <p className="font-bold text-brand">
                 {selectedDoctor && isFreeOffer ? (
                   <>
                     <span className="me-2 text-sm font-medium text-[#94a3b8] line-through">
@@ -1386,7 +1386,7 @@ export default function ClaimOfferClient({
               type="button"
               onClick={handleConfirm}
               disabled={submitting}
-              className="inline-flex h-12 min-w-[9rem] items-center justify-center rounded-xl bg-[#143087] px-5 text-sm font-semibold text-white disabled:opacity-60"
+              className="inline-flex h-12 min-w-[9rem] items-center justify-center rounded-xl bg-brand px-5 text-sm font-semibold text-white disabled:opacity-60"
             >
               {submitting ? (
                 <Loader2 className="size-5 animate-spin" />

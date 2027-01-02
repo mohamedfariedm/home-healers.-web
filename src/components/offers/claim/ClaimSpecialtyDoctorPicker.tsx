@@ -99,13 +99,13 @@ export default function ClaimSpecialtyDoctorPicker({
     filteredDoctors.find((d) => Number(d.id) === selectedDoctorId) ?? null;
 
   return (
-    <section className="mb-5 overflow-hidden rounded-[28px] border border-[#e8eef8] bg-white shadow-[0_12px_40px_rgba(20,48,135,0.06)]">
+    <section className="mb-5 overflow-hidden rounded-[28px] border border-line-soft bg-white shadow-[0_12px_40px_rgba(20,48,135,0.06)]">
       <div className="border-b border-[#eef2fa] bg-[linear-gradient(180deg,#f4f7ff_0%,#ffffff_100%)] px-5 py-5 sm:px-6">
         <div className="mb-1 flex items-center gap-2">
-          <span className="flex size-9 items-center justify-center rounded-2xl bg-[#143087]/10 text-[#143087]">
+          <span className="flex size-9 items-center justify-center rounded-2xl bg-brand/10 text-brand">
             <Stethoscope className="size-4" aria-hidden />
           </span>
-          <h2 className="text-lg font-bold text-[#143087]">
+          <h2 className="text-lg font-bold text-brand">
             {t("claim.pickerTitle")}
           </h2>
         </div>
@@ -117,14 +117,14 @@ export default function ClaimSpecialtyDoctorPicker({
           data-offer-field="specialty"
           className={cn(
             "scroll-mt-28 rounded-2xl",
-            errorField === "specialty" && "ring-2 ring-red-400 ring-offset-2",
+            errorField === "specialty" && "ring-2 ring-danger/60 ring-offset-2",
           )}
         >
           <div className="mb-3 flex items-center justify-between gap-3">
-            <p className="text-sm font-semibold text-[#1e1e1e]">
+            <p className="text-sm font-semibold text-ink">
               {t("claim.specialty")}
             </p>
-            <span className="text-xs text-[#7a8899]">
+            <span className="text-xs text-ink-muted">
               {t("claim.specialtyCount", { count: categories.length })}
             </span>
           </div>
@@ -153,8 +153,8 @@ export default function ClaimSpecialtyDoctorPicker({
                   className={cn(
                     "group flex min-w-[9.5rem] max-w-[11rem] shrink-0 flex-col items-start gap-2 rounded-2xl border px-3 py-3 text-start transition",
                     active
-                      ? "border-[#143087] bg-[#143087] text-white shadow-[0_10px_24px_rgba(20,48,135,0.28)]"
-                      : "border-[#e4ebf7] bg-[#f8faff] text-[#1e1e1e] hover:border-[#143087]/35 hover:bg-white",
+                      ? "border-brand bg-brand text-white shadow-[0_10px_24px_rgba(20,48,135,0.28)]"
+                      : "border-line-soft bg-brand-50 text-ink hover:border-brand/35 hover:bg-white",
                   )}
                 >
                   <span
@@ -175,7 +175,7 @@ export default function ClaimSpecialtyDoctorPicker({
                       <Stethoscope
                         className={cn(
                           "size-4",
-                          active ? "text-white" : "text-[#143087]",
+                          active ? "text-white" : "text-brand",
                         )}
                       />
                     )}
@@ -193,15 +193,15 @@ export default function ClaimSpecialtyDoctorPicker({
           data-offer-field="doctor"
           className={cn(
             "scroll-mt-28 rounded-2xl",
-            errorField === "doctor" && "ring-2 ring-red-400 ring-offset-2",
+            errorField === "doctor" && "ring-2 ring-danger/60 ring-offset-2",
           )}
         >
           <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-sm font-semibold text-[#1e1e1e]">
+              <p className="text-sm font-semibold text-ink">
                 {t("claim.therapists")}
               </p>
-              <p className="mt-0.5 text-xs text-[#7a8899]">
+              <p className="mt-0.5 text-xs text-ink-muted">
                 {!selectedCategoryId
                   ? t("claim.pickSpecialtyFirst")
                   : t("claim.therapistCount", {
@@ -210,18 +210,18 @@ export default function ClaimSpecialtyDoctorPicker({
               </p>
             </div>
             {selectedDoctor ? (
-              <span className="rounded-xl bg-[#eaf1fe] px-3 py-1.5 text-xs font-semibold text-[#143087]">
+              <span className="rounded-xl bg-sky-100 px-3 py-1.5 text-xs font-semibold text-brand">
                 {t("claim.selected")}: {selectedDoctor.name}
               </span>
             ) : null}
           </div>
 
           {!selectedCategoryId ? (
-            <div className="rounded-2xl border border-dashed border-[#d7e4e8] bg-[#f8fbfc] px-4 py-10 text-center text-sm text-[#6b7c8a]">
+            <div className="rounded-2xl border border-dashed border-[#d7e4e8] bg-[#f8fbfc] px-4 py-10 text-center text-sm text-ink-muted">
               {t("claim.startWithSpecialty")}
             </div>
           ) : filteredDoctors.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#d7e4e8] bg-[#f8fbfc] px-4 py-10 text-center text-sm text-[#6b7c8a]">
+            <div className="rounded-2xl border border-dashed border-[#d7e4e8] bg-[#f8fbfc] px-4 py-10 text-center text-sm text-ink-muted">
               {t("claim.noTherapists")}
             </div>
           ) : (
@@ -244,12 +244,12 @@ export default function ClaimSpecialtyDoctorPicker({
                       className={cn(
                         "relative flex gap-3 rounded-2xl border p-3.5 text-start transition",
                         active
-                          ? "border-[#143087] bg-[#f0f5ff] shadow-[0_10px_28px_rgba(20,48,135,0.12)] ring-1 ring-[#143087]/20"
-                          : "border-[#e4ebf7] bg-white hover:border-[#143087]/35 hover:bg-[#f8faff]",
+                          ? "border-brand bg-[#f0f5ff] shadow-[0_10px_28px_rgba(20,48,135,0.12)] ring-1 ring-brand/20"
+                          : "border-line-soft bg-white hover:border-brand/35 hover:bg-brand-50",
                       )}
                     >
                       {active ? (
-                        <span className="absolute end-3 top-3 flex size-6 items-center justify-center rounded-full bg-[#143087] text-white">
+                        <span className="absolute end-3 top-3 flex size-6 items-center justify-center rounded-full bg-brand text-white">
                           <Check className="size-3.5" strokeWidth={3} />
                         </span>
                       ) : null}
@@ -265,11 +265,11 @@ export default function ClaimSpecialtyDoctorPicker({
                       </span>
 
                       <span className="min-w-0 flex-1 pe-6">
-                        <span className="block truncate text-sm font-bold text-[#1e1e1e]">
+                        <span className="block truncate text-sm font-bold text-ink">
                           {doctor.name}
                         </span>
                         {specialty ? (
-                          <span className="mt-0.5 block truncate text-xs text-[#6b7c8a]">
+                          <span className="mt-0.5 block truncate text-xs text-ink-muted">
                             {specialty}
                           </span>
                         ) : null}
@@ -288,9 +288,9 @@ export default function ClaimSpecialtyDoctorPicker({
                           ) : null}
                         </span>
 
-                        {/* <span className="mt-2 block text-sm font-bold text-[#143087]">
+                        {/* <span className="mt-2 block text-sm font-bold text-brand">
                           {formatOfferPrice(price, "SAR", locale)}
-                          <span className="ms-1 text-[11px] font-medium text-[#7a8899]">
+                          <span className="ms-1 text-[11px] font-medium text-ink-muted">
                             {t("claim.perSession")}
                           </span>
                         </span> */}
@@ -302,7 +302,7 @@ export default function ClaimSpecialtyDoctorPicker({
 
               {totalPages > 1 ? (
                 <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#eef3f5] pt-4">
-                  <p className="text-xs text-[#7a8899]">
+                  <p className="text-xs text-ink-muted">
                     {t("claim.pageOf", { page, total: totalPages })}
                   </p>
                   <div className="flex items-center gap-2">
@@ -310,7 +310,7 @@ export default function ClaimSpecialtyDoctorPicker({
                       type="button"
                       disabled={disabled || page <= 1}
                       onClick={() => setPage((p) => Math.max(1, p - 1))}
-                      className="inline-flex size-10 items-center justify-center rounded-xl border border-[#e4ebf7] bg-white text-[#143087] transition hover:border-[#143087]/40 disabled:opacity-35"
+                      className="inline-flex size-10 items-center justify-center rounded-xl border border-line-soft bg-white text-brand transition hover:border-brand/40 disabled:opacity-35"
                       aria-label={t("claim.prev")}
                     >
                       <ChevronRight
@@ -347,8 +347,8 @@ export default function ClaimSpecialtyDoctorPicker({
                                 className={cn(
                                   "inline-flex size-9 items-center justify-center rounded-xl text-xs font-semibold transition",
                                   p === page
-                                    ? "bg-[#143087] text-white"
-                                    : "bg-[#f4f8f9] text-[#4a5b68] hover:bg-[#eaf1fe]",
+                                    ? "bg-brand text-white"
+                                    : "bg-[#f4f8f9] text-[#4a5b68] hover:bg-sky-100",
                                 )}
                               >
                                 {p}
@@ -363,7 +363,7 @@ export default function ClaimSpecialtyDoctorPicker({
                       onClick={() =>
                         setPage((p) => Math.min(totalPages, p + 1))
                       }
-                      className="inline-flex size-10 items-center justify-center rounded-xl border border-[#e4ebf7] bg-white text-[#143087] transition hover:border-[#143087]/40 disabled:opacity-35"
+                      className="inline-flex size-10 items-center justify-center rounded-xl border border-line-soft bg-white text-brand transition hover:border-brand/40 disabled:opacity-35"
                       aria-label={t("claim.next")}
                     >
                       <ChevronLeft

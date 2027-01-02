@@ -23,21 +23,21 @@ export default function OfferReviews({ reviews, locale }: OfferReviewsProps) {
 
   return (
     <section>
-      <h2 className="mb-4 text-xl font-semibold text-[#143087] sm:text-2xl">
+      <h2 className="mb-4 text-xl font-semibold text-brand sm:text-2xl">
         {t("reviews")}
       </h2>
       <div className="flex flex-col gap-4">
         {visible.map((review) => (
           <article
             key={review.id}
-            className="rounded-2xl border border-gray-100 bg-white p-4"
+            className="rounded-2xl border border-line-soft bg-white p-4"
           >
             <div className="mb-2 flex flex-wrap items-center gap-2">
-              <p className="font-semibold text-[#1e1e1e]">
+              <p className="font-semibold text-ink">
                 {review.patient_name || t("patient")}
               </p>
               {isTruthyFlag(review.is_verified) ? (
-                <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                <span className="rounded-full bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">
                   {t("verified")}
                 </span>
               ) : null}
@@ -50,19 +50,19 @@ export default function OfferReviews({ reviews, locale }: OfferReviewsProps) {
                     className={`size-4 ${
                       index < Number(review.rating)
                         ? "fill-amber-400 text-amber-400"
-                        : "text-gray-300"
+                        : "text-ink-subtle"
                     }`}
                   />
                 ))}
               </div>
             ) : null}
             {review.date ? (
-              <p className="mb-2 text-xs text-[#4a5568]">
+              <p className="mb-2 text-xs text-ink-soft">
                 {dateFmt.format(new Date(review.date))}
               </p>
             ) : null}
             {review.body ? (
-              <p className="text-sm leading-6 text-[#1e1e1e]">{review.body}</p>
+              <p className="text-sm leading-6 text-ink">{review.body}</p>
             ) : null}
           </article>
         ))}

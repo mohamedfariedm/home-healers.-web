@@ -26,18 +26,18 @@ export default function StickyBookingBar({
   return (
     <div
       className={cn(
-        "fixed inset-x-0 bottom-0 z-30 border-t bg-white/95 px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(16,24,40,0.08)] backdrop-blur sm:px-4 lg:hidden",
+        "fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-4 lg:hidden",
       )}
     >
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3">
+      <div className="hh-glass mx-auto flex max-w-[1440px] items-center justify-between gap-3 rounded-3xl p-2.5 ps-4">
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-[#1e1e1e]">{name}</p>
-          <p className="text-sm font-bold text-[#143087]">
+          <p className="truncate text-xs font-semibold text-ink-muted">{name}</p>
+          <p className="text-lg font-bold leading-6 text-brand">
             {formatOfferPrice(price, currency, locale)}
           </p>
         </div>
         {ended ? (
-          <span className="shrink-0 rounded-xl bg-gray-100 px-4 py-3 text-sm font-semibold text-[#4a5568]">
+          <span className="shrink-0 rounded-2xl bg-surface-subtle px-4 py-3 text-sm font-semibold text-ink-muted">
             {t("ended")}
           </span>
         ) : (
@@ -46,7 +46,7 @@ export default function StickyBookingBar({
             data-gtm-event="offer_book_click"
             data-gtm-location="sticky_booking_bar"
             data-gtm-label={name}
-            className="shrink-0 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white"
+            className="inline-flex min-h-12 shrink-0 items-center rounded-2xl bg-brand px-6 text-sm font-bold text-white shadow-cta transition hover:bg-brand-950 active:scale-[0.98]"
           >
             {t("bookNow")}
           </a>

@@ -17,6 +17,7 @@ import {
 } from "@/lib/offers";
 import {
   createBreadcrumbSchema,
+  createCollectionPageSchema,
   renderJsonLd,
 } from "@/lib/seo/structured-data";
 import { slimCategoryCard, slimOfferCard } from "@/lib/public-payload";
@@ -41,20 +42,9 @@ export async function generateMetadata({
   const page = Number(query.page || 1);
   const settings = await getSettings(locale).catch(() => null);
   const seo = settings?.data?.[0]?.setting?.seo?.["offers"];
-  const pathQs = new URLSearchParams(
-    Object.entries(query)
-      .filter(([key, value]) => key !== "type" && key !== "limit" && value)
-      .map(([key, value]) => [key, String(value)]),
-  );
-  const path = `${OFFERS_WEBSITE_BASE_PATH}${pathQs.toString() ? `?${pathQs}` : ""}`;
-  const canonicalPath = page > 1
-    ? `${OFFERS_WEBSITE_BASE_PATH}${(() => {
-        const params = new URLSearchParams(pathQs);
-        params.delete("page");
-        const qs = params.toString();
-        return qs ? `?${qs}` : "";
-      })()}`
-    : path;
+  const pathQs = offersQueryToSearchParams(query);
+  const canonicalPath = `${OFFERS_WEBSITE_BASE_PATH}${pathQs.toString() ? `?${pathQs}` : ""}`;
+  const hasQuery = Boolean(pathQs.toString());
 
   const meta = createMetadata(
     seo,
@@ -71,10 +61,10 @@ export async function generateMetadata({
     ...meta,
     robots: page >= 2 ? { index: false, follow: true } : { index: true, follow: true },
     alternates: {
-      canonical: buildCanonicalUrl(locale, canonicalPath.split("?")[0] === OFFERS_WEBSITE_BASE_PATH && page >= 2
-        ? canonicalPath
-        : canonicalPath),
-      languages: buildLanguageAlternates(OFFERS_WEBSITE_BASE_PATH),
+      canonical: buildCanonicalUrl(locale, canonicalPath),
+      languages: buildLanguageAlternates(
+        hasQuery ? canonicalPath : OFFERS_WEBSITE_BASE_PATH,
+      ),
     },
   };
 }
@@ -116,9 +106,20 @@ export default async function OffersListingPage({
   ]);
 
   return (
-    <div className="page-shell bg-white">
+    <div className="page-shell bg-[linear-gradient(180deg,#eef4ff_0%,#f7fbff_280px,#ffffff_100%)]">
       {prev ? <link rel="prev" href={prev} /> : null}
       {next ? <link rel="next" href={next} /> : null}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: renderJsonLd(
+            createCollectionPageSchema({
+              name: t("title"),
+              url: buildCanonicalUrl(locale, OFFERS_WEBSITE_BASE_PATH),
+            }),
+          ),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: renderJsonLd(breadcrumbSchema) }}
@@ -129,6 +130,7 @@ export default async function OffersListingPage({
           { label: t("breadcrumb.home"), href: localePath(locale, "/") },
           { label: t("breadcrumb.offers"), isActive: true },
         ]}
+        priority={false}
       />
       <OffersListingClient
         locale={locale}

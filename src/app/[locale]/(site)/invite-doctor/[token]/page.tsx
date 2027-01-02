@@ -22,7 +22,7 @@ async function InviteDoctorPage({ params }: { params: Promise<{ locale: string; 
   const { t } = await initTranslations(locale, ["common"]);
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white py-8 sm:py-12 px-4">
+    <main className="min-h-screen bg-ice-gradient py-8 sm:py-12 px-4">
       <div className="max-w-2xl mx-auto">
         <InviteDoctorHandler token={token} locale={locale} />
       </div>

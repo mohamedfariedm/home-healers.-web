@@ -2,6 +2,7 @@
 import React from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { Award } from "lucide-react";
 
 const fireCelebration = async () => {
   const { default: confetti } = await import("canvas-confetti");
@@ -86,15 +87,19 @@ export default function CertificationSection({ locale = "ar" }: { locale?: strin
   return (
         <section
           ref={celebrationRef}
-          className="mb-12 w-full px-4 sm:mb-16 sm:px-5 lg:mb-20"
+          className="section-shell mb-10 sm:mb-14"
           style={{ minHeight: 420 }}
         >
-          <div className="mx-auto max-w-7xl">
-            <div className="flex flex-col items-center gap-8 md:flex-row">
+          <div className="overflow-hidden rounded-4xl border border-line-soft bg-ice-gradient p-6 sm:p-10 lg:p-12">
+            <div className="flex flex-col items-center gap-8 md:flex-row md:gap-12">
               {/* Celebration Message */}
-              <div className="min-h-[140px] space-y-4 text-center md:min-h-[180px] md:flex-1">
-                <div className="inline-block">
-                  <h2 className="mb-4 text-2xl font-bold leading-tight text-[#143087] sm:text-3xl lg:text-4xl">
+              <div className="flex min-h-[140px] flex-col items-center gap-4 text-center md:min-h-[180px] md:flex-1 md:items-start md:text-start">
+                <span className="hh-eyebrow border-[#8bc34a]/30 bg-[#8bc34a]/10 text-[#4d7c1d]">
+                  <Award className="size-3.5" aria-hidden />
+                  MEA Business Awards 2025
+                </span>
+                <div>
+                  <h2 className="text-heading-lg text-brand">
                     {locale === "ar" ? (
                       <>
                         بفضل ثقتكم نفتخر بحصولنا علي جائزة
@@ -113,7 +118,7 @@ export default function CertificationSection({ locale = "ar" }: { locale?: strin
                   </h2>
                 </div>
 
-                <p className="mx-auto max-w-3xl text-lg font-medium text-[#1e1e1e] sm:text-xl">
+                <p className="max-w-2xl text-body-lg text-ink-soft">
                   {locale === "ar"
                     ? "نفخر بحصولنا على جائزة أفضل مقدم رعاية صحية منزلية 2025 وجائزة التميز في العلاج الطبيعي 2025"
                     : "We are proud to have won the Best Home Healthcare Provider 2025 and Excellence Award in Physical Therapy 2025"}
@@ -121,8 +126,8 @@ export default function CertificationSection({ locale = "ar" }: { locale?: strin
               </div>
 
               {/* Certificate — reserved square box prevents footer CLS (~1.67) */}
-              <div className="relative aspect-square w-full max-w-[360px] shrink-0 sm:max-w-[420px] md:max-w-[480px]">
-                <div className="absolute inset-0 overflow-hidden rounded-2xl bg-white shadow-2xl">
+              <div className="relative aspect-square w-full max-w-[320px] shrink-0 sm:max-w-[380px] md:max-w-[420px]">
+                <div className="absolute inset-0 overflow-hidden rounded-3xl bg-white shadow-lift ring-1 ring-line-soft transition-transform duration-500 ease-out-expo hover:-rotate-1 hover:scale-[1.02]">
                   <Image
                     src="/assets/images/certification.webp"
                     alt={
@@ -138,7 +143,7 @@ export default function CertificationSection({ locale = "ar" }: { locale?: strin
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-[#8bc34a]/10" />
                 </div>
                 <div className="absolute -top-4 -left-4 h-12 w-12 rounded-full bg-[#8bc34a] opacity-20 blur-xl" />
-                <div className="absolute -bottom-4 -right-4 h-12 w-12 rounded-full bg-[#62a0f6] opacity-20 blur-xl" />
+                <div className="absolute -bottom-4 -right-4 h-12 w-12 rounded-full bg-sky opacity-20 blur-xl" />
               </div>
             </div>
           </div>

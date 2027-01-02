@@ -16,9 +16,9 @@ import {
 } from "lucide-react";
 
 const filterSelectClass =
-  "h-11 w-full appearance-none rounded-xl border border-gray-200 bg-white px-4 ps-4 pe-10 text-sm text-[#1e1e1e] shadow-sm transition-all hover:border-[#62a0f6]/40 focus:border-[#62a0f6] focus:outline-none focus:ring-2 focus:ring-[#62a0f6]/25 cursor-pointer";
+  "h-11 w-full appearance-none rounded-xl border border-line-soft bg-white px-4 ps-4 pe-10 text-sm text-ink shadow-xs transition-all hover:border-sky/40 focus:border-sky focus:outline-none focus:ring-2 focus:ring-sky/25 cursor-pointer";
 
-const filterLabelClass = "mb-1.5 block text-xs font-semibold tracking-wide text-gray-500 uppercase";
+const filterLabelClass = "mb-1.5 block text-xs font-semibold tracking-wide text-ink-muted uppercase";
 import Image from "next/image";
 import { toast } from "sonner";
 import { useTranslation } from "@/lib/i18n/client";
@@ -56,7 +56,7 @@ const toNum = (val: any, fallback = 0) => {
   return Number.isFinite(n) ? n : fallback;
 };
 
-const DOCTORS_PAGE_SIZE = 5;
+const DOCTORS_PAGE_SIZE = 6;
 
 interface Step2Props {
   doctorsData: any;
@@ -373,18 +373,18 @@ const handlePackageSelect = (pkg: Package) => {
       {/* City selection guide — shown until the client picks a city */}
       {!hasCityFilter && (citiesData?.data?.length ?? 0) > 0 && (
         <div
-          className="flex flex-col gap-3 rounded-2xl border border-[#62a0f6]/30 bg-[#eff6fe]/80 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-2xl border border-sky/30 bg-sky-100/80 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
           role="status"
         >
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#62a0f6]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky">
               <MapPin className="h-4 w-4 text-white" aria-hidden />
             </div>
             <div>
-              <h3 className="font-semibold text-[#143087]">
+              <h3 className="font-semibold text-brand">
                 {t("step2.cityGuideTitle")}
               </h3>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-ink-soft">
                 {t("step2.cityGuideDescription")}
               </p>
             </div>
@@ -392,7 +392,7 @@ const handlePackageSelect = (pkg: Package) => {
           <button
             type="button"
             onClick={focusCitySelect}
-            className="shrink-0 rounded-xl bg-[#143087] px-4 py-2 text-sm font-medium text-white hover:bg-[#0f2470]"
+            className="min-h-10 shrink-0 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white shadow-cta hover:bg-brand-950"
           >
             {t("step2.cityGuideCta")}
           </button>
@@ -401,13 +401,13 @@ const handlePackageSelect = (pkg: Package) => {
 
       {hasCityFilter && selectedCityName && (
         <div
-          className="flex flex-wrap items-center gap-2 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800"
+          className="flex flex-wrap items-center gap-2 rounded-2xl border border-success/30 bg-success-soft px-4 py-3 text-sm font-medium text-success-strong"
           role="status"
         >
           <Info className="w-4 h-4 shrink-0" aria-hidden />
           <span>{t("step2.citySelectedHint", { city: selectedCityName })}</span>
           {nearbyDoctorsCount > 0 && (
-            <span className="text-green-700/90">
+            <span className="text-success-strong/80">
               · {t("step2.nearbyDoctorsCount", { count: nearbyDoctorsCount })}
             </span>
           )}
@@ -424,11 +424,11 @@ const handlePackageSelect = (pkg: Package) => {
         >
       {/* Search & Filters */}
       <div
-        className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-md lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto"
+        className="overflow-hidden rounded-3xl border border-line-soft bg-white shadow-soft lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto"
         data-tour="tour-doctor-filters"
       >
         {/* Search */}
-        <div className="border-b border-gray-100 bg-gradient-to-l from-[#eff6fe]/80 to-white px-4 py-4 sm:px-5">
+        <div className="border-b border-line-soft bg-gradient-to-l from-sky-100/80 to-white px-4 py-4 sm:px-5">
           <label htmlFor="doctor-search" className={filterLabelClass}>
             {t("step2.searchLabel")}
           </label>
@@ -439,10 +439,10 @@ const handlePackageSelect = (pkg: Package) => {
               placeholder={t("step2.searchPlaceholder")}
               value={searchQuery}
               onChange={(e) => handleSearch(e.target.value)}
-              className="h-12 w-full rounded-xl border border-gray-200 bg-white pe-12 ps-4 text-sm shadow-sm transition-all placeholder:text-gray-400 hover:border-[#62a0f6]/40 focus:border-[#62a0f6] focus:outline-none focus:ring-2 focus:ring-[#62a0f6]/25"
+              className="h-12 w-full rounded-xl border border-line-soft bg-white pe-12 ps-4 text-sm shadow-xs transition-all placeholder:text-ink-subtle hover:border-sky/40 focus:border-sky focus:outline-none focus:ring-2 focus:ring-sky/25"
               aria-label={t("step2.searchLabel")}
             />
-            <span className="pointer-events-none absolute end-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg bg-[#eff6fe] text-[#62a0f6]">
+            <span className="pointer-events-none absolute end-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg bg-sky-100 text-sky">
               <Search className="h-4 w-4" aria-hidden />
             </span>
           </div>
@@ -454,20 +454,20 @@ const handlePackageSelect = (pkg: Package) => {
           aria-controls="doctor-filters-panel"
           aria-label={t("step2.toggleFilters")}
           onClick={() => setFiltersOpen((open) => !open)}
-          className="flex w-full items-center justify-between gap-3 px-4 py-3 text-start transition hover:bg-[#eff6fe]/70 sm:px-5"
+          className="flex w-full items-center justify-between gap-3 px-4 py-3 text-start transition hover:bg-sky-100/70 sm:px-5"
         >
-          <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#143087]">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#eff6fe]">
-              <SlidersHorizontal className="h-4 w-4 text-[#62a0f6]" aria-hidden />
+          <span className="inline-flex items-center gap-2 text-sm font-semibold text-brand">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-100">
+              <SlidersHorizontal className="h-4 w-4 text-sky" aria-hidden />
             </span>
             {t("step2.filters")}
             {activeFilterCount > 0 ? (
-              <span className="rounded-full bg-[#62a0f6] px-2 py-0.5 text-[11px] font-bold text-white">
+              <span className="rounded-full bg-sky px-2 py-0.5 text-[11px] font-bold text-white">
                 {activeFilterCount}
               </span>
             ) : null}
           </span>
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-gray-500">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-ink-muted">
             {filtersOpen ? t("step2.hideAdvancedFilters") : t("step2.showAdvancedFilters")}
             <ChevronDown
               className={`h-4 w-4 transition-transform ${filtersOpen ? "rotate-180" : ""}`}
@@ -477,24 +477,24 @@ const handlePackageSelect = (pkg: Package) => {
         </button>
 
         {filtersOpen ? (
-        <div id="doctor-filters-panel" className="border-t border-gray-100 p-4 sm:p-5">
+        <div id="doctor-filters-panel" className="border-t border-line-soft p-4 sm:p-5">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
             {/* City */}
             <div
               className={`${
-                !hasCityFilter ? "rounded-2xl bg-[#eff6fe]/60 p-3 ring-1 ring-[#62a0f6]/30" : ""
+                !hasCityFilter ? "rounded-2xl bg-sky-100/60 p-3 ring-1 ring-sky/30" : ""
               }`}
             >
               <label
                 htmlFor="doctor-city-filter"
                 className={`${filterLabelClass} ${
-                  !hasCityFilter ? "!text-[#143087]" : ""
+                  !hasCityFilter ? "!text-brand" : ""
                 }`}
               >
                 <span className="inline-flex items-center gap-1">
                   <MapPin className="h-3.5 w-3.5" />
                   {t("step2.citySort")}
-                  {!hasCityFilter && <span className="text-[#62a0f6]">*</span>}
+                  {!hasCityFilter && <span className="text-sky">*</span>}
                 </span>
               </label>
               <div className="relative">
@@ -514,7 +514,7 @@ const handlePackageSelect = (pkg: Package) => {
                   }
                   className={`${filterSelectClass} ${
                     !hasCityFilter
-                      ? "!border-[#62a0f6]/60 !bg-white !ring-2 !ring-[#62a0f6]/20"
+                      ? "!border-sky/60 !bg-white !ring-2 !ring-sky/20"
                       : ""
                   }`}
                   aria-label={t("step2.citySort")}
@@ -528,12 +528,12 @@ const handlePackageSelect = (pkg: Package) => {
                   ))}
                 </select>
                 <ChevronDown
-                  className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
+                  className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle"
                   aria-hidden
                 />
               </div>
               {!hasCityFilter && (
-                <p id="city-filter-hint" className="mt-1.5 text-xs leading-snug text-[#62a0f6]">
+                <p id="city-filter-hint" className="mt-1.5 text-xs leading-snug text-sky-700">
                   {t("step2.cityFilterHint")}
                 </p>
               )}
@@ -559,7 +559,7 @@ const handlePackageSelect = (pkg: Package) => {
                   <option value="female">{t("step1.female")}</option>
                 </select>
                 <ChevronDown
-                  className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
+                  className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle"
                   aria-hidden
                 />
               </div>
@@ -590,7 +590,7 @@ const handlePackageSelect = (pkg: Package) => {
                   ))}
                 </select>
                 <ChevronDown
-                  className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
+                  className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle"
                   aria-hidden
                 />
               </div>
@@ -615,7 +615,7 @@ const handlePackageSelect = (pkg: Package) => {
                   <option value="10">{t("step2.moreThan10")}</option>
                 </select>
                 <ChevronDown
-                  className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
+                  className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle"
                   aria-hidden
                 />
               </div>
@@ -634,22 +634,22 @@ const handlePackageSelect = (pkg: Package) => {
         <div className="mb-3 flex items-end justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#eff6fe] text-[#62a0f6]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-100 text-sky">
                 <Gift className="h-4 w-4" aria-hidden />
               </span>
-              <h3 className="text-lg font-bold text-[#143087]">{t("step2.packages")}</h3>
-              <span className="rounded-full bg-[#eff6fe] px-2.5 py-0.5 text-[11px] font-semibold text-[#62a0f6]">
+              <h3 className="text-lg font-bold text-brand">{t("step2.packages")}</h3>
+              <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700">
                 {t("step2.packagesOptional")}
               </span>
             </div>
-            <p className="mt-1 text-sm text-gray-500">{t("step2.packagesHint")}</p>
+            <p className="mt-1 text-sm text-ink-muted">{t("step2.packagesHint")}</p>
           </div>
           {!isPackagesEmpty && (packagesData?.data?.length ?? 0) > 1 ? (
             <div className="flex shrink-0 gap-2">
               <button
                 type="button"
                 onClick={() => scrollPackages(true)}
-                className="booking-step2-pkg-prev flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white text-[#143087] shadow-sm transition hover:border-[#62a0f6] hover:bg-[#eff6fe] disabled:opacity-30"
+                className="booking-step2-pkg-prev flex h-10 w-10 items-center justify-center rounded-full border border-line-soft bg-white text-brand shadow-xs transition hover:border-sky hover:bg-sky-100 disabled:opacity-30"
                 aria-label={t("step2.previous")}
               >
                 <ChevronLeft className="h-5 w-5 rtl:rotate-180" aria-hidden />
@@ -657,7 +657,7 @@ const handlePackageSelect = (pkg: Package) => {
               <button
                 type="button"
                 onClick={() => scrollPackages(false)}
-                className="booking-step2-pkg-next flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white text-[#143087] shadow-sm transition hover:border-[#62a0f6] hover:bg-[#eff6fe] disabled:opacity-30"
+                className="booking-step2-pkg-next flex h-10 w-10 items-center justify-center rounded-full border border-line-soft bg-white text-brand shadow-xs transition hover:border-sky hover:bg-sky-100 disabled:opacity-30"
                 aria-label={t("step2.next")}
               >
                 <ChevronRight className="h-5 w-5 rtl:rotate-180" aria-hidden />
@@ -667,10 +667,10 @@ const handlePackageSelect = (pkg: Package) => {
         </div>
 
         {bookingData.selectedPackage ? (
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#62a0f6]/30 bg-[#eff6fe] px-4 py-2.5">
-            <p className="text-sm text-[#143087]">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-sky/30 bg-sky-100 px-4 py-2.5">
+            <p className="text-sm text-brand">
               <span className="font-semibold">{bookingData.selectedPackage.name}</span>
-              <span className="mx-1.5 text-[#62a0f6]">·</span>
+              <span className="mx-1.5 text-sky">·</span>
               <span className="font-bold">
                 {bookingData.selectedPackage.price} {t("step2.price")}
               </span>
@@ -678,7 +678,7 @@ const handlePackageSelect = (pkg: Package) => {
             <button
               type="button"
               onClick={() => handlePackageSelect(bookingData.selectedPackage as Package)}
-              className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-medium text-gray-600 ring-1 ring-gray-200 hover:text-[#143087]"
+              className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-medium text-ink-soft ring-1 ring-line-soft hover:text-brand"
             >
               <X className="h-3.5 w-3.5" aria-hidden />
               {t("step2.clearPackage")}
@@ -687,7 +687,7 @@ const handlePackageSelect = (pkg: Package) => {
         ) : null}
 
         {isPackagesEmpty ? (
-          <p className="rounded-3xl border border-dashed border-gray-200 bg-white px-5 py-8 text-center text-sm text-gray-500">
+          <p className="rounded-3xl border border-dashed border-line-soft bg-white px-5 py-8 text-center text-sm text-ink-muted">
             {t("step2.noPackages")}
           </p>
         ) : (
@@ -708,15 +708,15 @@ const handlePackageSelect = (pkg: Package) => {
                   <button
                     type="button"
                     onClick={() => handlePackageSelect(pkg)}
-                    className={`group flex h-full w-full flex-col overflow-hidden rounded-3xl border bg-white text-start shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(20,48,135,0.12)] ${
+                    className={`group flex h-full w-full flex-col overflow-hidden rounded-3xl border bg-white text-start shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover ${
                       isSelected
-                        ? "border-[#62a0f6] ring-2 ring-[#62a0f6]/25"
-                        : "border-gray-100"
+                        ? "border-sky ring-2 ring-sky/25"
+                        : "border-line-soft"
                     }`}
                     aria-pressed={isSelected}
                     aria-label={`${t("step2.selectPackage")} ${pkg.name}`}
                   >
-                    <div className="relative h-28 w-full bg-[#eff6fe] sm:h-32">
+                    <div className="relative h-28 w-full bg-sky-100 sm:h-32">
                       {pkgImage ? (
                         <img
                           src={pkgImage}
@@ -724,15 +724,15 @@ const handlePackageSelect = (pkg: Package) => {
                           className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                         />
                       ) : (
-                        <div className="flex h-full items-center justify-center text-[#62a0f6]">
+                        <div className="flex h-full items-center justify-center text-sky">
                           <Gift className="h-10 w-10" aria-hidden />
                         </div>
                       )}
                       <span
                         className={`absolute end-3 top-3 rounded-full px-2.5 py-1 text-[10px] font-semibold text-white ${
                           String(pkg.type).toLowerCase() === "offer"
-                            ? "bg-green-600"
-                            : "bg-[#62a0f6]"
+                            ? "bg-success"
+                            : "bg-sky"
                         }`}
                       >
                         {String(pkg.type).toLowerCase() === "offer"
@@ -740,38 +740,38 @@ const handlePackageSelect = (pkg: Package) => {
                           : t("step2.packageType")}
                       </span>
                       {isSelected ? (
-                        <span className="absolute start-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#143087] px-2.5 py-1 text-[11px] font-semibold text-white">
+                        <span className="absolute start-3 top-3 inline-flex items-center gap-1 rounded-full bg-brand px-2.5 py-1 text-[11px] font-semibold text-white">
                           <Check className="h-3.5 w-3.5" aria-hidden />
                           {t("step2.packageChosen")}
                         </span>
                       ) : null}
                     </div>
                     <div className="flex flex-1 flex-col p-4">
-                      <p className="line-clamp-2 min-h-10 text-sm font-semibold leading-snug text-[#1e1e1e] sm:text-base">
+                      <p className="line-clamp-2 min-h-10 text-sm font-semibold leading-snug text-ink sm:text-base">
                         {pkg.name}
                       </p>
                       {pkg.sessions_count ? (
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-ink-muted">
                           {t("step2.sessionsCountShort", { count: pkg.sessions_count })}
                         </p>
                       ) : null}
                       <div className="mt-auto flex items-end justify-between gap-2 pt-3">
                         <div>
-                          <p className="text-lg font-bold text-[#62a0f6]">
+                          <p className="text-lg font-bold text-sky">
                             {pkg.price}{" "}
-                            <span className="text-xs font-medium text-gray-500">
+                            <span className="text-xs font-medium text-ink-muted">
                               {t("step2.price")}
                             </span>
                           </p>
                           {pkg.discount ? (
-                            <p className="text-xs text-gray-400 line-through">{pkg.discount}</p>
+                            <p className="text-xs text-ink-subtle line-through">{pkg.discount}</p>
                           ) : null}
                         </div>
                         <span
                           className={`rounded-xl px-3 py-1.5 text-xs font-semibold ${
                             isSelected
-                              ? "bg-[#143087] text-white"
-                              : "bg-[#eff6fe] text-[#143087]"
+                              ? "bg-brand text-white"
+                              : "bg-sky-100 text-brand"
                           }`}
                         >
                           {isSelected ? t("step2.packageChosen") : t("step2.selectPackage")}
@@ -788,8 +788,8 @@ const handlePackageSelect = (pkg: Package) => {
 
       <div ref={resultsRef} className="scroll-mt-24">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xl font-bold text-[#143087]">{t("step2.results")}</h2>
-            <span className="rounded-full bg-white px-3 py-1 text-sm text-gray-600 ring-1 ring-gray-100">
+            <h2 className="text-xl font-bold text-brand">{t("step2.results")}</h2>
+            <span className="rounded-full bg-white px-3 py-1 text-sm text-ink-soft ring-1 ring-line-soft">
               {filteredDoctors.length
                 ? `${t("step2.showingDoctors", {
                     from: resultsFrom,
@@ -801,23 +801,23 @@ const handlePackageSelect = (pkg: Package) => {
           </div>
 
           {isLoading ? (
-            <div className="flex justify-center items-center rounded-2xl border border-gray-100 bg-white py-12 shadow-sm">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#62a0f6]"></div>
+            <div className="flex justify-center items-center rounded-3xl border border-line-soft bg-white py-12 shadow-xs">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-sky"></div>
             </div>
           ) : isDoctorsEmpty ? (
-            <div className="rounded-2xl border border-gray-100 bg-white p-6 text-center text-gray-600 shadow-sm">
+            <div className="rounded-3xl border border-dashed border-line bg-white p-8 text-center text-ink-soft">
               {t("step2.noDoctors")}
               <button
                 type="button"
                 onClick={onPrev}
-                className="mt-4 px-6 py-3 bg-[#62a0f6] text-white rounded-lg hover:bg-[#5090e6]"
+                className="mt-4 min-h-11 rounded-xl bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-950"
               >
                 {t("step2.backToSpecialty")}
               </button>
             </div>
           ) : (
             <div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
               {paginatedDoctors.map((doctor: any) => {
                 const img = getDoctorImage(doctor);
                 const rateNum = toNum(doctor?.rate, 4);
@@ -835,38 +835,38 @@ const handlePackageSelect = (pkg: Package) => {
                 return (
                   <article
                     key={doctor.id}
-                    className={`flex h-full flex-col overflow-hidden rounded-3xl border bg-white shadow-[0_8px_30px_rgba(20,48,135,0.05)] transition-all ${
+                    className={`group flex h-full flex-col overflow-hidden rounded-3xl border bg-white shadow-soft transition-all duration-300 ${
                       isSelected
-                        ? "border-[#62a0f6] ring-2 ring-[#62a0f6]/20"
-                        : "border-[#e6eef8] hover:border-[#62a0f6]/40 hover:shadow-[0_16px_36px_rgba(20,48,135,0.1)]"
+                        ? "border-sky ring-2 ring-sky/20"
+                        : "border-line-soft hover:-translate-y-0.5 hover:border-sky/40 hover:shadow-card-hover"
                     }`}
                     aria-selected={isSelected}
                   >
-                    <div className="relative h-36 w-full bg-[#eff6fe] sm:h-40">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-sky-100">
                       <Image
                         src={img}
                         alt={doctor?.name ?? ""}
-                        width={320}
-                        height={160}
-                        className="h-full w-full object-cover"
+                        width={400}
+                        height={300}
+                        className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
                       />
                       {isSelected ? (
-                        <span className="absolute end-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#143087] text-white shadow">
+                        <span className="absolute end-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-brand text-white shadow">
                           <Check className="h-4 w-4" aria-hidden />
                         </span>
                       ) : null}
                       {inYourCity ? (
-                        <span className="absolute start-2 top-2 rounded-full border border-[#62a0f6]/30 bg-white/95 px-2 py-0.5 text-[10px] font-medium text-[#62a0f6]">
+                        <span className="absolute start-2 top-2 rounded-full border border-sky/30 bg-white/95 px-2 py-0.5 text-[10px] font-medium text-sky-700">
                           {t("step2.inYourCity")}
                         </span>
                       ) : null}
                     </div>
 
-                    <div className="flex flex-1 flex-col p-3.5">
-                      <h3 className="line-clamp-1 text-sm font-semibold text-[#1e1e1e]">
+                    <div className="flex flex-1 flex-col p-3 sm:p-4">
+                      <h3 className="line-clamp-1 text-sm font-bold text-ink sm:text-body">
                         {doctor?.name}
                       </h3>
-                      <p className="mt-0.5 line-clamp-1 text-xs text-gray-600">{specialist}</p>
+                      <p className="mt-0.5 line-clamp-1 text-xs text-ink-soft">{specialist}</p>
                       <div className="mt-1.5 flex items-center gap-1">
                         <div className="flex">
                           {Array.from({ length: 5 }).map((_, i) => (
@@ -874,32 +874,32 @@ const handlePackageSelect = (pkg: Package) => {
                               key={i}
                               className={`h-3 w-3 ${
                                 i < starCount
-                                  ? "fill-yellow-400 text-yellow-400"
-                                  : "text-gray-200"
+                                  ? "fill-amber-400 text-amber-400"
+                                  : "text-line"
                               }`}
                               aria-hidden
                             />
                           ))}
                         </div>
-                        <span className="text-[11px] font-medium text-gray-600">{rateNum}</span>
+                        <span className="text-[11px] font-medium text-ink-soft">{rateNum}</span>
                       </div>
-                      <div className="mt-2 flex flex-col gap-1 text-[11px] text-gray-500">
+                      <div className="mt-2 flex flex-col gap-1 text-[11px] text-ink-muted">
                         <span className="inline-flex items-center gap-1">
-                          <Clock className="h-3 w-3 shrink-0 text-[#62a0f6]" aria-hidden />
+                          <Clock className="h-3 w-3 shrink-0 text-sky" aria-hidden />
                           {toNum(doctor?.experience, 0)} {t("step2.years")}
                         </span>
                         {cityName ? (
                           <span className="inline-flex items-center gap-1">
-                            <MapPin className="h-3 w-3 shrink-0 text-[#62a0f6]" aria-hidden />
+                            <MapPin className="h-3 w-3 shrink-0 text-sky" aria-hidden />
                             <span className="line-clamp-1">{cityName}</span>
                           </span>
                         ) : null}
                       </div>
 
-                      <div className="mt-auto border-t border-gray-100 pt-3">
-                        <p className="text-base font-bold text-[#62a0f6]">
+                      <div className="mt-auto border-t border-line-soft pt-3">
+                        <p className="text-lg font-bold text-brand">
                           {toNum(doctor?.session_price, 0)}
-                          <span className="ms-1 text-xs font-medium text-gray-500">
+                          <span className="ms-1 text-xs font-medium text-ink-muted">
                             {t("step2.price")}
                           </span>
                         </p>
@@ -907,7 +907,7 @@ const handlePackageSelect = (pkg: Package) => {
                           <button
                             type="button"
                             onClick={() => handleDoctorSelect(doctor)}
-                            className="w-full rounded-xl bg-[#143087] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#0f2470]"
+                            className="min-h-10 w-full rounded-xl bg-brand px-3 py-2 text-sm font-semibold text-white shadow-cta transition hover:bg-brand-950 active:scale-[0.98]"
                             aria-label={`${t("step2.selectDoctor")} ${doctor?.name ?? ""}`}
                           >
                             {t("step2.selectDoctor")}
@@ -915,7 +915,7 @@ const handlePackageSelect = (pkg: Package) => {
                           <button
                             type="button"
                             onClick={() => onOpenProfile(doctor)}
-                            className="w-full rounded-xl border border-[#d7e4f8] px-3 py-1.5 text-xs font-medium text-[#143087] transition hover:bg-[#eff6fe]"
+                            className="min-h-10 w-full rounded-xl border border-line px-3 py-1.5 text-sm font-semibold text-brand transition hover:border-sky hover:bg-sky-50"
                             aria-label={`${t("step2.viewProfile")} ${doctor?.name ?? ""}`}
                           >
                             {t("step2.viewProfile")}
@@ -937,7 +937,7 @@ const handlePackageSelect = (pkg: Package) => {
                     type="button"
                     onClick={() => goToPage(currentPage - 1)}
                     disabled={currentPage <= 1}
-                    className="inline-flex items-center gap-1 rounded-lg border px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-line bg-white px-3 py-2 text-sm font-semibold text-brand transition hover:border-sky disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <ChevronLeft className="h-4 w-4 rtl:rotate-180" aria-hidden />
                     {t("step2.previous")}
@@ -947,17 +947,17 @@ const handlePackageSelect = (pkg: Package) => {
                     return (
                       <span key={page} className="flex items-center gap-1.5">
                         {prev && page - prev > 1 ? (
-                          <span className="px-1 text-[#4a5568]">…</span>
+                          <span className="px-1 text-ink-soft">…</span>
                         ) : null}
                         <button
                           type="button"
                           onClick={() => goToPage(page)}
                           aria-current={page === currentPage ? "page" : undefined}
                           aria-label={t("step2.pageLabel", { page })}
-                          className={`min-w-10 rounded-lg px-3 py-2 text-sm ${
+                          className={`min-h-10 min-w-10 rounded-xl px-3 py-2 text-sm font-semibold transition ${
                             page === currentPage
-                              ? "bg-[#143087] text-white"
-                              : "border"
+                              ? "bg-brand text-white shadow-cta"
+                              : "border border-line bg-white text-ink-soft hover:border-sky"
                           }`}
                         >
                           {page}
@@ -969,7 +969,7 @@ const handlePackageSelect = (pkg: Package) => {
                     type="button"
                     onClick={() => goToPage(currentPage + 1)}
                     disabled={currentPage >= totalPages}
-                    className="inline-flex items-center gap-1 rounded-lg border px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-line bg-white px-3 py-2 text-sm font-semibold text-brand transition hover:border-sky disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     {t("step2.next")}
                     <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden />

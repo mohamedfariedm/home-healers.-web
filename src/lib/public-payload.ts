@@ -117,6 +117,7 @@ export function filterPublishedBlogs<T>(blogs: T[] | undefined | null): T[] {
 }
 
 export function slimBlogForHome(blog: any) {
+  const category = blog?.category;
   return {
     id: blog.id,
     name: blog.name,
@@ -126,6 +127,11 @@ export function slimBlogForHome(blog: any) {
     image: slimImage(blog.image),
     show_in_home_page: blog.show_in_home_page,
     redirect_url: blog.redirect_url ?? null,
+    category_id: blog.category_id ?? category?.id,
+    category: category
+      ? { id: category.id, slug: category.slug, name: category.name }
+      : undefined,
+    active: blog.active,
   };
 }
 
@@ -154,8 +160,44 @@ export function hydrateRelatedBlogs(
       id: item?.id ?? match?.id,
       image: item?.image || match?.image,
       redirect_url: item?.redirect_url ?? match?.redirect_url ?? null,
+      category: item?.category ?? match?.category,
+      category_id: item?.category_id ?? match?.category_id,
     });
   });
+}
+
+function blogCategoryId(blog: any): number | undefined {
+  const id = blog?.category?.id ?? blog?.category_id;
+  return id == null || id === "" ? undefined : Number(id);
+}
+
+/** Keep editor picks, then fill from the same category when fewer than three exist. */
+export function fillRelatedBlogs(
+  current: any,
+  related: unknown,
+  catalog: any[],
+  locale: string,
+  minimum = 3,
+) {
+  const selected = hydrateRelatedBlogs(related, catalog, locale).filter((item) =>
+    getBlogSlug(item, locale),
+  );
+  const categoryId = blogCategoryId(current);
+  if (selected.length >= minimum || categoryId == null) return selected;
+
+  const used = new Set<number>();
+  if (current?.id != null) used.add(Number(current.id));
+  for (const item of selected) {
+    if (item?.id != null) used.add(Number(item.id));
+  }
+
+  const extras = filterPublishedBlogs(catalog).filter((blog) => {
+    if (blog?.id != null && used.has(Number(blog.id))) return false;
+    if (!getBlogSlug(blog, locale)) return false;
+    return blogCategoryId(blog) === categoryId;
+  });
+
+  return [...selected, ...extras].slice(0, Math.max(minimum, selected.length));
 }
 
 export function slimServiceForList(

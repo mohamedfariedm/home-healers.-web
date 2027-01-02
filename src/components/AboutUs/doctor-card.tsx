@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { MapPin, Clock } from "lucide-react";
+import { MapPin, Clock, ArrowLeft } from "lucide-react";
 import type { Doctor } from "@/types/doctors";
 import { getDoctorImage, getExperienceText, getDoctorRating } from "@/utils/doctor-helpers";
 import { getDoctorCityName } from "@/lib/doctor-city";
@@ -15,12 +15,11 @@ interface DoctorCardProps {
   simplifyMotion?: boolean;
 }
 
-const DoctorCard: React.FC<DoctorCardProps> = ({ 
-  doctor, 
-  onClick, 
+const DoctorCard: React.FC<DoctorCardProps> = ({
+  doctor,
+  onClick,
   translations,
   locale,
-  simplifyMotion = false,
 }) => {
   const doctorImage = getDoctorImage(doctor);
   const rating = getDoctorRating(doctor);
@@ -28,85 +27,73 @@ const DoctorCard: React.FC<DoctorCardProps> = ({
   const cityName = getDoctorCityName(doctor, locale);
 
   return (
-    <div className="relative mx-auto h-[440px] w-full max-w-sm cursor-pointer group sm:h-[500px] lg:h-[520px] reveal transition-transform duration-300 hover:scale-[1.03]" role="button" tabIndex={0} data-gtm-event="doctor_profile_click" data-gtm-location="about_doctors" data-gtm-label={doctor.name} onClick={onClick} onKeyDown={(e) => {
+    <article
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-line-soft bg-white shadow-soft transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:border-sky/40 hover:shadow-card-hover reveal"
+      role="button"
+      tabIndex={0}
+      data-gtm-event="doctor_profile_click"
+      data-gtm-location="about_doctors"
+      data-gtm-label={doctor.name}
+      onClick={onClick}
+      onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           onClick();
         }
-      }}>
-      {/* Doctor Image */}
-      <div className="absolute top-0 left-1/2 z-10 h-[300px] w-[85%] -translate-x-1/2 sm:h-[360px] lg:h-[400px]">
+      }}
+    >
+      <div className="relative aspect-[4/3] overflow-hidden bg-sky-50">
         <div
-          className="w-full h-full bg-cover bg-center bg-no-repeat rounded-t-2xl shadow-lg group-hover:shadow-xl transition-shadow duration-300"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-500 ease-out-expo group-hover:scale-[1.04]"
           style={{ backgroundImage: `url(${doctorImage})` }}
         />
-        {/* Session Price Badge */}
-        <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full shadow-md">
-          <span className="text-sm font-semibold text-[#62a0f6]">
-            {doctor.session_price} {translations.currency}
-          </span>
+        <div className="absolute start-3 top-3 rounded-full bg-white/95 px-3 py-1 text-sm font-bold text-brand shadow-soft backdrop-blur-sm">
+          {doctor.session_price} {translations.currency}
         </div>
       </div>
 
-      {/* Background Card */}
-      <div className="absolute top-[15%] w-full h-[80%] bg-gradient-to-b from-[#eff6fe] to-white rounded-2xl shadow-lg group-hover:shadow-xl transition-shadow duration-300" />
+      <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+        <div className="min-w-0">
+          <h3 className="truncate text-base font-bold text-brand sm:text-lg">{doctor.name}</h3>
+          <p className="mt-0.5 truncate text-sm text-ink-soft">
+            {doctor.specialist || doctor.department}
+          </p>
+        </div>
 
-      {/* Content Section */}
-      <div className="absolute bottom-0 z-20 w-full rounded-b-2xl bg-gradient-to-r from-[#62a0f6] to-[#4f8ae8] p-4 text-white sm:p-6">
-        {/* Doctor Name */}
-        <h3 className="text-lg font-bold leading-6 text-center mb-2 line-clamp-1">
-          {doctor.name}
-        </h3>
-
-        {/* Specialization */}
-        <p className="text-sm font-light leading-5 text-center mb-3 opacity-90 line-clamp-1">
-          {doctor.specialist || doctor.department}
-        </p>
-
-        {/* Experience and location */}
-        <div className="flex items-center justify-center gap-4 mb-3 text-xs flex-wrap">
-          <div className="flex items-center gap-1">
-            <Clock size={12} />
-            <span>{experienceText}</span>
-          </div>
+        <div className="flex flex-wrap items-center gap-2 text-xs text-ink-soft">
+          <span className="inline-flex items-center gap-1 rounded-full bg-surface-subtle px-2.5 py-1">
+            <Clock className="size-3.5 text-sky-700" aria-hidden />
+            {experienceText}
+          </span>
           {(cityName || doctor.clinic_name) && (
-            <div className="flex items-center gap-1">
-              <MapPin size={12} />
-              <span className="line-clamp-1">{cityName || doctor.clinic_name}</span>
-            </div>
+            <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-surface-subtle px-2.5 py-1">
+              <MapPin className="size-3.5 shrink-0 text-sky-700" aria-hidden />
+              <span className="truncate">{cityName || doctor.clinic_name}</span>
+            </span>
           )}
         </div>
 
-        {/* Rating — CSS stars avoid 5 Lucide SVGs per card (about HTML was 1MB+) */}
-        <div className="flex items-center justify-center gap-2">
-          <div
-            className="flex items-center gap-0.5 text-[14px] leading-none tracking-tight"
-            aria-hidden
-          >
-            {[...Array(5)].map((_, i) => (
-              <span
-                key={i}
-                className={
-                  i < Math.floor(rating) ? "text-yellow-400" : "text-yellow-200"
-                }
-              >
-                ★
-              </span>
-            ))}
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-line-soft pt-3">
+          <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-0.5 text-[13px] leading-none" aria-hidden>
+              {[...Array(5)].map((_, i) => (
+                <span
+                  key={i}
+                  className={i < Math.floor(rating) ? "text-amber-400" : "text-line-strong"}
+                >
+                  ★
+                </span>
+              ))}
+            </div>
+            <span className="text-sm font-semibold text-ink">{rating}</span>
           </div>
-          <span className="text-sm font-medium">{rating}</span>
-        </div>
-      </div>
-
-      {/* Hover Overlay */}
-      <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl z-30 flex items-center justify-center">
-        <div className="bg-white/90 backdrop-blur-sm px-4 py-2 rounded-lg shadow-lg">
-          <span className="text-[#62a0f6] font-medium text-sm">
+          <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand">
             {translations.viewProfile}
+            <ArrowLeft className="hh-forward size-4" aria-hidden />
           </span>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

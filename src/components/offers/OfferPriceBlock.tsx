@@ -33,13 +33,13 @@ export default function OfferPriceBlock({
   return (
     <div className={cn("flex flex-col gap-1", className)}>
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+        <span className="text-xl font-bold tracking-tight text-brand">{current}</span>
         {previous ? (
-          <span className="text-sm text-[#4a5568] line-through">{previous}</span>
+          <span className="text-sm text-ink-subtle line-through decoration-danger/60">{previous}</span>
         ) : null}
-        <span className="text-lg font-bold text-[#143087]">{current}</span>
       </div>
       {savings && saveLabel ? (
-        <p className="text-sm font-medium text-emerald-700">
+        <p className="w-fit rounded-full bg-success-soft px-2.5 py-0.5 text-xs font-bold text-success-strong">
           {saveLabel.replace("{{amount}}", savings)}
         </p>
       ) : null}

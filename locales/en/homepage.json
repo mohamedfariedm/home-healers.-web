@@ -1,4 +1,21 @@
 {
+  "hh_home": {
+    "hero_eyebrow": "Licensed home healthcare in Saudi Arabia",
+    "hero_cta": "Book your session now",
+    "hero_secondary": "Explore specialties",
+    "rating_label": "Patient rating",
+    "floating_title": "Specialist on the way",
+    "floating_body": "Care plan tailored to you",
+    "how_eyebrow": "How it works",
+    "how_title": "Your session at home in 4 easy steps",
+    "how_desc": "From choosing a specialty to your first session, everything happens online in minutes.",
+    "steps": [
+      { "title": "Choose a specialty", "body": "Physiotherapy, speech therapy, nursing and more." },
+      { "title": "Pick your specialist", "body": "Compare licensed specialists, ratings and experience." },
+      { "title": "Set time and location", "body": "Choose the slot and address that suit you." },
+      { "title": "Pay and relax", "body": "Pay securely, in full or in instalments, and we come to you." }
+    ]
+  },
   "hero_title": "Start your day with a cup of happiness",
   "hero_subtitle": "At Nonda Coffee, we believe that coffee is more than just a drink; it's an experience that inspires you and gives your day a great start.",
   "contact_us": "Contact Us",

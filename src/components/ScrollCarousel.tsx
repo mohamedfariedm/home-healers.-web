@@ -106,8 +106,8 @@ export default function ScrollCarousel({
       <div className={cn("relative w-full", arrows && "group/car")}>
         {arrows && (
           <>
-            <button type="button" aria-label="Previous" onClick={() => scrollByPage(-1)} className="absolute left-0 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#62a0f6] shadow-lg backdrop-blur-sm transition-all hover:bg-[#62a0f6] hover:text-white md:flex lg:left-2 lg:h-12 lg:w-12"><ChevronLeft size={20} /></button>
-            <button type="button" aria-label="Next" onClick={() => scrollByPage(1)} className="absolute right-0 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#62a0f6] shadow-lg backdrop-blur-sm transition-all hover:bg-[#62a0f6] hover:text-white md:flex lg:right-2 lg:h-12 lg:w-12"><ChevronRight size={20} /></button>
+            <button type="button" aria-label="Previous" onClick={() => scrollByPage(-1)} className="absolute left-0 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-sky shadow-card backdrop-blur-sm transition-all hover:bg-sky hover:text-white md:flex lg:left-2 lg:h-12 lg:w-12"><ChevronLeft size={20} /></button>
+            <button type="button" aria-label="Next" onClick={() => scrollByPage(1)} className="absolute right-0 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-sky shadow-card backdrop-blur-sm transition-all hover:bg-sky hover:text-white md:flex lg:right-2 lg:h-12 lg:w-12"><ChevronRight size={20} /></button>
           </>
         )}
       <div
@@ -143,7 +143,7 @@ export default function ScrollCarousel({
               aria-label={`${i + 1}`}
               aria-current={i === active}
               onClick={() => goTo(i)}
-              className={cn("h-2.5 rounded-full transition-all duration-300", dotsVariant === "dot" && "w-2.5", dotsVariant === "pill" ? (i === active ? "w-6 bg-primary" : "w-2.5 bg-gray-300") : i === active ? "bg-primary" : "bg-gray-300")}
+              className={cn("h-2.5 rounded-full transition-all duration-300", dotsVariant === "dot" && "w-2.5", dotsVariant === "pill" ? (i === active ? "w-6 bg-primary" : "w-2.5 bg-line") : i === active ? "bg-primary" : "bg-line")}
             />
           ))}
         </div>

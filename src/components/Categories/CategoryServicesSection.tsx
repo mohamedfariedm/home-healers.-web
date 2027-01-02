@@ -1,10 +1,11 @@
 "use client";
 
 import { useMemo } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Stethoscope } from "lucide-react";
 import Link from "next/link";
 import { parseCmsHtml } from "@/lib/parse-cms-html";
 import { localePath } from "@/lib/offers";
+import { toSecureMediaUrl } from "@/lib/image-url";
 import {
   getActiveServices,
   getCategorySlug,
@@ -12,6 +13,8 @@ import {
   serviceHref,
 } from "@/lib/slugs";
 import type { Category, Service } from "@/types/booking";
+import EmptyState from "@/components/Shared/EmptyState";
+import { cn } from "@/lib/utils";
 
 const getLocalized = (value: unknown, loc: string) => {
   if (typeof value === "string") return value;
@@ -24,6 +27,14 @@ const getLocalized = (value: unknown, loc: string) => {
   return "";
 };
 
+const media = (...urls: Array<string | undefined>) => {
+  for (const url of urls) {
+    const secure = toSecureMediaUrl(url);
+    if (secure) return secure;
+  }
+  return "/assets/images/homehellers/Injury.svg";
+};
+
 const CategoryServicesSection = ({
   locale,
   category,
@@ -33,6 +44,7 @@ const CategoryServicesSection = ({
   category: Category;
   activeServiceSlug?: string;
 }) => {
+  const isRTL = locale === "ar";
   const categorySlug = getCategorySlug(category, locale);
   const services: Service[] = getActiveServices(category.services);
 
@@ -50,132 +62,131 @@ const CategoryServicesSection = ({
   const serviceTitle =
     getLocalized(activeService.name, locale) ||
     (locale === "ar" ? "خدمة غير متوفرة" : "Service unavailable");
-  const activeSlug = getServiceSlug(activeService, locale);
+  const heroImage = media(
+    activeService.image?.[0]?.original,
+    activeService.image?.[0]?.thumbnail,
+    category.image?.[0]?.original,
+  );
+
+  const bookingHref = `${localePath(locale, "/booking")}?categoryId=${category.id}${
+    activeService?.id ? `&serviceId=${activeService.id}` : ""
+  }`;
+
+  if (!services.length) {
+    return (
+      <div className="section-shell py-10">
+        <EmptyState
+          icon={<Stethoscope />}
+          title={
+            isRTL
+              ? "لا توجد خدمات في هذا التخصص حالياً."
+              : "No services in this category yet."
+          }
+        />
+      </div>
+    );
+  }
 
   return (
-    <div className="mx-auto mt-8 flex max-w-screen-xl flex-col gap-8 px-4 sm:mt-12 reveal">
-      <div className="flex flex-col items-center gap-4 text-center">
-        <div className="w-24 h-24 bg-[#eff6fe] rounded-full flex items-center justify-center overflow-hidden">
-          <img
-            src={
-              category.image?.[0]?.original ||
-              "/assets/images/homehellers/Injury.svg"
-            }
-            alt={category.name}
-            className="w-16 h-16 object-cover rounded-full"
-          />
-        </div>
-        <h2 className="text-2xl sm:text-3xl font-semibold text-[#1e1e1e]">
-          {category.name}
-        </h2>
-        <p className="text-gray-600">
-          {services.length}{" "}
-          {locale === "ar" ? "خدمة في هذا التخصص" : "services in this category"}
-        </p>
+    <div className="section-shell py-6 sm:py-10">
+      <div className="mb-5 flex gap-2 overflow-x-auto pb-1 scrollbar-none lg:hidden">
+        {services.map((service, idx) => {
+          const isActive = idx === activeIndex;
+          const serviceName = getLocalized(service.name, locale);
+          return (
+            <Link
+              key={service.id}
+              href={serviceHref(locale, categorySlug, getServiceSlug(service, locale))}
+              className={cn(
+                "inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm font-semibold transition",
+                isActive
+                  ? "border-brand bg-brand text-white shadow-cta"
+                  : "border-line bg-white text-brand hover:border-sky",
+              )}
+            >
+              {serviceName}
+            </Link>
+          );
+        })}
       </div>
 
-      {services.length > 0 ? (
-        <div className="flex flex-col lg:flex-row gap-8">
-          <div className="w-full lg:w-[380px] flex flex-col gap-4">
-            {services.map((service, idx) => {
-              const isActive = idx === activeIndex;
-              const serviceName = getLocalized(service.name, locale);
-              const href = serviceHref(
-                locale,
-                categorySlug,
-                getServiceSlug(service, locale),
-              );
-
-              return (
-                <Link
-                  key={service.id}
-                  href={href}
-                  className={`flex w-full items-center gap-3 rounded-2xl border p-3 text-start transition-all hover:-translate-y-0.5 ${
-                    isActive
-                      ? "border-[#62A0F6] bg-[#EFF6FE] shadow-[0_10px_24px_rgba(98,160,246,0.14)]"
-                      : "border-[#d7e4f8] bg-white hover:border-[#62A0F6]"
-                  }`}
-                >
-                  <div
-                    className={`w-10 h-10 flex items-center justify-center rounded-full ${
-                      isActive ? "bg-[#62A0F6]" : ""
-                    }`}
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(16rem,20rem)_minmax(0,1fr)] lg:gap-8">
+        <aside className="hidden lg:block lg:sticky lg:top-28">
+          <div className="rounded-4xl border border-line-soft bg-white p-4 shadow-card">
+            <p className="mb-3 px-2 text-sm font-semibold text-ink-soft">
+              {services.length}{" "}
+              {isRTL ? "خدمة في هذا التخصص" : "services in this category"}
+            </p>
+            <div className="flex max-h-[70vh] flex-col gap-2 overflow-y-auto pe-1">
+              {services.map((service, idx) => {
+                const isActive = idx === activeIndex;
+                const serviceName = getLocalized(service.name, locale);
+                return (
+                  <Link
+                    key={service.id}
+                    href={serviceHref(
+                      locale,
+                      categorySlug,
+                      getServiceSlug(service, locale),
+                    )}
+                    className={cn(
+                      "flex items-center gap-3 rounded-2xl border px-3 py-2.5 text-start transition",
+                      isActive
+                        ? "border-brand bg-brand text-white shadow-cta"
+                        : "border-transparent bg-surface-subtle text-brand hover:border-sky/40 hover:bg-sky-50",
+                    )}
                   >
                     <img
-                      src={
-                        service.icon?.[0]?.original ||
-                        service.image?.[0]?.thumbnail ||
-                        "/assets/images/homehellers/Injury.svg"
-                      }
-                      className="w-10 h-10 rounded-full object-cover"
-                      alt={serviceName}
+                      src={media(
+                        service.icon?.[0]?.original,
+                        service.image?.[0]?.thumbnail,
+                      )}
+                      alt=""
+                      className="size-10 shrink-0 rounded-xl object-cover"
                     />
-                  </div>
-                  <span className="text-[#62A0F6] text-base font-medium">
-                    {serviceName}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-
-          <div className="flex-1 flex flex-col gap-8">
-            <div
-              className="h-72 lg:h-[456px] bg-cover bg-no-repeat rounded-2xl"
-              style={{
-                backgroundImage: `url(${
-                  activeService.image?.[0]?.original ||
-                  "/assets/images/homehellers/Injury.svg"
-                })`,
-              }}
-              role="img"
-              aria-label={serviceTitle}
-            />
-            <div className="text-start flex flex-col gap-6">
-              <h2 className="text-2xl font-medium text-[#1e1e1e]">
-                {serviceTitle}
-              </h2>
-              <div className="text-lg leading-8 text-[#475467] overflow-hidden">
-                {activeService.description
-                  ? parseCmsHtml(activeService.description)
-                  : locale === "ar"
-                    ? "وصف الخدمة غير متوفر حالياً."
-                    : "Service description is not available."}
-              </div>
-              <div className="flex flex-wrap gap-3 self-end">
-                {activeSlug && !activeServiceSlug ? (
-                  <Link
-                    href={serviceHref(locale, categorySlug, activeSlug)}
-                    className="border border-[#143087] text-[#143087] flex items-center hover:scale-105 duration-300 transition-all justify-center gap-2 px-6 py-3 rounded-xl"
-                  >
-                    {locale === "ar" ? "عرض تفاصيل الخدمة" : "View Service Details"}
+                    <span className="text-sm font-semibold leading-5">{serviceName}</span>
                   </Link>
-                ) : null}
-                <Link
-                  href={`${localePath(locale, "/booking")}?categoryId=${category.id}${
-                    activeService?.id ? `&serviceId=${activeService.id}` : ""
-                  }`}
-                  data-gtm-event="booking_click"
-                  data-gtm-location="category_services"
-                  data-gtm-label={activeService?.name || category.name}
-                  className="bg-[#143087] text-white flex items-center hover:scale-105 duration-300 transition-all justify-center gap-2 px-6 py-3 rounded-xl"
-                >
-                  {locale === "ar"
-                    ? "احجز جلستك العلاجية الان"
-                    : "Book Your Therapy Session Now"}
-                  <ArrowLeft className="w-4 h-4" />
-                </Link>
-              </div>
+                );
+              })}
             </div>
           </div>
-        </div>
-      ) : (
-        <p className="text-center text-gray-600">
-          {locale === "ar"
-            ? "لا توجد خدمات في هذا التخصص حالياً."
-            : "No services in this category yet."}
-        </p>
-      )}
+        </aside>
+
+        <article className="min-w-0 overflow-hidden rounded-4xl border border-line-soft bg-white shadow-card reveal">
+          <div className="relative aspect-[16/9] bg-sky-50 sm:aspect-[2/1]">
+            <img
+              src={heroImage}
+              alt={serviceTitle}
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div className="flex flex-col gap-5 p-5 sm:p-8">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <p className="hh-eyebrow">{category.name}</p>
+                <h2 className="mt-3 text-heading font-bold text-brand">{serviceTitle}</h2>
+              </div>
+              <Link
+                href={bookingHref}
+                data-gtm-event="booking_click"
+                data-gtm-location="category_services"
+                data-gtm-label={activeService?.name || category.name}
+                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-2xl bg-brand px-5 font-semibold text-white shadow-cta transition hover:bg-brand-950 active:scale-[0.98]"
+              >
+                {isRTL ? "احجز جلستك العلاجية الان" : "Book Your Therapy Session Now"}
+                <ArrowLeft className="hh-forward size-4" aria-hidden />
+              </Link>
+            </div>
+            <div className="offer-prose category-prose max-w-none text-pretty text-ink-soft">
+              {activeService.description
+                ? parseCmsHtml(activeService.description)
+                : isRTL
+                  ? "وصف الخدمة غير متوفر حالياً."
+                  : "Service description is not available."}
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   );
 };

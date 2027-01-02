@@ -86,13 +86,13 @@ export default function Composer({ chat, locale }: { chat: SupportChatController
   const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
   const ss = String(seconds % 60).padStart(2, "0");
   const iconBtn =
-    "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-[#143087] disabled:opacity-40 disabled:hover:bg-transparent";
+    "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-muted transition hover:bg-brand-50 hover:text-brand disabled:opacity-40 disabled:hover:bg-transparent";
 
   if (recording) {
     return (
-      <div className="flex items-center gap-3 border-t border-gray-200 bg-white p-3">
-        <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-red-600" aria-hidden />
-        <span className="flex-1 text-sm text-gray-700" role="status">
+      <div className="flex items-center gap-3 border-t border-line-soft bg-white p-3">
+        <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-danger" aria-hidden />
+        <span className="flex-1 text-sm text-ink-soft" role="status">
           {t("recording")} {mm}:{ss}
         </span>
         <button type="button" onClick={() => stopRecording(true)} aria-label={t("cancelRecording")} className={iconBtn}>
@@ -102,7 +102,7 @@ export default function Composer({ chat, locale }: { chat: SupportChatController
           type="button"
           onClick={() => stopRecording(false)}
           aria-label={t("stopRecording")}
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-[#143087] text-white hover:bg-[#0f2468]"
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-950"
         >
           <Square className="h-4 w-4" aria-hidden />
         </button>
@@ -111,8 +111,8 @@ export default function Composer({ chat, locale }: { chat: SupportChatController
   }
 
   return (
-    <div className="border-t border-gray-200 bg-white p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-      {micError && <p role="alert" className="px-2 pb-1 text-xs text-red-600">{t("micDenied")}</p>}
+    <div className="border-t border-line-soft bg-white p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      {micError && <p role="alert" className="px-2 pb-1 text-xs text-danger">{t("micDenied")}</p>}
       <div className="flex items-end gap-1">
         <input
           ref={fileRef}
@@ -144,7 +144,7 @@ export default function Composer({ chat, locale }: { chat: SupportChatController
           disabled={!canSend}
           placeholder={t("composerPlaceholder")}
           aria-label={t("composerPlaceholder")}
-          className="max-h-28 min-h-[2.25rem] flex-1 resize-none rounded-2xl border border-gray-300 px-3 py-2 text-sm focus:border-[#2f6fd6] focus:outline-none focus:ring-2 focus:ring-[#2f6fd6]/30 disabled:bg-gray-50"
+          className="max-h-28 min-h-[2.25rem] flex-1 resize-none rounded-2xl border border-line px-3 py-2 text-sm focus:border-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-700/30 disabled:bg-surface-subtle"
         />
         {text.trim() ? (
           <button
@@ -152,7 +152,7 @@ export default function Composer({ chat, locale }: { chat: SupportChatController
             onClick={submit}
             disabled={!canSend}
             aria-label={t("send")}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#143087] text-white hover:bg-[#0f2468] disabled:opacity-40"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-950 disabled:opacity-40"
           >
             <Send className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
           </button>

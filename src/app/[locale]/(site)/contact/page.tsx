@@ -3,7 +3,8 @@ import React from "react";
 import ContactSection from "./_components/ContactForm";
 import MapComponent from "./_components/MapComponent";
 import Bannar from "@/components/home/Bannar";
-import { createMetadata } from "@/lib/seo";
+import { buildCanonicalUrl, createMetadata } from "@/lib/seo";
+import { createBreadcrumbSchema, createWebPageSchema, renderJsonLd } from "@/lib/seo/structured-data";
 import { PageHero } from "@/components/Shared/PageHero";
 import { localePath } from "@/lib/offers";
 import { getSettings } from "@/lib/cached-api";
@@ -35,6 +36,28 @@ async function page({ params }: { params: Promise<{ locale: string }> }) {
   );
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: renderJsonLd(
+            createWebPageSchema("ContactPage", {
+              name: t("hero.title"),
+              url: buildCanonicalUrl(locale, "/contact"),
+            }),
+          ),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: renderJsonLd(
+            createBreadcrumbSchema([
+              { name: t("hero.home"), url: buildCanonicalUrl(locale, "/") },
+              { name: t("hero.breadcrumb"), url: buildCanonicalUrl(locale, "/contact") },
+            ]),
+          ),
+        }}
+      />
       <div className="page-shell bg-white">
         <PageHero
           title={t("hero.title")}

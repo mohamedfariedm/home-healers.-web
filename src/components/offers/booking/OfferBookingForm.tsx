@@ -65,7 +65,7 @@ type OfferBookingFormProps = {
 };
 
 const fieldClass =
-  "h-12 w-full rounded-2xl border border-[#e4ebf7] bg-[#f8faff] px-4 text-base font-normal text-[#1e1e1e] outline-none transition-colors placeholder:text-[#9aa7c2] focus:border-[#143087] focus:bg-white focus:ring-2 focus:ring-[#143087]/15";
+  "h-12 w-full rounded-2xl border border-line-soft bg-brand-50 px-4 text-base font-normal text-ink outline-none transition-colors placeholder:text-ink-subtle focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/15";
 
 function SectionCard({
   icon: Icon,
@@ -86,13 +86,13 @@ function SectionCard({
     <section
       data-offer-field={dataOfferField}
       className={cn(
-        "flex min-h-full min-w-0 flex-col overflow-hidden rounded-[28px] border border-[#e8eef8] bg-white p-5 shadow-[0_12px_40px_rgba(20,48,135,0.06)] sm:p-6",
+        "flex min-h-full min-w-0 flex-col overflow-hidden rounded-[28px] border border-line-soft bg-white p-5 shadow-[0_12px_40px_rgba(20,48,135,0.06)] sm:p-6",
         className,
       )}
     >
       <div className="mb-5 flex items-center justify-between gap-3">
-        <h2 className="flex items-center gap-3 text-lg font-bold text-[#143087]">
-          <span className="flex size-11 items-center justify-center rounded-2xl bg-[#eef4ff] text-[#143087]">
+        <h2 className="flex items-center gap-3 text-lg font-bold text-brand">
+          <span className="flex size-11 items-center justify-center rounded-2xl bg-brand-100 text-brand">
             <Icon className="size-5" aria-hidden />
           </span>
           {title}
@@ -125,9 +125,9 @@ function ChoiceTile({
       className={cn(
         "flex min-h-[4.75rem] w-full flex-col items-start justify-center rounded-2xl border px-4 py-3 text-start transition-all",
         active
-          ? "border-[#143087] bg-[#143087] text-white shadow-md shadow-[#143087]/20"
-          : "border-[#e4ebf7] bg-[#f8faff] text-[#1e1e1e] hover:border-[#143087]/40 hover:bg-white",
-        disabled && "cursor-not-allowed opacity-40 hover:border-[#e4ebf7] hover:bg-[#f8faff]",
+          ? "border-brand bg-brand text-white shadow-soft shadow-brand/20"
+          : "border-line-soft bg-brand-50 text-ink hover:border-brand/40 hover:bg-white",
+        disabled && "cursor-not-allowed opacity-40 hover:border-line-soft hover:bg-brand-50",
         className,
       )}
     >
@@ -137,7 +137,7 @@ function ChoiceTile({
 }
 
 const errorRing =
-  "ring-2 ring-red-400 border-red-400 focus:border-red-500 focus:ring-red-400/30";
+  "ring-2 ring-danger/60 border-danger/60 focus:border-danger focus:ring-red-400/30";
 
 export default function OfferBookingForm({
   locale,
@@ -223,7 +223,7 @@ export default function OfferBookingForm({
     >
       <SectionCard icon={User} title={t("booking.patient")}>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <label className="flex scroll-mt-28 flex-col gap-1.5 text-sm font-medium text-[#1e1e1e]">
+          <label className="flex scroll-mt-28 flex-col gap-1.5 text-sm font-medium text-ink">
             {t("booking.name")}
             <input
               data-offer-field="name"
@@ -235,7 +235,7 @@ export default function OfferBookingForm({
               aria-invalid={errorField === "name"}
             />
           </label>
-          <label className="flex scroll-mt-28 flex-col gap-1.5 text-sm font-medium text-[#1e1e1e]">
+          <label className="flex scroll-mt-28 flex-col gap-1.5 text-sm font-medium text-ink">
             {t("booking.phone")}
             <input
               data-offer-field="phone"
@@ -248,7 +248,7 @@ export default function OfferBookingForm({
               aria-invalid={errorField === "phone"}
             />
           </label>
-          <label className="flex scroll-mt-28 flex-col gap-1.5 text-sm font-medium text-[#1e1e1e]">
+          <label className="flex scroll-mt-28 flex-col gap-1.5 text-sm font-medium text-ink">
             {t("booking.nationality")}
             <select
               data-offer-field="nationality"
@@ -273,7 +273,7 @@ export default function OfferBookingForm({
               ))}
             </select>
           </label>
-          <label className="flex scroll-mt-28 flex-col gap-1.5 text-sm font-medium text-[#1e1e1e]">
+          <label className="flex scroll-mt-28 flex-col gap-1.5 text-sm font-medium text-ink">
             {t("booking.birthDate")}
             <input
               data-offer-field="birthDate"
@@ -289,7 +289,7 @@ export default function OfferBookingForm({
             />
           </label>
           <div className="flex flex-col gap-1.5 sm:col-span-2">
-            <span className="text-sm font-medium text-[#1e1e1e]">{t("booking.gender")}</span>
+            <span className="text-sm font-medium text-ink">{t("booking.gender")}</span>
             <div className="grid grid-cols-2 gap-3">
               <ChoiceTile
                 active={guest.gender === "male"}
@@ -320,14 +320,14 @@ export default function OfferBookingForm({
         dataOfferField="address"
         className={cn(
           "scroll-mt-28",
-          errorField === "address" && "ring-2 ring-red-400",
+          errorField === "address" && "ring-2 ring-danger/60",
         )}
         extra={
           addresses.length > 0 ? (
             <button
               type="button"
               onClick={onAddAddress}
-              className="inline-flex items-center gap-1 rounded-full bg-[#eef4ff] px-3 py-1.5 text-sm font-semibold text-[#143087] hover:bg-[#dbe7ff]"
+              className="inline-flex items-center gap-1 rounded-full bg-brand-100 px-3 py-1.5 text-sm font-semibold text-brand hover:bg-brand-200"
             >
               <Plus className="size-4" aria-hidden />
               {t("booking.addAddress")}
@@ -340,15 +340,15 @@ export default function OfferBookingForm({
             type="button"
             onClick={onAddAddress}
             className={cn(
-              "flex min-h-[10rem] flex-1 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#c9d8f5] bg-[#f8faff] px-4 py-8 text-center transition-colors hover:border-[#143087] hover:bg-white",
-              errorField === "address" && "border-red-400 bg-red-50",
+              "flex min-h-[10rem] flex-1 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-line bg-brand-50 px-4 py-8 text-center transition-colors hover:border-brand hover:bg-white",
+              errorField === "address" && "border-danger/60 bg-danger-soft",
             )}
           >
-            <span className="mb-3 flex size-12 items-center justify-center rounded-2xl bg-white text-[#143087] shadow-sm">
+            <span className="mb-3 flex size-12 items-center justify-center rounded-2xl bg-white text-brand shadow-xs">
               <Plus className="size-5" aria-hidden />
             </span>
-            <p className="text-sm font-semibold text-[#143087]">{t("booking.addAddress")}</p>
-            <p className="mt-1 text-sm text-[#4a5568]">{t("booking.noAddresses")}</p>
+            <p className="text-sm font-semibold text-brand">{t("booking.addAddress")}</p>
+            <p className="mt-1 text-sm text-ink-soft">{t("booking.noAddresses")}</p>
           </button>
         ) : (
           <div className="grid grid-cols-2 gap-3">
@@ -362,8 +362,8 @@ export default function OfferBookingForm({
                   className={cn(
                     "flex min-h-[7.5rem] w-full flex-col rounded-2xl border p-4 text-start transition-all",
                     active
-                      ? "border-[#143087] bg-[#143087] text-white shadow-md shadow-[#143087]/20"
-                      : "border-[#e4ebf7] bg-[#f8faff] text-[#1e1e1e] hover:border-[#143087]/40 hover:bg-white",
+                      ? "border-brand bg-brand text-white shadow-soft shadow-brand/20"
+                      : "border-line-soft bg-brand-50 text-ink hover:border-brand/40 hover:bg-white",
                   )}
                 >
                   <p className="flex items-center gap-1.5 font-semibold">
@@ -381,7 +381,7 @@ export default function OfferBookingForm({
                   <p
                     className={cn(
                       "mt-2 line-clamp-2 text-sm",
-                      active ? "text-white/80" : "text-[#4a5568]",
+                      active ? "text-white/80" : "text-ink-soft",
                     )}
                   >
                     {[location.address, location.city, location.country]
@@ -401,34 +401,34 @@ export default function OfferBookingForm({
         dataOfferField="date"
         className={cn(
           "scroll-mt-28",
-          errorField === "date" && "ring-2 ring-red-400",
+          errorField === "date" && "ring-2 ring-danger/60",
         )}
       >
         <div
           className={cn(
             "mb-4 rounded-2xl border px-4 py-3 transition-colors",
             selectedDate
-              ? "border-[#143087]/25 bg-[#eef4ff]"
-              : "border-dashed border-[#c9d8f5] bg-[#f8faff]",
-            errorField === "date" && !selectedDate && "border-red-400 bg-red-50",
+              ? "border-brand/25 bg-brand-100"
+              : "border-dashed border-line bg-brand-50",
+            errorField === "date" && !selectedDate && "border-danger/60 bg-danger-soft",
           )}
         >
-          <p className="text-xs font-medium text-[#4a5568]">
+          <p className="text-xs font-medium text-ink-soft">
             {selectedDate ? t("booking.selectedDate") : t("booking.pickDateHint")}
           </p>
-          <p className="mt-1 text-base font-bold text-[#143087]">
+          <p className="mt-1 text-base font-bold text-brand">
             {selectedDate ? formatFullDate(selectedDate, locale) : "—"}
           </p>
         </div>
 
         <div className="mb-2 flex items-center justify-between gap-2">
-          <p className="text-sm font-semibold text-[#1e1e1e]">
+          <p className="text-sm font-semibold text-ink">
             {t("booking.quickDates")}
           </p>
           <button
             type="button"
             onClick={() => setShowCalendar((open) => !open)}
-            className="inline-flex items-center gap-1 rounded-full bg-[#eef4ff] px-3 py-1.5 text-sm font-semibold text-[#143087] transition-colors hover:bg-[#dbe7ff]"
+            className="inline-flex items-center gap-1 rounded-full bg-brand-100 px-3 py-1.5 text-sm font-semibold text-brand transition-colors hover:bg-brand-200"
           >
             {showCalendar ? t("booking.hideCalendar") : t("booking.openCalendar")}
             <ChevronDown
@@ -465,14 +465,14 @@ export default function OfferBookingForm({
                 className={cn(
                   "flex h-[4.75rem] w-[4.25rem] shrink-0 snap-center flex-col items-center justify-center rounded-2xl border px-1.5 transition-all",
                   active
-                    ? "border-[#143087] bg-[#143087] text-white shadow-md shadow-[#143087]/20"
-                    : "border-[#e4ebf7] bg-white text-[#1e1e1e] hover:border-[#143087]/40 hover:bg-[#f8faff]",
+                    ? "border-brand bg-brand text-white shadow-soft shadow-brand/20"
+                    : "border-line-soft bg-white text-ink hover:border-brand/40 hover:bg-brand-50",
                 )}
               >
                 <span
                   className={cn(
                     "max-w-full truncate text-[11px] font-medium",
-                    active ? "text-white/80" : "text-[#4a5568]",
+                    active ? "text-white/80" : "text-ink-soft",
                   )}
                 >
                   {label}
@@ -487,7 +487,7 @@ export default function OfferBookingForm({
 
         {showCalendar ? (
           <div
-            className="mt-4 flex animate-in fade-in-0 slide-in-from-top-2 justify-center rounded-2xl border border-[#e4ebf7] bg-white p-4 shadow-[0_8px_24px_rgba(20,48,135,0.06)] duration-200"
+            className="mt-4 flex animate-in fade-in-0 slide-in-from-top-2 justify-center rounded-2xl border border-line-soft bg-white p-4 shadow-[0_8px_24px_rgba(20,48,135,0.06)] duration-200"
             dir={isRtl ? "rtl" : "ltr"}
           >
             <Calendar
@@ -509,19 +509,19 @@ export default function OfferBookingForm({
                 month: "mx-auto w-fit gap-3",
                 nav: "absolute inset-x-0 top-0 z-10 flex h-11 w-full items-center justify-between",
                 button_previous:
-                  "z-10 inline-flex size-[2.75rem] items-center justify-center rounded-xl border border-[#e4ebf7] bg-white p-0 text-[#143087] hover:bg-[#eef4ff] rtl:[&>svg]:rotate-180",
+                  "z-10 inline-flex size-[2.75rem] items-center justify-center rounded-xl border border-line-soft bg-white p-0 text-brand hover:bg-brand-100 rtl:[&>svg]:rotate-180",
                 button_next:
-                  "z-10 inline-flex size-[2.75rem] items-center justify-center rounded-xl border border-[#e4ebf7] bg-white p-0 text-[#143087] hover:bg-[#eef4ff] rtl:[&>svg]:rotate-180",
+                  "z-10 inline-flex size-[2.75rem] items-center justify-center rounded-xl border border-line-soft bg-white p-0 text-brand hover:bg-brand-100 rtl:[&>svg]:rotate-180",
                 month_caption:
                   "relative mx-auto flex h-11 w-full items-center justify-center px-12",
-                caption_label: "text-center text-base font-bold text-[#143087]",
+                caption_label: "text-center text-base font-bold text-brand",
                 weekdays: "flex w-full justify-center",
                 weekday:
                   "flex size-[2.75rem] items-center justify-center rounded-md text-center text-[0.75rem] font-semibold text-[#7b879c]",
                 week: "mt-2 flex w-full justify-center",
                 day: "relative flex size-[2.75rem] items-center justify-center p-0 text-center group/day select-none",
-                today: "rounded-xl bg-[#eef4ff] text-[#143087]",
-                selected: "rounded-xl bg-[#143087] text-white",
+                today: "rounded-xl bg-brand-100 text-brand",
+                selected: "rounded-xl bg-brand text-white",
               }}
             />
           </div>
@@ -534,7 +534,7 @@ export default function OfferBookingForm({
         dataOfferField="time"
         className={cn(
           "scroll-mt-28",
-          errorField === "time" && "ring-2 ring-red-400",
+          errorField === "time" && "ring-2 ring-danger/60",
         )}
       >
         <div className="grid grid-cols-2 gap-3">
@@ -558,11 +558,11 @@ export default function OfferBookingForm({
             className={cn(
               "flex min-h-[3.75rem] w-full cursor-pointer flex-col items-center justify-center rounded-2xl border px-4 py-3",
               time && !isPresetTime
-                ? "border-[#143087] bg-[#143087] text-white shadow-md shadow-[#143087]/20"
-                : "border-[#e4ebf7] bg-[#f8faff] text-[#1e1e1e]",
+                ? "border-brand bg-brand text-white shadow-soft shadow-brand/20"
+                : "border-line-soft bg-brand-50 text-ink",
             )}
           >
-            <span className={cn("text-xs font-medium", time && !isPresetTime ? "text-white/80" : "text-[#4a5568]")}>
+            <span className={cn("text-xs font-medium", time && !isPresetTime ? "text-white/80" : "text-ink-soft")}>
               {t("booking.customTime")}
             </span>
             <input
@@ -575,7 +575,7 @@ export default function OfferBookingForm({
             />
           </label>
         </div>
-        <p className="mt-4 text-xs leading-relaxed text-[#4a5568]">
+        <p className="mt-4 text-xs leading-relaxed text-ink-soft">
           {t("booking.sessionLength")}
         </p>
       </SectionCard>
@@ -585,7 +585,7 @@ export default function OfferBookingForm({
         title={
           <span className="flex flex-wrap items-baseline gap-2">
             {t("booking.notes")}
-            <span className="text-sm font-normal text-[#4a5568]">
+            <span className="text-sm font-normal text-ink-soft">
               {t("booking.optional")}
             </span>
           </span>
@@ -619,9 +619,9 @@ export default function OfferBookingForm({
           }
           placeholder={t("booking.notesPlaceholder")}
           rows={4}
-          className="w-full rounded-2xl border border-[#e4ebf7] bg-[#f8faff] px-4 py-3 text-sm outline-none transition-colors placeholder:text-[#9aa7c2] focus:border-[#143087] focus:bg-white focus:ring-2 focus:ring-[#143087]/15"
+          className="w-full rounded-2xl border border-line-soft bg-brand-50 px-4 py-3 text-sm outline-none transition-colors placeholder:text-ink-subtle focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/15"
         />
-        <p className="mt-2 text-end text-xs text-[#4a5568]">
+        <p className="mt-2 text-end text-xs text-ink-soft">
           {notes.length}/{NOTES_MAX_LENGTH}
         </p>
       </SectionCard>

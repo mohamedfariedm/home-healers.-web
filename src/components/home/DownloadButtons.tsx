@@ -42,7 +42,7 @@ const DownloadButton: React.FC<DownloadButtonProps> = ({
       data-gtm-event="download_app_click"
       data-gtm-location="homepage_download_app"
       data-gtm-label={store}
-      className="flex w-full sm:w-[200px] py-4 px-5 gap-4 justify-center items-center bg-[#143087] rounded-2xl border border-[#1e1e1e] transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#62a0f6]"
+      className="flex w-full sm:w-[200px] py-4 px-5 gap-4 justify-center items-center bg-brand rounded-2xl border border-ink transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-sky"
     >
       <div className="flex gap-4 items-center">
         <div className="flex flex-col gap-1 items-start">

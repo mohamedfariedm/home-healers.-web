@@ -8,10 +8,12 @@ import { localePath } from "@/lib/offers";
 import { getPlainTextFromHtml } from "@/lib/parse-cms-html";
 import {
   buildCanonicalUrl,
-  buildLocalizedSlugAlternates,
+  buildExactSlugAlternates,
   createMetadata,
   getLocalizedValue,
 } from "@/lib/seo";
+import { resolveSocialImage } from "@/lib/seo/social-image";
+import { createBreadcrumbSchema, renderJsonLd } from "@/lib/seo/structured-data";
 import {
   categoryHref,
   getActiveServices,
@@ -71,10 +73,10 @@ export async function generateMetadata({
     getLocalizedValue(loaded.category.og_title, locale) || title;
   const ogDescription =
     getLocalizedValue(loaded.category.og_description, locale) || description;
-  const image =
+  const image = resolveSocialImage(
     loaded.category.image?.[0]?.original ||
-    loaded.category.icon?.[0]?.original ||
-    "/assets/images/favicon.ico";
+      loaded.category.icon?.[0]?.original,
+  );
 
   const baseMeta = createMetadata(
     null,
@@ -90,11 +92,7 @@ export async function generateMetadata({
     description,
     alternates: {
       canonical,
-      languages: buildLocalizedSlugAlternates(
-        "/categories",
-        loaded.category.slug,
-        categorySlug,
-      ),
+      languages: buildExactSlugAlternates("/categories", loaded.category.slug),
     },
     openGraph: {
       ...baseMeta.openGraph,
@@ -135,8 +133,25 @@ export default async function CategoryDetailPage({
     (b: { page: string }) => b.page === "categories",
   );
 
+  const categoryUrl = buildCanonicalUrl(
+    locale,
+    `/categories/${encodeURIComponent(categorySlug || loaded.requestedSlug)}`,
+  );
+
   return (
-    <div className="page-shell bg-white pb-12">
+    <div className="page-shell bg-ice-gradient pb-24 sm:pb-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: renderJsonLd(
+            createBreadcrumbSchema([
+              { name: t("categories.hero.home", { ns: "common" }), url: buildCanonicalUrl(locale, "/") },
+              { name: t("categories.hero.breadcrumb", { ns: "common" }), url: buildCanonicalUrl(locale, "/categories") },
+              { name: loaded.category.name, url: categoryUrl },
+            ]),
+          ),
+        }}
+      />
       <PageHero
         title={loaded.category.name}
         breadcrumbItems={[

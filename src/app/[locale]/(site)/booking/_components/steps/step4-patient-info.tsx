@@ -199,13 +199,13 @@ export default function Step4PatientInfo({
   const getFileIcon = (file: File) => {
     const extension = file.name.split(".").pop()?.toLowerCase();
     if (["jpg", "jpeg", "png"].includes(extension || "")) {
-      return <Paperclip className="w-6 h-6 text-[#62a0f6]" />;
+      return <Paperclip className="w-6 h-6 text-sky" />;
     } else if (["txt", "doc", "docx", "pdf"].includes(extension || "")) {
-      return <FileText className="w-6 h-6 text-[#62a0f6]" />;
+      return <FileText className="w-6 h-6 text-sky" />;
     } else if (["webm", "mp3", "wav", "m4a"].includes(extension || "")) {
-      return <Mic className="w-6 h-6 text-[#62a0f6]" />;
+      return <Mic className="w-6 h-6 text-sky" />;
     }
-    return <Paperclip className="w-6 h-6 text-[#62a0f6]" />;
+    return <Paperclip className="w-6 h-6 text-sky" />;
   };
 
   const getFileSize = (size: number) => {
@@ -217,33 +217,33 @@ export default function Step4PatientInfo({
   return (
     <div className="space-y-6" data-tour="tour-patient" data-booking-step>
       {bookingData.selectedDoctor && (
-        <div className="bg-white rounded-2xl shadow-md p-6">
-          <h2 className="text-xl font-bold mb-4">{t("step4.selectedDoctorInfo") || "بيانات الطبيب المختار"}</h2>
-          <div className="flex items-center gap-4 p-4 bg-[#eff6fe] rounded-lg">
-            <div className="w-16 h-16 bg-[#62a0f6] rounded-full flex items-center justify-center">
+        <div className="rounded-4xl border border-line-soft bg-white p-4 shadow-card sm:p-6">
+          <h2 className="text-heading-sm font-bold text-brand mb-4">{t("step4.selectedDoctorInfo") || "بيانات الطبيب المختار"}</h2>
+          <div className="flex items-center gap-4 p-4 bg-sky-100 rounded-xl">
+            <div className="w-16 h-16 bg-sky rounded-full flex items-center justify-center">
               <User className="w-8 h-8 text-white" />
             </div>
             <div>
               <h3 className="font-semibold text-lg">{bookingData.selectedDoctor.name}</h3>
-              <p className="text-gray-600">
+              <p className="text-ink-soft">
                 {resolveBookingSpecialtyLabel(
                   bookingData,
                   locale,
                   bookingData.selectedDoctor.doctor_role || "",
                 )}
               </p>
-              <p className="text-sm text-gray-500">{bookingData.selectedDoctor.clinic_name}</p>
+              <p className="text-sm text-ink-muted">{bookingData.selectedDoctor.clinic_name}</p>
             </div>
           </div>
         </div>
       )}
 
-      <div className="bg-white rounded-2xl shadow-md p-6">
+      <div className="rounded-4xl border border-line-soft bg-white p-4 shadow-card sm:p-6">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl font-bold">{t("step4.selectPatients")}</h2>
+          <h2 className="text-heading-sm font-bold text-brand">{t("step4.selectPatients")}</h2>
           <button
             onClick={() => onOpenAddPatient()}
-            className="flex items-center gap-2 px-4 py-2 bg-[#62a0f6] text-white rounded-lg hover:bg-[#5090e6]"
+            className="flex items-center gap-2 px-4 py-2 bg-brand text-white rounded-xl font-semibold hover:bg-brand-950"
           >
             <Plus className="w-5 h-5" />
             {t("step4.addPatient")}
@@ -251,20 +251,20 @@ export default function Step4PatientInfo({
         </div>
 
         {bookingData.selectedPatients.length > 0 ? (
-          <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-            <h3 className="font-semibold text-green-800 mb-2">{t("step4.selectedPatients") || "المرضى المختارون"}:</h3>
+          <div className="mb-6 p-4 bg-success-soft border border-success/30 rounded-xl">
+            <h3 className="font-semibold text-success-strong mb-2">{t("step4.selectedPatients") || "المرضى المختارون"}:</h3>
             <div className="space-y-2">
               {bookingData.selectedPatients.map((patient) => (
                 <div key={patient.id} className="flex justify-between items-center">
                   <div>
-                    <p className="text-green-700">{patient.name}</p>
-                    <p className="text-sm text-green-600">
+                    <p className="text-success-strong">{patient.name}</p>
+                    <p className="text-sm text-success">
                       {patient.relationship} - {patient.gender === "male" ? t("step1.male") : t("step1.female")} - {patient.nationality}
                     </p>
                   </div>
                   <button
                     onClick={() => handlePatientToggle(patient)}
-                    className="text-red-600 hover:text-red-800 text-sm"
+                    className="text-danger hover:text-danger-strong text-sm"
                   >
                     {t("step3.remove")}
                   </button>
@@ -273,36 +273,36 @@ export default function Step4PatientInfo({
             </div>
           </div>
         ) : (
-          <div className="mb-6 p-4 bg-gray-50 border border-gray-200 rounded-lg">
-            <p className="text-gray-600">{t("step4.noPatientsSelected") || "لم يتم اختيار مرضى بعد"}</p>
-            <p className="text-sm text-gray-500">{t("step4.selectAtLeastOnePatient")}</p>
+          <div className="mb-6 p-4 bg-surface-subtle border border-line-soft rounded-xl">
+            <p className="text-ink-soft">{t("step4.noPatientsSelected") || "لم يتم اختيار مرضى بعد"}</p>
+            <p className="text-sm text-ink-muted">{t("step4.selectAtLeastOnePatient")}</p>
           </div>
         )}
 
         <div className="mb-6">
           <h3 className="font-semibold mb-4">{t("step4.savedPatients") || "المرضى المحفوظون"}</h3>
           {savedPatients.length === 0 ? (
-            <p className="text-gray-600">{t("step4.noSavedPatients") || "لا توجد مرضى محفوظون"}</p>
+            <p className="text-ink-soft">{t("step4.noSavedPatients") || "لا توجد مرضى محفوظون"}</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {savedPatients.map((patient) => (
                 <div
                   key={patient.id}
-                  className={`p-4 rounded-lg border-2 text-right transition-all ${
+                  className={`p-4 rounded-xl border-2 text-start transition-all ${
                     bookingData.selectedPatients.some((p) => p.id === patient.id)
-                      ? "border-[#62a0f6] bg-[#eff6fe]"
-                      : "border-gray-200 hover:border-[#62a0f6]"
+                      ? "border-brand bg-sky-50"
+                      : "border-line-soft hover:border-sky"
                   }`}
                 >
                   <div className="flex justify-between items-center">
                     <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-[#eff6fe] rounded-full flex items-center justify-center">
-                        <User className="w-6 h-6 text-[#62a0f6]" />
+                      <div className="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center">
+                        <User className="w-6 h-6 text-sky" />
                       </div>
                       <div>
                         <h4 className="font-semibold">{patient.name}</h4>
-                        <p className="text-sm text-gray-600">{patient.relationship}</p>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-sm text-ink-soft">{patient.relationship}</p>
+                        <p className="text-xs text-ink-muted">
                           {patient.gender === "male" ? t("step1.male") : t("step1.female")} - {patient.nationality}
                         </p>
                       </div>
@@ -310,13 +310,13 @@ export default function Step4PatientInfo({
                     <div className="flex gap-2">
                       <button
                         onClick={() => handleEditPatient(patient)}
-                        className="text-[#62a0f6] hover:text-[#5090e6]"
+                        className="text-sky hover:text-sky-600"
                       >
                         <Edit2 className="w-5 h-5" />
                       </button>
                       <button
                         onClick={() => handleDeletePatient(patient.id)}
-                        className="text-red-600 hover:text-red-800"
+                        className="text-danger hover:text-danger-strong"
                       >
                         <Trash2 className="w-5 h-5" />
                       </button>
@@ -324,7 +324,7 @@ export default function Step4PatientInfo({
                         type="checkbox"
                         checked={bookingData.selectedPatients.some((p) => p.id === patient.id)}
                         onChange={() => handlePatientToggle(patient)}
-                        className="w-5 h-5 text-[#62a0f6] rounded focus:ring-[#62a0f6]"
+                        className="w-5 h-5 text-sky rounded focus:ring-sky"
                       />
                     </div>
                   </div>
@@ -335,21 +335,21 @@ export default function Step4PatientInfo({
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-md p-6">
-        <h2 className="text-xl font-bold mb-6">{t("step4.healthInfo")}</h2>
+      <div className="rounded-4xl border border-line-soft bg-white p-4 shadow-card sm:p-6">
+        <h2 className="text-heading-sm font-bold text-brand mb-5">{t("step4.healthInfo")}</h2>
 
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block font-semibold mb-2 text-red-500">
-                * {t("step4.painLocation")}
+              <label className="block font-semibold mb-2">
+                {t("step4.painLocation")} <span className="text-danger">*</span>
               </label>
               <input
                 type="text"
                 value={bookingData.healthInfo.painLocation}
                 onChange={(e) => handleHealthInfoChange("painLocation", e.target.value)}
                 placeholder={t("step4.painLocationPlaceholder") || "مثال: ألم في الظهر، صداع، مشاكل في الهضم..."}
-                className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#62a0f6] text-right"
+                className="w-full min-h-12 rounded-2xl border border-line bg-white px-4 py-3 text-ink transition placeholder:text-ink-subtle focus:border-sky focus:outline-none focus:ring-4 focus:ring-sky/20 text-start"
                 required
               />
             </div>
@@ -360,7 +360,7 @@ export default function Step4PatientInfo({
                 onChange={(e) => handleHealthInfoChange("symptoms", e.target.value)}
                 placeholder={t("step4.symptomsPlaceholder") || "اشرح الأعراض التي تعاني منها بالتفصيل..."}
                 rows={1}
-                className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#62a0f6] text-right resize-none"
+                className="w-full min-h-12 rounded-2xl border border-line bg-white px-4 py-3 text-ink transition placeholder:text-ink-subtle focus:border-sky focus:outline-none focus:ring-4 focus:ring-sky/20 text-start resize-none"
               />
             </div>
           </div>
@@ -373,7 +373,7 @@ export default function Step4PatientInfo({
                 onChange={(e) => handleHealthInfoChange("medicalHistory", e.target.value)}
                 placeholder={t("step4.medicalHistoryPlaceholder") || "أي أمراض مزمنة أو عمليات جراحية سابقة..."}
                 rows={1}
-                className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#62a0f6] text-right resize-none"
+                className="w-full min-h-12 rounded-2xl border border-line bg-white px-4 py-3 text-ink transition placeholder:text-ink-subtle focus:border-sky focus:outline-none focus:ring-4 focus:ring-sky/20 text-start resize-none"
               />
             </div>
             <div>
@@ -383,7 +383,7 @@ export default function Step4PatientInfo({
                 onChange={(e) => handleHealthInfoChange("currentMedications", e.target.value)}
                 placeholder={t("step4.currentMedicationsPlaceholder") || "اذكر جميع الأدوية التي تتناولها حالياً..."}
                 rows={1}
-                className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#62a0f6] text-right resize-none"
+                className="w-full min-h-12 rounded-2xl border border-line bg-white px-4 py-3 text-ink transition placeholder:text-ink-subtle focus:border-sky focus:outline-none focus:ring-4 focus:ring-sky/20 text-start resize-none"
               />
             </div>
           </div>
@@ -396,7 +396,7 @@ export default function Step4PatientInfo({
                 value={bookingData.healthInfo.allergies}
                 onChange={(e) => handleHealthInfoChange("allergies", e.target.value)}
                 placeholder={t("step4.allergiesPlaceholder") || "أي حساسية من أدوية أو أطعمة..."}
-                className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#62a0f6] text-right"
+                className="w-full min-h-12 rounded-2xl border border-line bg-white px-4 py-3 text-ink transition placeholder:text-ink-subtle focus:border-sky focus:outline-none focus:ring-4 focus:ring-sky/20 text-start"
               />
             </div>
             <div>
@@ -406,7 +406,7 @@ export default function Step4PatientInfo({
                 onChange={(e) => handleHealthInfoChange("notes", e.target.value)}
                 placeholder={t("step4.notesPlaceholder") || "أي معلومات إضافية تريد إخبار الطبيب بها..."}
                 rows={1}
-                className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#62a0f6] text-right resize-none"
+                className="w-full min-h-12 rounded-2xl border border-line bg-white px-4 py-3 text-ink transition placeholder:text-ink-subtle focus:border-sky focus:outline-none focus:ring-4 focus:ring-sky/20 text-start resize-none"
               />
             </div>
           </div>
@@ -414,8 +414,8 @@ export default function Step4PatientInfo({
           <div>
             <label className="block font-semibold mb-4">{t("step4.attachments")} ({t("step4.optional") || "اختياري"})</label>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-[#62a0f6] transition-colors bg-gray-50">
-                <FileText className="w-10 h-10 text-[#62a0f6] mx-auto mb-3" />
+              <div className="border-2 border-dashed border-line rounded-3xl p-6 text-center hover:border-sky transition-colors bg-surface-subtle">
+                <FileText className="w-10 h-10 text-sky mx-auto mb-3" />
                 <p className="text-sm font-medium mb-3">{t("step4.textNote") || "ملاحظة نصية"}</p>
                 <input
                   type="file"
@@ -426,29 +426,29 @@ export default function Step4PatientInfo({
                 />
                 <label
                   htmlFor="text-upload"
-                  className="cursor-pointer inline-block px-4 py-2 bg-[#62a0f6] text-white rounded-lg hover:bg-[#5090e6] text-sm"
+                  className="cursor-pointer inline-block px-4 py-2 bg-brand text-white rounded-xl font-semibold hover:bg-brand-950 text-sm"
                 >
                   {t("step4.uploadFiles")}
                 </label>
               </div>
 
-              <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-[#62a0f6] transition-colors bg-gray-50">
-                <Mic className="w-10 h-10 text-[#62a0f6] mx-auto mb-3" />
+              <div className="border-2 border-dashed border-line rounded-3xl p-6 text-center hover:border-sky transition-colors bg-surface-subtle">
+                <Mic className="w-10 h-10 text-sky mx-auto mb-3" />
                 <p className="text-sm font-medium mb-3">{t("step4.recordAudio")}</p>
                 {isRecording ? (
                   <div className="flex flex-col items-center gap-3">
-                    <p className="text-sm text-red-600 font-medium">
+                    <p className="text-sm text-danger font-medium">
                       {t("step4.recording") || "جاري التسجيل"}... {Math.floor(recordingTime / 60)}:{(recordingTime % 60).toString().padStart(2, "0")} / 5:00
                     </p>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div className="w-full bg-brand-100 rounded-full h-2">
                       <div
-                        className="bg-red-600 h-2 rounded-full"
+                        className="bg-danger h-2 rounded-full"
                         style={{ width: `${(recordingTime / MAX_RECORDING_DURATION) * 100}%` }}
                       />
                     </div>
                     <button
                       onClick={stopRecording}
-                      className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
+                      className="px-4 py-2 bg-danger text-white rounded-xl hover:bg-danger-strong"
                       aria-label={t("step4.stopRecording")}
                     >
                       {t("step4.stopRecording")}
@@ -457,7 +457,7 @@ export default function Step4PatientInfo({
                 ) : (
                   <button
                     onClick={startRecording}
-                    className="px-4 py-2 bg-[#62a0f6] text-white rounded-lg hover:bg-[#5090e6]"
+                    className="px-4 py-2 bg-brand text-white rounded-xl font-semibold hover:bg-brand-950"
                     aria-label={t("step4.startRecording")}
                   >
                     {t("step4.startRecording")}
@@ -465,8 +465,8 @@ export default function Step4PatientInfo({
                 )}
               </div>
 
-              <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-[#62a0f6] transition-colors bg-gray-50">
-                <Paperclip className="w-10 h-10 text-[#62a0f6] mx-auto mb-3" />
+              <div className="border-2 border-dashed border-line rounded-3xl p-6 text-center hover:border-sky transition-colors bg-surface-subtle">
+                <Paperclip className="w-10 h-10 text-sky mx-auto mb-3" />
                 <p className="text-sm font-medium mb-3">{t("step4.imagesOrDocuments") || "صور أو مستندات"}</p>
                 <input
                   type="file"
@@ -478,7 +478,7 @@ export default function Step4PatientInfo({
                 />
                 <label
                   htmlFor="file-upload"
-                  className="cursor-pointer inline-block px-4 py-2 bg-[#62a0f6] text-white rounded-lg hover:bg-[#5090e6] text-sm"
+                  className="cursor-pointer inline-block px-4 py-2 bg-brand text-white rounded-xl font-semibold hover:bg-brand-950 text-sm"
                 >
                   {t("step4.uploadFiles")}
                 </label>
@@ -492,17 +492,17 @@ export default function Step4PatientInfo({
                   {attachments.map((file, index) => (
                     <div
                       key={index}
-                      className="flex items-center gap-3 p-4 bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow"
+                      className="flex items-center gap-3 p-4 bg-white border border-line-soft rounded-xl shadow-xs hover:shadow-soft transition-shadow"
                     >
                       <div className="flex-shrink-0">{getFileIcon(file)}</div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-900 truncate">{file.name}</p>
-                        <p className="text-xs text-gray-500">{getFileSize(file.size)}</p>
+                        <p className="text-sm font-medium text-ink truncate">{file.name}</p>
+                        <p className="text-xs text-ink-muted">{getFileSize(file.size)}</p>
                       </div>
                       {file.name.endsWith(".webm") && (
                         <button
                           onClick={() => togglePlayAudio(index, file)}
-                          className="p-2 text-[#62a0f6] hover:text-[#5090e6]"
+                          className="p-2 text-sky hover:text-sky-600"
                           aria-label={playingAudioIndex === index ? `${t("step4.pause")} ${file.name}` : `${t("step4.play") || "تشغيل"} ${file.name}`}
                         >
                           {playingAudioIndex === index ? (
@@ -514,7 +514,7 @@ export default function Step4PatientInfo({
                       )}
                       <button
                         onClick={() => removeAttachment(index)}
-                        className="p-2 text-red-600 hover:text-red-800"
+                        className="p-2 text-danger hover:text-danger-strong"
                         aria-label={`${t("step4.delete") || "حذف"} ${file.name}`}
                       >
                         <Trash2 className="w-5 h-5" />

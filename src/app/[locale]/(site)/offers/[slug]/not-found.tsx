@@ -1,11 +1,11 @@
-"use client";
-
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { headers } from "next/headers";
+import { decodeHeaderPath, localeFromHeaderPath } from "@/lib/seo/header-path";
 
-export default function OfferNotFound() {
-  const params = useParams();
-  const locale = (params?.locale as string) || "ar";
+export default async function OfferNotFound() {
+  const headerList = await headers();
+  const pathname = decodeHeaderPath(headerList.get("x-hh-pathname") || "/");
+  const locale = localeFromHeaderPath(pathname);
   const prefix = locale === "ar" ? "" : "/en";
   const copy =
     locale === "en"
@@ -22,11 +22,11 @@ export default function OfferNotFound() {
 
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-4 py-20 text-center">
-      <h1 className="mb-4 text-3xl font-bold text-[#143087]">{copy.title}</h1>
-      <p className="mb-8 text-[#4a5568]">{copy.body}</p>
+      <h1 className="mb-4 text-3xl font-bold text-brand">{copy.title}</h1>
+      <p className="mb-8 text-ink-soft">{copy.body}</p>
       <Link
         href={`${prefix}/offers`}
-        className="inline-flex h-12 items-center rounded-xl bg-primary px-6 font-semibold text-white"
+        className="inline-flex h-12 items-center rounded-2xl bg-brand shadow-cta transition hover:bg-brand-950 px-6 font-semibold text-white"
       >
         {copy.back}
       </Link>

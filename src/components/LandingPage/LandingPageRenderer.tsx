@@ -23,7 +23,7 @@ export default function LandingPageRenderer({
     console.warn("⚠️ No sections to render!");
     return (
       <div className="w-full max-w-7xl mx-auto py-16 px-4 text-center">
-        <p className="text-gray-600">No sections found for this landing page.</p>
+        <p className="text-ink-soft">No sections found for this landing page.</p>
       </div>
     );
   }
@@ -37,7 +37,7 @@ export default function LandingPageRenderer({
     console.warn("⚠️ No active sections to render!");
     return (
       <div className="w-full max-w-7xl mx-auto py-16 px-4 text-center">
-        <p className="text-gray-600">No active sections found for this landing page.</p>
+        <p className="text-ink-soft">No active sections found for this landing page.</p>
       </div>
     );
   }

@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { AlertCircle, Search, Filter } from 'lucide-react';
+import { AlertCircle, HelpCircle, Search } from "lucide-react";
 import type { FaqItem as FaqItemType, FaqSectionData, ContactInfo } from "@/types/faq";
 import { faqTranslations, type FaqTranslations } from "@/translations/faq";
 import { formatFaqData, parseSubtitle } from "@/utils/faq-helpers";
 import { getPlainTextFromHtml } from "@/lib/parse-cms-html";
+import { SectionHeader } from "@/components/Shared/Section";
+import EmptyState from "@/components/Shared/EmptyState";
 import FaqItem from "./faq-item";
 import ContactCard from "./contact-card";
 import { formatWhatsAppNumber, WHATSAPP_DEFAULT_MESSAGE } from "@/lib/whatsapp";
@@ -31,20 +33,17 @@ const FaqSection: React.FC<FaqSectionProps> = ({
 }) => {
   const [openIndex, setOpenIndex] = useState<number>(0);
   const [searchTerm, setSearchTerm] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading] = useState(false);
 
   const translations: FaqTranslations = faqTranslations[locale as keyof typeof faqTranslations] || faqTranslations.ar;
   const isRTL = locale === "ar";
 
-  // Extract dynamic content from settings
   const settingsData = settings?.data?.[0]?.setting;
   const businessInfo = settingsData?.business_info || {};
 
   const whatsappNumber =
     businessInfo.whatsapp || businessInfo.contact || "0118289771";
-  const contactPhone = businessInfo.contact || "0118289771";
 
-  // Construct dynamic contact info from settings if available
   const dynamicContactInfo: ContactInfo = useMemo(() => {
     if (settings) {
       return {
@@ -53,7 +52,7 @@ const FaqSection: React.FC<FaqSectionProps> = ({
           ar: WHATSAPP_DEFAULT_MESSAGE,
           en: WHATSAPP_DEFAULT_MESSAGE,
         },
-        image: contactInfo?.image // Preserve image if passed, or could be from settings if available
+        image: contactInfo?.image,
       };
     }
     return contactInfo || {
@@ -61,15 +60,13 @@ const FaqSection: React.FC<FaqSectionProps> = ({
       whatsappMessage: {
         ar: WHATSAPP_DEFAULT_MESSAGE,
         en: WHATSAPP_DEFAULT_MESSAGE,
-      }
+      },
     };
-  }, [settings, whatsappNumber, translations, contactInfo]);
+  }, [settings, whatsappNumber, contactInfo]);
 
-  // Format FAQ data
   const formattedFaqs = useMemo(() => {
     const formatted = formatFaqData(faqsData, locale);
-    
-    // Filter by search term
+
     let filtered = formatted;
     if (searchTerm.trim()) {
       filtered = formatted.filter(
@@ -77,11 +74,10 @@ const FaqSection: React.FC<FaqSectionProps> = ({
           faq.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
           getPlainTextFromHtml(faq.answer)
             .toLowerCase()
-            .includes(searchTerm.toLowerCase())
+            .includes(searchTerm.toLowerCase()),
       );
     }
 
-    // Limit items if specified
     if (maxItems && maxItems > 0) {
       filtered = filtered.slice(0, maxItems);
     }
@@ -89,7 +85,6 @@ const FaqSection: React.FC<FaqSectionProps> = ({
     return filtered;
   }, [faqsData, locale, searchTerm, maxItems]);
 
-  // Parse subtitle for highlighting
   const subtitle = data?.Posts?.[0]?.title || translations.defaultSubtitle;
   const subtitleParts = parseSubtitle(subtitle);
 
@@ -99,108 +94,82 @@ const FaqSection: React.FC<FaqSectionProps> = ({
 
   const handleSearch = (term: string) => {
     setSearchTerm(term);
-    setOpenIndex(-1); // Close all items when searching
+    setOpenIndex(-1);
   };
 
-  // Loading state
   if (isLoading) {
     return (
-      <div className="w-full max-w-screen-xl mx-auto mt-24 px-4 py-16 text-center">
-        <div className="text-[#62a0f6] text-lg">{translations.loading}</div>
+      <div className="section-shell section-y text-center">
+        <div className="text-body text-ink-soft">{translations.loading}</div>
       </div>
     );
   }
 
-  // Error state
   if (!Array.isArray(faqsData)) {
     return (
-      <div className="w-full max-w-screen-xl mx-auto mt-24 px-4 py-16 text-center">
-        <div className="flex items-center justify-center gap-2 text-red-500">
-          <AlertCircle className="w-5 h-5" />
-          <span>{translations.error}</span>
-        </div>
+      <div className="section-shell section-y">
+        <EmptyState
+          tone="danger"
+          icon={<AlertCircle />}
+          title={translations.error}
+        />
       </div>
     );
   }
 
   return (
-    <section className="mx-auto mt-12 w-full max-w-screen-xl overflow-x-hidden px-4 py-6 sm:mt-16 sm:py-8 lg:mt-24">
-      <div className="flex flex-col items-center gap-10 sm:gap-14 lg:gap-16">
-        {/* Header Section */}
-          <div className="max-w-4xl text-center reveal">
-            {/* Section Badge */}
-            <div className="mb-4 inline-block rounded-full bg-[#62a0f6] bg-opacity-10 px-4 py-2 text-sm font-semibold text-[#62a0f6] reveal">
-              {data?.title || translations.sectionTitle}
-            </div>
+    <section className="section-y bg-ice-gradient">
+      <div className="section-shell">
+        <SectionHeader
+          eyebrow={data?.title || translations.sectionTitle}
+          title={
+            <>
+              {subtitleParts.before && <span>{subtitleParts.before} </span>}
+              {subtitleParts.highlight && (
+                <span className="text-sky-700">{subtitleParts.highlight}</span>
+              )}
+              {subtitleParts.after && <span> {subtitleParts.after}</span>}
+            </>
+          }
+          description={data?.Posts?.[0]?.description || undefined}
+        />
 
-            {/* Main Title */}
-            <h2 className="mb-4 text-[22px] font-bold leading-tight text-[#1e1e1e] sm:mb-6 sm:text-3xl">
-            {subtitleParts.before && <span>{subtitleParts.before} </span>}
-            {subtitleParts.highlight && (
-              <span className="text-[#62a0f6] relative">
-                {subtitleParts.highlight}
-                <div className="absolute -bottom-2 left-0 right-0 h-1 bg-[#62a0f6] opacity-30 reveal" />
-              </span>
-            )}
-            {subtitleParts.after && <span> {subtitleParts.after}</span>}
-          </h2>
-
-          {/* Description */}
-          {data?.Posts?.[0]?.description && (
-            <p className="text-base leading-relaxed text-[#4a5568] sm:text-lg">
-              {data.Posts[0].description}
-            </p>
-          )}
-        </div>
-
-        {/* Search Bar */}
         {showSearch && (
-          <div className="w-full max-w-2xl reveal">
+          <div className="mx-auto mb-8 w-full max-w-2xl reveal">
             <div className="relative">
-              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#62a0f6] w-5 h-5" />
+              <Search className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-sky-700" />
               <input
-                type="text"
+                type="search"
                 placeholder={`${translations.sectionTitle}...`}
                 value={searchTerm}
                 onChange={(e) => handleSearch(e.target.value)}
-                className="w-full pl-12 pr-4 py-4 border-2 border-[#e8eaf3] rounded-2xl focus:border-[#62a0f6] focus:outline-none transition-colors duration-300 text-lg"
+                className="min-h-12 w-full rounded-2xl border border-line bg-white pe-4 ps-12 text-body text-ink shadow-xs outline-none transition focus:border-sky focus:ring-4 focus:ring-sky/20"
                 dir={isRTL ? "rtl" : "ltr"}
               />
             </div>
           </div>
         )}
 
-        {/* Main Content */}
-        <div className="flex w-full flex-col items-stretch gap-8 xl:flex-row xl:items-start xl:gap-12">
-                    {/* Contact Card */}
-          <div className="w-full xl:w-1/3">
-            <div className="xl:sticky xl:top-8">
-              <ContactCard
-                translations={translations}
-                locale={locale}
-                contactInfo={dynamicContactInfo}
-              />
-            </div>
-          </div>
-          
-          {/* FAQ Items */}
-          <div className="w-full xl:w-2/3">
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)] lg:gap-8">
+          <div className="order-2 min-w-0 lg:order-1">
             {formattedFaqs.length === 0 ? (
-              <div className="text-center py-16 reveal">
-                <div className="text-[#4a5568] text-lg mb-4">
-                  {searchTerm ? `No results found for "${searchTerm}"` : translations.noQuestions}
-                </div>
-                {searchTerm && (
-                  <button
-                    onClick={() => handleSearch("")}
-                    className="text-[#62a0f6] hover:text-[#4f8ae8] font-medium transition-colors duration-200"
-                  >
-                    Clear search
-                  </button>
-                )}
-              </div>
+              <EmptyState
+                icon={<HelpCircle />}
+                title={searchTerm ? `No results found for "${searchTerm}"` : translations.noQuestions}
+                actions={
+                  searchTerm ? (
+                    <button
+                      type="button"
+                      onClick={() => handleSearch("")}
+                      className="inline-flex min-h-11 items-center justify-center rounded-2xl bg-brand px-5 text-sm font-semibold text-white shadow-cta transition hover:bg-brand-950"
+                    >
+                      Clear search
+                    </button>
+                  ) : undefined
+                }
+              />
             ) : (
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-3">
                 {formattedFaqs.map((item, index) => (
                   <FaqItem
                     key={item.id || index}
@@ -216,7 +185,13 @@ const FaqSection: React.FC<FaqSectionProps> = ({
             )}
           </div>
 
-
+          <div className="order-1 lg:order-2 lg:sticky lg:top-28">
+            <ContactCard
+              translations={translations}
+              locale={locale}
+              contactInfo={dynamicContactInfo}
+            />
+          </div>
         </div>
       </div>
     </section>

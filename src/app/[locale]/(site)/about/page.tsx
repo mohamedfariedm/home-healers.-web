@@ -1,14 +1,13 @@
 import { getTranslations as initTranslations } from "@/lib/i18n";
 import AboutAppTwoColumns from "@/components/home/AboutAppTwoColumns";
 import Bannar from "@/components/home/Bannar";
-import { FeaturesSection, HeroBanner } from "@/components/AboutUs";
+import { FaqSection, FeaturesSection, HeroBanner } from "@/components/AboutUs";
 import {
   DeferredDoctorsSection,
-  DeferredFaqSection,
   DeferredPartnersSection,
 } from "@/components/AboutUs/DeferredAboutSections";
-import { createMetadata } from "@/lib/seo";
-import { createFaqPageSchema, renderJsonLd } from "@/lib/seo/structured-data";
+import { buildCanonicalUrl, createMetadata } from "@/lib/seo";
+import { createFaqPageSchema, createWebPageSchema, renderJsonLd } from "@/lib/seo/structured-data";
 import { formatFaqData } from "@/utils/faq-helpers";
 import {
   getAboutUs,
@@ -72,16 +71,24 @@ async function page({ params }: { params: Promise<{ locale: string }> }) {
   );
 
   const faqSchema = createFaqPageSchema(formatFaqData(faqsData?.data || [], locale));
+  const aboutSchema = createWebPageSchema("AboutPage", {
+    name: t("breadcrumb.title"),
+    url: buildCanonicalUrl(locale, "/about"),
+  });
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: renderJsonLd(aboutSchema) }}
+      />
       {faqSchema ? (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: renderJsonLd(faqSchema) }}
         />
       ) : null}
-      <div className="min-h-screen overflow-x-hidden bg-white">
+      <div className="min-h-screen overflow-x-hidden bg-white pb-28 sm:pb-16">
         <HeroBanner
           title={t("breadcrumb.title")}
           breadcrumbItems={[
@@ -90,18 +97,20 @@ async function page({ params }: { params: Promise<{ locale: string }> }) {
           ]}
         />
 
-        <div className="mx-auto mt-10 w-full min-w-0 max-w-screen-xl px-4 sm:mt-16 sm:px-6 lg:mt-20 lg:px-8">
-          <AboutAppTwoColumns
-            aboutHomeSection={slimHomeSection(aboutSection, 4)}
-            locale={locale}
-            showCta={false}
-          />
+        <div className="bg-ice-gradient">
+          <div className="section-shell py-10 sm:py-14 lg:py-16">
+            <AboutAppTwoColumns
+              aboutHomeSection={slimHomeSection(aboutSection, 4)}
+              locale={locale}
+              showCta={false}
+            />
+          </div>
         </div>
 
         <FeaturesSection data={slimHomeSection(featuresSection, 8)} locale={locale} />
         {homeBanners?.length > 0 &&
           homeBanners.map((banner: any, index: number) => (
-            <div key={index} className="mx-auto w-full max-w-screen-xl overflow-hidden px-4">
+            <div key={index} className="section-shell overflow-hidden py-4">
               <Bannar banner={slimBanner(banner)} />
             </div>
           ))}
@@ -110,7 +119,7 @@ async function page({ params }: { params: Promise<{ locale: string }> }) {
           data={slimHomeSection(doctorsSection, 2)}
           locale={locale}
         />
-        <DeferredFaqSection
+        <FaqSection
           faqsData={faqsData?.data}
           data={slimHomeSection(faqSection, 2)}
           locale={locale}

@@ -4,9 +4,10 @@ import Bannar from "@/components/home/Bannar";
 import { slimBanner, slimCategoryForServicePage } from "@/lib/public-payload";
 import {
   buildCanonicalUrl,
-  buildCategoryServiceAlternates,
+  buildExactCategoryServiceAlternates,
   createMetadata,
 } from "@/lib/seo";
+import { resolveSocialImage } from "@/lib/seo/social-image";
 import {
   createBreadcrumbSchema,
   createServiceSchema,
@@ -116,8 +117,7 @@ export async function generateMetadata({
         : "") ||
       `Services in ${loaded.category.name}`;
 
-    const image =
-      loaded.service.image?.[0]?.original || "/assets/images/favicon.ico";
+    const image = resolveSocialImage(loaded.service.image?.[0]?.original);
 
     const baseMeta = createMetadata(
       null,
@@ -133,11 +133,9 @@ export async function generateMetadata({
       description,
       alternates: {
         canonical,
-        languages: buildCategoryServiceAlternates(
+        languages: buildExactCategoryServiceAlternates(
           loaded.category.slug,
           loaded.service.slug,
-          localizedServiceSlug,
-          categorySlug,
         ),
       },
       openGraph: {
@@ -221,7 +219,7 @@ export default async function CategoryServicePage({
   );
 
   return (
-    <div className="page-shell bg-white pb-12">
+    <div className="page-shell bg-ice-gradient pb-24 sm:pb-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

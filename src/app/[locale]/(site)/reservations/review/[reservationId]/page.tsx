@@ -22,7 +22,7 @@ async function ReviewPage({ params }: { params: Promise<{ locale: string; reserv
   const { t } = await initTranslations(locale, ["review"]);
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white py-8 sm:py-12 px-4">
+    <main className="min-h-screen bg-ice-gradient py-8 sm:py-12 px-4">
       <div className="max-w-2xl mx-auto">
         <ReservationReviewForm reservationId={reservationId} locale={locale} />
       </div>

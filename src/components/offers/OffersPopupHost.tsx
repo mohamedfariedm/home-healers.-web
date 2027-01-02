@@ -1,6 +1,6 @@
 import { getSettings } from "@/lib/cached-api";
 import { extractOfferPopups } from "@/types/offer-popup";
-import OffersPopup from "./OffersPopup";
+import OffersPopupLazy from "./OffersPopupLazy";
 
 export default async function OffersPopupHost({
   locale,
@@ -13,7 +13,7 @@ export default async function OffersPopupHost({
   if (!popups.length) return null;
 
   return (
-    <OffersPopup
+    <OffersPopupLazy
       locale={locale === "en" ? "en" : "ar"}
       popups={popups}
     />

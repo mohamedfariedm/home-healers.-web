@@ -2,8 +2,7 @@ import { getTranslations as initTranslations } from "@/lib/i18n";
 import OfferDetailsView from "@/components/offers/OfferDetailsView";
 import {
   buildCanonicalUrl,
-  buildLanguageAlternates,
-  buildLocalizedSlugAlternates,
+  buildExactSlugAlternates,
   ogLocale,
 } from "@/lib/seo";
 import { createBreadcrumbSchema, renderJsonLd } from "@/lib/seo/structured-data";
@@ -19,6 +18,7 @@ import {
 } from "@/lib/offers";
 import { getOfferSlug } from "@/lib/slugs";
 import { getOfferBySlug } from "@/lib/cached-api";
+import { resolveSocialImage } from "@/lib/seo/social-image";
 import type { OfferDetails } from "@/types/offers";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -35,8 +35,8 @@ export async function generateMetadata({
   const decodedSlug = safeDecodeUriSlug(slug);
   const res = await getOfferBySlug(locale, decodedSlug);
   const offer = one<OfferDetails>(res);
-  if (!offer || res?._httpStatus === 404) {
-    return { robots: { index: false, follow: false } };
+  if (!offer || res?._httpStatus === 404 || res?._httpStatus === 410) {
+    notFound();
   }
 
   const title = offer.meta_title || offer.name;
@@ -44,7 +44,9 @@ export async function generateMetadata({
   const offerSlug = getOfferSlug(offer, locale) || decodedSlug;
   const path = `${OFFERS_WEBSITE_BASE_PATH}/${encodeURIComponent(offerSlug)}`;
   const canonical =buildCanonicalUrl(locale, path);
-  const image = toAbsoluteUrl(offerOgImage(offer)) || DEFAULT_OFFER_OG_IMAGE;
+  const image = resolveSocialImage(
+    toAbsoluteUrl(offerOgImage(offer)) || DEFAULT_OFFER_OG_IMAGE,
+  );
 
   return {
     title,
@@ -54,12 +56,8 @@ export async function generateMetadata({
       canonical,
       languages:
         offer.slug && typeof offer.slug === "object"
-          ? buildLocalizedSlugAlternates(
-              OFFERS_WEBSITE_BASE_PATH,
-              offer.slug,
-              offerSlug,
-            )
-          : buildLanguageAlternates(path),
+          ? buildExactSlugAlternates(OFFERS_WEBSITE_BASE_PATH, offer.slug)
+          : undefined,
     },
     openGraph: {
       type: "website",
@@ -149,7 +147,7 @@ export default async function OfferDetailsPage({ params }: PageProps) {
       : null;
 
   return (
-    <div className="w-full overflow-x-hidden bg-white">
+    <div className="w-full overflow-x-clip bg-[linear-gradient(180deg,#eef4ff_0%,#f7fbff_240px,#ffffff_100%)]">
       {offer.structured_data ? (
         <script
           type="application/ld+json"

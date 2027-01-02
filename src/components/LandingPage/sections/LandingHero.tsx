@@ -51,12 +51,12 @@ export default function LandingHero({ section, locale }: LandingHeroProps) {
     >
       <div className={`flex relative ${image ? "flex-col-reverse xl:flex-row" : "flex-col"} gap-10 items-center`}>
         <div className={`relative w-full ${image ? "xl:w-1/2" : "xl:w-full max-w-4xl"} flex flex-col gap-8 justify-center reveal`}>
-          <div className="text-[#1e1e1e] text-2xl sm:text-3xl lg:text-4xl font-semibold leading-snug text-start relative z-10 reveal">
+          <div className="text-ink text-2xl sm:text-3xl lg:text-4xl font-semibold leading-snug text-start relative z-10 reveal">
             {title}
           </div>
 
           {content && (
-            <div className="text-[#1e1e1e] text-base sm:text-lg leading-relaxed text-start reveal">
+            <div className="text-ink text-base sm:text-lg leading-relaxed text-start reveal">
               {content}
             </div>
           )}
@@ -83,8 +83,8 @@ export default function LandingHero({ section, locale }: LandingHeroProps) {
                   >
                     <div className={`flex items-center gap-3 px-5 py-3 rounded-2xl w-fit transition z-10 relative ${
                         isPrimary
-                          ? "bg-[#143087] hover:bg-[#0f245f] text-white"
-                          : "bg-transparent border-2 border-[#143087] text-[#143087] hover:bg-[#143087] hover:text-white"
+                          ? "bg-brand hover:bg-brand-950 text-white"
+                          : "bg-transparent border-2 border-brand text-brand hover:bg-brand hover:text-white"
                       } transition-transform duration-300 hover:scale-[1.03]`}>
                       <span className="text-base sm:text-lg font-medium">
                         {buttonText}
@@ -101,14 +101,14 @@ export default function LandingHero({ section, locale }: LandingHeroProps) {
         {image ? (
           <div className="w-full xl:w-1/2 relative z-10 flex justify-center xl:justify-end reveal">
             <div 
-              className="w-full max-w-[727px] h-[400px] sm:h-[500px] lg:h-[624px] relative bg-gray-100 rounded-lg overflow-hidden"
+              className="w-full max-w-[727px] h-[400px] sm:h-[500px] lg:h-[624px] relative bg-brand-50 rounded-xl overflow-hidden"
               style={{ minHeight: "400px" }}
             >
               {/* Use regular img tag for better compatibility with external URLs */}
               <img
                 src={image}
                 alt={title || "Hero image"}
-                className="absolute inset-0 w-full h-full object-cover rounded-lg"
+                className="absolute inset-0 w-full h-full object-cover rounded-xl"
                 loading="eager"
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;

@@ -122,12 +122,10 @@ async function Page({
         <div className="min-h-[85vh] w-full" aria-hidden />
       }
     >
-      <h1 className="absolute -z-50 mb-4 text-center text-4xl font-bold">
-        {heading}
-      </h1>
       <div className="min-h-[85vh] w-full">
         <BookingFlow
           locale={locale}
+          heading={heading}
           doctorsData={slimDoctors}
           servicesData={slimServices}
           packagesData={slimPackages}

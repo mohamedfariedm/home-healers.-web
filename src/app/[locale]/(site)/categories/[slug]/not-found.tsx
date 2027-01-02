@@ -1,11 +1,13 @@
-"use client";
-
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { headers } from "next/headers";
+import { SearchX } from "lucide-react";
+import EmptyState from "@/components/Shared/EmptyState";
+import { decodeHeaderPath, localeFromHeaderPath } from "@/lib/seo/header-path";
 
-export default function CategoryNotFound() {
-  const params = useParams();
-  const locale = (params?.locale as string) || "ar";
+export default async function CategoryNotFound() {
+  const headerList = await headers();
+  const pathname = decodeHeaderPath(headerList.get("x-hh-pathname") || "/");
+  const locale = localeFromHeaderPath(pathname);
   const prefix = locale === "ar" ? "" : "/en";
   const copy =
     locale === "en"
@@ -21,15 +23,21 @@ export default function CategoryNotFound() {
         };
 
   return (
-    <div className="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-4 py-20 text-center">
-      <h1 className="mb-4 text-3xl font-bold text-[#143087]">{copy.title}</h1>
-      <p className="mb-8 text-[#4a5568]">{copy.body}</p>
-      <Link
-        href={`${prefix}/categories`}
-        className="inline-flex h-12 items-center rounded-xl bg-primary px-6 font-semibold text-white"
-      >
-        {copy.back}
-      </Link>
+    <div className="flex min-h-[70vh] items-center bg-ice-gradient px-4 py-16">
+      <EmptyState
+        as="h1"
+        icon={<SearchX />}
+        title={copy.title}
+        description={copy.body}
+        actions={
+          <Link
+            href={`${prefix}/categories`}
+            className="inline-flex min-h-12 items-center rounded-2xl bg-brand px-6 font-semibold text-white shadow-cta transition hover:bg-brand-950"
+          >
+            {copy.back}
+          </Link>
+        }
+      />
     </div>
   );
 }

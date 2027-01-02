@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { Plus, Minus, HelpCircle } from 'lucide-react';
+import { ChevronDown } from "lucide-react";
 import type { FaqTranslations } from "@/translations/faq";
 import FaqAnswer from "@/components/ui/FaqAnswer";
 import { getPlainTextFromHtml } from "@/lib/parse-cms-html";
+import { cn } from "@/lib/utils";
 
 interface FaqItemProps {
   question: string;
@@ -25,70 +26,72 @@ const FaqItem: React.FC<FaqItemProps> = ({
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const shouldTruncate = getPlainTextFromHtml(answer).length > 200;
+  const panelId = `faq-answer-${index}`;
+  const buttonId = `faq-question-${index}`;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#f8faff] to-[#e8eaf3] shadow-sm transition-shadow duration-300 hover:shadow-md reveal">
-      <button
-        className="w-full p-4 text-left focus:outline-none focus:ring-2 focus:ring-[#62a0f6] focus:ring-inset sm:p-6"
-        onClick={onToggle}
-        aria-expanded={isOpen}
-        aria-controls={`faq-answer-${index}`}
-        aria-label={isOpen ? translations.collapseAnswer : translations.expandAnswer}
+    <div
+      className={cn(
+        "overflow-hidden rounded-3xl border bg-white transition-all duration-300 reveal",
+        isOpen ? "border-sky/40 shadow-card" : "border-line-soft shadow-xs hover:border-sky/30 hover:shadow-soft",
+      )}
+    >
+      <h3>
+        <button
+          id={buttonId}
+          type="button"
+          className="flex min-h-14 w-full items-center gap-3 px-4 py-4 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky sm:gap-4 sm:px-5"
+          onClick={onToggle}
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          aria-label={isOpen ? translations.collapseAnswer : translations.expandAnswer}
+        >
+          <span
+            className={cn(
+              "inline-flex size-9 shrink-0 items-center justify-center rounded-2xl text-sm font-bold",
+              isOpen ? "bg-brand text-white" : "bg-sky-50 text-brand",
+            )}
+            aria-hidden
+          >
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <span className="min-w-0 flex-1 text-base font-semibold text-ink sm:text-lg">
+            {question}
+          </span>
+          <span
+            className={cn(
+              "inline-flex size-9 shrink-0 items-center justify-center rounded-full transition-colors",
+              isOpen ? "bg-brand text-white" : "bg-surface-subtle text-brand",
+            )}
+          >
+            <ChevronDown
+              className={cn("size-4 transition-transform duration-300", isOpen && "rotate-180")}
+              aria-hidden
+            />
+          </span>
+        </button>
+      </h3>
+
+      <div
+        id={panelId}
+        role="region"
+        aria-labelledby={buttonId}
+        hidden={!isOpen}
+        className={cn("border-t border-line-soft px-4 pb-5 pt-4 sm:px-5", !isOpen && "hidden")}
       >
-        <div className="flex items-start gap-4">
-          {/* Question Icon */}
-          <div className="flex-shrink-0 mt-1">
-            <div className="w-8 h-8 bg-[#62a0f6] rounded-full flex items-center justify-center">
-              <HelpCircle className="w-4 h-4 text-white" />
-            </div>
-          </div>
-
-          {/* Question Content */}
-          <div className="flex-1 min-w-0">
-            <h3 className="mb-1 pr-4 text-base font-semibold text-[#1e1e1e] sm:pr-8 sm:text-lg">
-              {question}
-            </h3>
-            
-            {/* Answer */}
-            
-              {isOpen && (
-                <div id={`faq-answer-${index}`} className="mt-4 reveal" style={{ overflow: "hidden" }}>
-                  <div className="text-[#4a5568] leading-relaxed">
-                    <FaqAnswer
-                      html={answer}
-                      clamp={shouldTruncate && !isExpanded}
-                    />
-                    
-                    {/* Read More/Less Button */}
-                    {shouldTruncate && (
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setIsExpanded(!isExpanded);
-                        }}
-                        className="mt-3 text-[#62a0f6] hover:text-[#4f8ae8] font-medium text-sm transition-colors duration-200"
-                      >
-                        {isExpanded ? translations.readLess : translations.readMore}
-                      </button>
-                    )}
-                  </div>
-                </div>
-              )}
-            
-          </div>
-
-          {/* Toggle Icon */}
-          <div className="flex-shrink-0">
-            <div className="w-8 h-8 bg-[#143087] rounded-full flex items-center justify-center">
-              {isOpen ? (
-                <Minus className="w-4 h-4 text-white" />
-              ) : (
-                <Plus className="w-4 h-4 text-white" />
-              )}
-            </div>
-          </div>
+        <div className="ps-0 text-ink-soft leading-relaxed sm:ps-[3.25rem]">
+          <FaqAnswer html={answer} clamp={shouldTruncate && !isExpanded} />
+          {shouldTruncate && (
+            <button
+              type="button"
+              onClick={() => setIsExpanded(!isExpanded)}
+              className="mt-3 text-sm font-semibold text-sky-700 transition-colors hover:text-brand"
+            >
+              {isExpanded ? translations.readLess : translations.readMore}
+            </button>
+          )}
         </div>
-      </button>
+      </div>
     </div>
   );
 };

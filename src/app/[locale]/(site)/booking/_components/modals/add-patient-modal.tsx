@@ -146,17 +146,16 @@ export default function AddPatientModal({
 
   return (
     <div
-      className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50 p-4 overflow-y-auto"
-      dir="rtl"
+      className="fixed inset-0 z-[10000] flex items-end justify-center overflow-y-auto bg-brand-950/45 backdrop-blur-sm sm:items-center sm:p-4"
     >
-      <div className="relative bg-white rounded-3xl w-full max-w-4xl max-h-[95vh] overflow-y-auto">
-        <div className="sticky top-0 bg-white rounded-t-3xl border-b border-gray-200 p-6 flex justify-between items-center">
-          <h2 className="text-xl font-bold text-[#1e1e1e]">
+      <div className="relative w-full max-w-4xl max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-4xl bg-white shadow-lift animate-sheet-up sm:max-h-[90vh] sm:rounded-3xl sm:animate-none">
+        <div className="sticky top-0 z-10 bg-white/95 backdrop-blur rounded-t-4xl sm:rounded-t-3xl border-b border-line-soft p-4 sm:p-6 flex justify-between items-center">
+          <h2 className="text-heading-sm font-bold text-brand">
             {patient ? "تعديل بيانات المريض" : "إضافة مريض جديد"}
           </h2>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-gray-100 rounded-full"
+            className="flex size-10 items-center justify-center rounded-full bg-surface-subtle text-ink-soft transition hover:bg-brand-100 hover:text-brand"
           >
             <X className="w-6 h-6" />
           </button>
@@ -165,7 +164,7 @@ export default function AddPatientModal({
         <form onSubmit={handleSubmit} className="p-6 space-y-6">
           {/* Full Name - REQUIRED */}
           <div>
-            <label className="block text-sm font-medium mb-2 text-red-500">
+            <label className="block text-sm font-medium mb-2 text-danger">
               * الاسم الكامل
             </label>
             <input
@@ -173,12 +172,12 @@ export default function AddPatientModal({
               value={formData.name}
               onChange={(e) => handleInputChange("name", e.target.value)}
               placeholder="أدخل الاسم الكامل"
-              className={`w-full p-3 border rounded-lg text-right focus:outline-none focus:ring-2 focus:ring-[#62a0f6] ${
-                errors.name ? "border-red-500" : "border-gray-300"
+              className={`w-full p-3 border rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky ${
+                errors.name ? "border-danger" : "border-line"
               }`}
             />
             {errors.name && (
-              <p className="text-red-500 text-sm mt-1">{errors.name}</p>
+              <p className="text-danger text-sm mt-1">{errors.name}</p>
             )}
           </div>
 
@@ -192,7 +191,7 @@ export default function AddPatientModal({
               <select
                 value={formData.relationship}
                 onChange={(e) => handleInputChange("relationship", e.target.value)}
-                className="w-full p-3 border border-gray-300 rounded-lg text-right focus:outline-none focus:ring-2 focus:ring-[#62a0f6]"
+                className="w-full p-3 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky"
               >
                 <option value="">اختر صلة القرابة (اختياري)</option>
                 {relationships.map((rel) => (
@@ -205,7 +204,7 @@ export default function AddPatientModal({
 
             {/* الجنسية - REQUIRED */}
             <div>
-              <label className="block text-sm font-medium mb-2 text-red-500">
+              <label className="block text-sm font-medium mb-2 text-danger">
                 * الجنسية
               </label>
               <select
@@ -229,8 +228,8 @@ export default function AddPatientModal({
                     }
                   }
                 }}
-                className={`w-full p-3 border rounded-lg text-right focus:outline-none focus:ring-2 focus:ring-[#62a0f6] ${
-                  errors.nationality ? "border-red-500" : "border-gray-300"
+                className={`w-full p-3 border rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky ${
+                  errors.nationality ? "border-danger" : "border-line"
                 }`}
               >
                 <option value="">اختر الجنسية</option>
@@ -241,7 +240,7 @@ export default function AddPatientModal({
                 ))}
               </select>
               {errors.nationality && (
-                <p className="text-red-500 text-sm mt-1">{errors.nationality}</p>
+                <p className="text-danger text-sm mt-1">{errors.nationality}</p>
               )}
             </div>
           </div>
@@ -256,7 +255,7 @@ export default function AddPatientModal({
               value={formData.idNumber}
               onChange={(e) => handleInputChange("idNumber", e.target.value)}
               placeholder="أدخل رقم الهوية (اختياري)"
-              className="w-full p-3 border border-gray-300 rounded-lg text-right focus:outline-none focus:ring-2 focus:ring-[#62a0f6]"
+              className="w-full p-3 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky"
             />
           </div>
 
@@ -264,7 +263,7 @@ export default function AddPatientModal({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* رقم الهاتف - REQUIRED */}
             <div>
-              <label className="block text-sm font-medium mb-2 text-red-500">
+              <label className="block text-sm font-medium mb-2 text-danger">
                 * رقم الهاتف
               </label>
               <input
@@ -272,12 +271,12 @@ export default function AddPatientModal({
                 value={formData.phone}
                 onChange={(e) => handleInputChange("phone", e.target.value)}
                 placeholder="أدخل رقم الهاتف"
-                className={`w-full p-3 border rounded-lg text-right focus:outline-none focus:ring-2 focus:ring-[#62a0f6] ${
-                  errors.phone ? "border-red-500" : "border-gray-300"
+                className={`w-full p-3 border rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky ${
+                  errors.phone ? "border-danger" : "border-line"
                 }`}
               />
               {errors.phone && (
-                <p className="text-red-500 text-sm mt-1">{errors.phone}</p>
+                <p className="text-danger text-sm mt-1">{errors.phone}</p>
               )}
             </div>
 
@@ -291,12 +290,12 @@ export default function AddPatientModal({
                 value={formData.email}
                 onChange={(e) => handleInputChange("email", e.target.value)}
                 placeholder="أدخل البريد الإلكتروني (اختياري)"
-                className={`w-full p-3 border rounded-lg text-right focus:outline-none focus:ring-2 focus:ring-[#62a0f6] ${
-                  errors.email ? "border-red-500" : "border-gray-300"
+                className={`w-full p-3 border rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky ${
+                  errors.email ? "border-danger" : "border-line"
                 }`}
               />
               {errors.email && (
-                <p className="text-red-500 text-sm mt-1">{errors.email}</p>
+                <p className="text-danger text-sm mt-1">{errors.email}</p>
               )}
             </div>
           </div>
@@ -308,10 +307,10 @@ export default function AddPatientModal({
               <button
                 type="button"
                 onClick={() => handleInputChange("gender", "male")}
-                className={`flex-1 p-3 rounded-lg border-2 transition-colors ${
+                className={`flex-1 p-3 rounded-xl border-2 transition-colors ${
                   formData.gender === "male"
-                    ? "border-[#62a0f6] bg-[#eff6fe] text-[#62a0f6]"
-                    : "border-gray-300 hover:border-[#62a0f6]"
+                    ? "border-brand bg-sky-50 text-sky"
+                    : "border-line hover:border-sky"
                 }`}
               >
                 ذكر
@@ -319,10 +318,10 @@ export default function AddPatientModal({
               <button
                 type="button"
                 onClick={() => handleInputChange("gender", "female")}
-                className={`flex-1 p-3 rounded-lg border-2 transition-colors ${
+                className={`flex-1 p-3 rounded-xl border-2 transition-colors ${
                   formData.gender === "female"
-                    ? "border-[#62a0f6] bg-[#eff6fe] text-[#62a0f6]"
-                    : "border-gray-300 hover:border-[#62a0f6]"
+                    ? "border-brand bg-sky-50 text-sky"
+                    : "border-line hover:border-sky"
                 }`}
               >
                 أنثى
@@ -333,19 +332,19 @@ export default function AddPatientModal({
           {/* Birth Date & Blood Type */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium mb-2 text-red-500">
+              <label className="block text-sm font-medium mb-2 text-danger">
                 * تاريخ الميلاد
               </label>
               <input
                 type="date"
                 value={formData.birthDate}
                 onChange={(e) => handleInputChange("birthDate", e.target.value)}
-                className={`w-full p-3 border rounded-lg text-right focus:outline-none focus:ring-2 focus:ring-[#62a0f6] ${
-                  errors.birthDate ? "border-red-500" : "border-gray-300"
+                className={`w-full p-3 border rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky ${
+                  errors.birthDate ? "border-danger" : "border-line"
                 }`}
               />
               {errors.birthDate && (
-                <p className="text-red-500 text-sm mt-1">{errors.birthDate}</p>
+                <p className="text-danger text-sm mt-1">{errors.birthDate}</p>
               )}
             </div>
 
@@ -356,7 +355,7 @@ export default function AddPatientModal({
               <select
                 value={formData.bloodType}
                 onChange={(e) => handleInputChange("bloodType", e.target.value)}
-                className="w-full p-3 border border-gray-300 rounded-lg text-right focus:outline-none focus:ring-2 focus:ring-[#62a0f6]"
+                className="w-full p-3 border border-line rounded-xl text-start focus:outline-none focus:ring-2 focus:ring-sky"
               >
                 <option value="">اختر فصيلة الدم (اختياري)</option>
                 {bloodTypes.map((type) => (
@@ -373,13 +372,13 @@ export default function AddPatientModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+              className="flex-1 px-6 py-3 border border-line text-ink-soft rounded-xl hover:bg-surface-subtle"
             >
               إلغاء
             </button>
             <button
               type="submit"
-              className="flex-1 px-6 py-3 bg-[#143087] text-white rounded-lg hover:bg-[#0f2470]"
+              className="flex-1 px-6 py-3 bg-brand text-white rounded-xl hover:bg-brand-950"
             >
               {patient ? "حفظ التعديلات" : "حفظ المريض"}
             </button>

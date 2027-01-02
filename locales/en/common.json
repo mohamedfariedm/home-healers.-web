@@ -30,6 +30,25 @@
     "open_menu": "Open menu",
     "close_menu": "Close menu"
   },
+  "trust": {
+    "licensed": "Licensed specialists",
+    "at_home": "Sessions at your home",
+    "rating": "Patient rating",
+    "secure_pay": "Secure, flexible payment"
+  },
+  "sticky_cta": {
+    "title": "Physiotherapy at your home",
+    "subtitle": "Book in under two minutes"
+  },
+  "states": {
+    "error_title": "Something went wrong",
+    "error_body": "Sorry, we couldn't load this page. Please try again.",
+    "retry": "Try again",
+    "back_home": "Back to home",
+    "not_found_title": "Page not found",
+    "not_found_body": "The page may have moved, or the link is incorrect.",
+    "loading": "Loading..."
+  },
   "breadcrumb": {
     "about": "About Home Healers",
     "services": "Our Services"

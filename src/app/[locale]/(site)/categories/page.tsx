@@ -1,7 +1,8 @@
 import { getTranslations as initTranslations } from "@/lib/i18n";
 import CategoriesGrid from "@/components/Categories/CategoriesGrid";
 import Bannar from "@/components/home/Bannar";
-import { createMetadata } from "@/lib/seo";
+import { buildCanonicalUrl, createMetadata } from "@/lib/seo";
+import { createBreadcrumbSchema, createCollectionPageSchema, renderJsonLd } from "@/lib/seo/structured-data";
 import { getCategories, getSettings } from "@/lib/cached-api";
 import { slimBanner, slimCategoryCard } from "@/lib/public-payload";
 import { PageHero } from "@/components/Shared/PageHero";
@@ -38,8 +39,32 @@ export default async function CategoriesPage({
     (b: { page: string }) => b.page === "categories",
   );
 
+  const listingUrl = buildCanonicalUrl(locale, "/categories");
+
   return (
-    <div className="page-shell bg-white">
+    <div className="page-shell bg-ice-gradient pb-24 sm:pb-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: renderJsonLd(
+            createCollectionPageSchema({
+              name: t("categories.hero.title", { ns: "common" }),
+              url: listingUrl,
+            }),
+          ),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: renderJsonLd(
+            createBreadcrumbSchema([
+              { name: t("categories.hero.home", { ns: "common" }), url: buildCanonicalUrl(locale, "/") },
+              { name: t("categories.hero.breadcrumb", { ns: "common" }), url: listingUrl },
+            ]),
+          ),
+        }}
+      />
       <PageHero
         title={t("categories.hero.title", { ns: "common" })}
         breadcrumbItems={[
@@ -54,7 +79,7 @@ export default async function CategoriesPage({
         ]}
       />
 
-      <div className="mx-auto max-w-screen-xl px-4 py-10 sm:py-12 lg:py-16">
+      <div className="section-shell py-8 sm:py-12 lg:py-14">
         <CategoriesGrid
           locale={locale}
           categories={(categoriesData?.data || []).map(slimCategoryCard)}
@@ -63,7 +88,9 @@ export default async function CategoriesPage({
 
       {homeBanners?.length > 0 &&
         homeBanners.map((banner: { id?: number }, index: number) => (
-          <Bannar key={banner.id ?? index} banner={slimBanner(banner)} />
+          <div key={banner.id ?? index} className="section-shell pb-8">
+            <Bannar banner={slimBanner(banner)} />
+          </div>
         ))}
     </div>
   );

@@ -273,8 +273,8 @@ export default function OfferPaymentPanel({
 
   return (
     <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:gap-6">
-      <section className="rounded-[28px] border border-[#e8eef8] bg-white p-5 shadow-[0_12px_40px_rgba(20,48,135,0.06)] sm:p-6 md:col-span-2">
-        <h2 className="mb-4 text-lg font-bold text-[#143087]">
+      <section className="rounded-[28px] border border-line-soft bg-white p-5 shadow-[0_12px_40px_rgba(20,48,135,0.06)] sm:p-6 md:col-span-2">
+        <h2 className="mb-4 text-lg font-bold text-brand">
           {t("booking.paymentMethods")}
         </h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -294,8 +294,8 @@ export default function OfferPaymentPanel({
                 className={cn(
                   "flex min-h-[7rem] w-full flex-col items-start gap-3 rounded-2xl border p-4 text-start transition-all",
                   active
-                    ? "border-[#143087] bg-[#143087] text-white shadow-md shadow-[#143087]/20"
-                    : "border-[#e4ebf7] bg-[#f8faff] text-[#1e1e1e] hover:border-[#143087]/40 hover:bg-white",
+                    ? "border-brand bg-brand text-white shadow-soft shadow-brand/20"
+                    : "border-line-soft bg-brand-50 text-ink hover:border-brand/40 hover:bg-white",
                   !selectable && "cursor-not-allowed opacity-50",
                 )}
               >
@@ -319,7 +319,7 @@ export default function OfferPaymentPanel({
                   <span
                     className={cn(
                       "mt-0.5 block text-sm",
-                      active ? "text-white/80" : "text-[#4a5568]",
+                      active ? "text-white/80" : "text-ink-soft",
                     )}
                   >
                     {method.description}
@@ -331,31 +331,31 @@ export default function OfferPaymentPanel({
         </div>
       </section>
 
-      <section className="rounded-[28px] border border-[#e8eef8] bg-white p-5 shadow-[0_12px_40px_rgba(20,48,135,0.06)] sm:p-6 md:col-span-2">
+      <section className="rounded-[28px] border border-line-soft bg-white p-5 shadow-[0_12px_40px_rgba(20,48,135,0.06)] sm:p-6 md:col-span-2">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-[#143087]">
+          <h2 className="text-lg font-bold text-brand">
             {t("booking.invoice")}
           </h2>
           {isSummaryLoading ? (
-            <Loader2 className="size-4 animate-spin text-[#143087]" />
+            <Loader2 className="size-4 animate-spin text-brand" />
           ) : null}
         </div>
         <dl className="space-y-3 text-sm">
           {offerLabel ? (
             <div className="flex justify-between gap-3">
-              <dt className="text-[#4a5568]">{t("booking.offer")}</dt>
-              <dd className="font-medium text-[#1e1e1e]">{offerLabel}</dd>
+              <dt className="text-ink-soft">{t("booking.offer")}</dt>
+              <dd className="font-medium text-ink">{offerLabel}</dd>
             </div>
           ) : null}
           <div className="flex justify-between gap-3">
-            <dt className="text-[#4a5568]">{t("step5.baseAmount", { ns: "booking" })}</dt>
+            <dt className="text-ink-soft">{t("step5.baseAmount", { ns: "booking" })}</dt>
             <dd>
               {formatOfferPrice(bookingData.pricing.subTotal, "SAR", locale)}
             </dd>
           </div>
           {bookingData.pricing.tax > 0 ? (
             <div className="flex justify-between gap-3">
-              <dt className="text-[#4a5568]">
+              <dt className="text-ink-soft">
                 {t("step5.nationalityTax", { ns: "booking" })}
               </dt>
               <dd>{formatOfferPrice(bookingData.pricing.tax, "SAR", locale)}</dd>
@@ -363,13 +363,13 @@ export default function OfferPaymentPanel({
           ) : null}
           {bookingData.pricing.fees > 0 ? (
             <div className="flex justify-between gap-3">
-              <dt className="text-[#4a5568]">{t("step5.fees", { ns: "booking" })}</dt>
+              <dt className="text-ink-soft">{t("step5.fees", { ns: "booking" })}</dt>
               <dd>{formatOfferPrice(bookingData.pricing.fees, "SAR", locale)}</dd>
             </div>
           ) : null}
           {(bookingData.pricing.couponDiscount ?? 0) > 0 ||
           bookingData.couponCode ? (
-            <div className="flex justify-between gap-3 text-emerald-700">
+            <div className="flex justify-between gap-3 text-success-strong">
               <dt>
                 {t("step5.couponDiscount", { ns: "booking" })}
                 {bookingData.couponCode
@@ -386,7 +386,7 @@ export default function OfferPaymentPanel({
               </dd>
             </div>
           ) : null}
-          <div className="flex justify-between gap-3 border-t pt-3 text-base font-bold text-[#143087]">
+          <div className="flex justify-between gap-3 border-t pt-3 text-base font-bold text-brand">
             <dt>{t("step5.total", { ns: "booking" })}</dt>
             <dd>{formatOfferPrice(invoiceTotal, "SAR", locale)}</dd>
           </div>
@@ -394,7 +394,7 @@ export default function OfferPaymentPanel({
       </section>
 
       {paymentBlockedReason ? (
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 md:col-span-2">
+        <div className="rounded-2xl border border-warning/30 bg-warning-soft px-4 py-3 text-sm text-warning-strong md:col-span-2">
           {paymentBlockedReason}
         </div>
       ) : null}

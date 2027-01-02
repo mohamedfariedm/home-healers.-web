@@ -24,7 +24,8 @@ import OfferFaqAccordion from "./OfferFaq";
 import OfferReviews from "./OfferReviews";
 import RelatedOffers from "./RelatedOffers";
 import StickyBookingBar from "./StickyBookingBar";
-import { Check } from "lucide-react";
+import OfferPaymentMethods from "./OfferPaymentMethods";
+import { Check, ChevronLeft } from "lucide-react";
 
 type OfferDetailsViewProps = {
   offer: OfferDetails;
@@ -36,12 +37,12 @@ type OfferDetailsViewProps = {
 function ChipList({ items, title }: { items: string[]; title: string }) {
   return (
     <section>
-      <h2 className="mb-3 text-xl font-semibold text-[#143087] sm:text-2xl">{title}</h2>
+      <h2 className="mb-3 text-heading-sm font-bold text-brand">{title}</h2>
       <ul className="flex flex-wrap gap-2">
         {items.map((item) => (
           <li
             key={item}
-            className="max-w-full break-words rounded-full bg-[#eef4ff] px-3 py-1.5 text-sm text-[#143087]"
+            className="max-w-full break-words rounded-full border border-sky-100 bg-sky-50 px-3.5 py-1.5 text-sm font-medium text-brand"
           >
             {item}
           </li>
@@ -54,11 +55,11 @@ function ChipList({ items, title }: { items: string[]; title: string }) {
 function CheckList({ items, title }: { items: string[]; title: string }) {
   return (
     <section>
-      <h2 className="mb-3 text-xl font-semibold text-[#143087] sm:text-2xl">{title}</h2>
+      <h2 className="mb-3 text-heading-sm font-bold text-brand">{title}</h2>
       <ul className="flex flex-col gap-2">
         {items.map((item) => (
-          <li key={item} className="flex items-start gap-2 text-[#1e1e1e]">
-            <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+          <li key={item} className="flex items-start gap-2 text-ink">
+            <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-success-soft"><Check className="size-3 text-success-strong" aria-hidden /></span>
             <span className="min-w-0 break-words">{item}</span>
           </li>
         ))}
@@ -109,47 +110,53 @@ export default function OfferDetailsView({
   ].filter(Boolean) as { label: string; value: string | true }[];
 
   const ctaClass =
-    "inline-flex h-12 items-center justify-center rounded-xl px-6 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+    "inline-flex min-h-12 items-center justify-center rounded-2xl px-6 font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky/40";
 
   return (
-    <div className="mx-auto w-full min-w-0 max-w-[1440px] overflow-x-hidden px-4 pb-28 sm:px-6 lg:pb-16">
-      <nav aria-label="Breadcrumb" className="py-4 text-sm text-[#4a5568] sm:py-6">
-        <ol className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+    <div className="mx-auto w-full min-w-0 max-w-[1440px] overflow-x-clip px-4 pb-28 sm:px-6 lg:pb-16">
+      <nav aria-label="Breadcrumb" className="py-5 sm:py-6">
+        <ol className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-full bg-white px-2 py-1 shadow-[0_8px_24px_rgba(20,48,135,0.06)] ring-1 ring-line-soft">
           <li>
-            <a href={localePath(locale, "/")} className="hover:text-primary">
+            <a href={localePath(locale, "/")} className="rounded-full px-2.5 py-1 text-sm font-medium text-ink-muted transition hover:text-brand">
               {t("breadcrumb.home")}
             </a>
           </li>
-          <li aria-hidden className="rtl:rotate-180">›</li>
+          <li aria-hidden className="text-ink-subtle">
+            <ChevronLeft className="hh-forward size-3.5" />
+          </li>
           <li>
-            <a href={localePath(locale, OFFERS_WEBSITE_BASE_PATH)} className="hover:text-primary">
+            <a href={localePath(locale, OFFERS_WEBSITE_BASE_PATH)} className="rounded-full px-2.5 py-1 text-sm font-medium text-ink-muted transition hover:text-brand">
               {t("breadcrumb.offers")}
             </a>
           </li>
           {categoryName && category ? (
             <>
-              <li aria-hidden className="rtl:rotate-180">›</li>
+              <li aria-hidden className="text-ink-subtle">
+                <ChevronLeft className="hh-forward size-3.5" />
+              </li>
               <li>
                 <a
                   href={`${localePath(locale, OFFERS_WEBSITE_BASE_PATH)}?category_id=${category.id}`}
-                  className="hover:text-primary"
+                  className="rounded-full px-2.5 py-1 text-sm font-medium text-ink-muted transition hover:text-brand"
                 >
                   {categoryName}
                 </a>
               </li>
             </>
           ) : null}
-          <li aria-hidden className="rtl:rotate-180">›</li>
+          <li aria-hidden className="text-ink-subtle">
+            <ChevronLeft className="hh-forward size-3.5" />
+          </li>
           <li
             aria-current="page"
-            className="min-w-0 max-w-full basis-full truncate font-medium text-[#1e1e1e] sm:basis-auto sm:max-w-[min(100%,28rem)] sm:whitespace-normal sm:break-words"
+            className="min-w-0 max-w-[min(100%,16rem)] truncate rounded-full bg-brand px-2.5 py-1 text-sm font-semibold text-white sm:max-w-[28rem]"
           >
             {offer.name}
           </li>
         </ol>
       </nav>
 
-      <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)] lg:gap-10">
+      <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(300px,380px)] lg:gap-8">
         <div className="flex min-w-0 flex-col gap-6 sm:gap-8 lg:gap-10">
           <OfferGallery
             images={gallery}
@@ -157,7 +164,9 @@ export default function OfferDetailsView({
             label={t("gallery")}
           />
 
-          <div className="lg:hidden">
+          {!ended ? <OfferPaymentMethods /> : null}
+
+          <div className="rounded-[28px] border border-line-soft bg-white p-5 shadow-[0_18px_50px_rgba(20,48,135,0.08)] lg:hidden">
             <OfferSummary
               offer={offer}
               locale={locale}
@@ -174,6 +183,15 @@ export default function OfferDetailsView({
             />
           </div>
 
+          <RelatedOffers
+            locale={locale}
+            offerId={offer.id}
+            embedded={offer.related_offers}
+            className="lg:hidden"
+            sectionId="related-offers-mobile"
+          />
+
+          <div className="flex flex-col gap-8 rounded-[28px] border border-line-soft bg-white p-5 shadow-[0_12px_40px_rgba(20,48,135,0.06)] sm:p-8">
           {!isListEmpty(offer.highlights) ? (
             <ChipList items={offer.highlights!} title={t("highlights")} />
           ) : null}
@@ -191,11 +209,11 @@ export default function OfferDetailsView({
                   {infoCards.map((card) => (
                     <div
                       key={card.label}
-                      className="break-words rounded-2xl bg-[#eef4ff] p-3 text-xs font-medium text-[#143087] sm:p-4 sm:text-sm"
+                      className="break-words rounded-2xl border border-sky-100 bg-sky-50 p-3 text-xs font-bold text-brand sm:p-4 sm:text-sm"
                     >
                       {card.value === true ? card.label : (
                         <>
-                          <p className="mb-1 text-xs text-[#4a5568]">{card.label}</p>
+                          <p className="mb-1 text-xs font-medium text-ink-muted">{card.label}</p>
                           <p>{card.value}</p>
                         </>
                       )}
@@ -205,7 +223,7 @@ export default function OfferDetailsView({
               ) : null}
               {!isRichTextEmpty(offer.cancellation_policy) ? (
                 <div className="mt-4">
-                  <h3 className="mb-2 text-lg font-semibold text-[#143087]">
+                  <h3 className="mb-2 text-lg font-semibold text-brand">
                     {t("cancellation")}
                   </h3>
                   <RichText html={offer.cancellation_policy} />
@@ -216,7 +234,7 @@ export default function OfferDetailsView({
 
           {!isRichTextEmpty(offer.why_choose_home_healers) ? (
             <section>
-              <h2 className="mb-3 text-xl font-semibold text-[#143087] sm:text-2xl">
+              <h2 className="mb-3 text-heading-sm font-bold text-brand">
                 {t("whyChoose")}
               </h2>
               <RichText html={offer.why_choose_home_healers} />
@@ -225,16 +243,16 @@ export default function OfferDetailsView({
 
           {!isListEmpty(offer.patient_journey) ? (
             <section>
-              <h2 className="mb-4 text-xl font-semibold text-[#143087] sm:text-2xl">
+              <h2 className="mb-4 text-heading-sm font-bold text-brand">
                 {t("journey")}
               </h2>
-              <ol className="flex flex-col gap-4">
+              <ol className="relative flex flex-col gap-5 before:absolute before:inset-y-4 before:start-[1.1rem] before:w-0.5 before:bg-sky-100">
                 {offer.patient_journey!.map((step, index) => (
-                  <li key={step} className="flex gap-3">
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#143087] text-sm font-bold text-white">
+                  <li key={step} className="relative flex gap-4">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white ring-4 ring-white">
                       {formatOfferNumber(index + 1, locale)}
                     </span>
-                    <p className="pt-1 text-[#1e1e1e]">{step}</p>
+                    <p className="flex-1 rounded-2xl bg-surface-subtle px-4 py-2.5 text-ink">{step}</p>
                   </li>
                 ))}
               </ol>
@@ -246,7 +264,7 @@ export default function OfferDetailsView({
             <section className="grid gap-6 md:grid-cols-2">
               {!isRichTextEmpty(offer.before_treatment) ? (
                 <div>
-                  <h2 className="mb-3 text-xl font-semibold text-[#143087] sm:text-2xl">
+                  <h2 className="mb-3 text-heading-sm font-bold text-brand">
                     {t("before")}
                   </h2>
                   <RichText html={offer.before_treatment} />
@@ -254,7 +272,7 @@ export default function OfferDetailsView({
               ) : null}
               {!isRichTextEmpty(offer.after_treatment) ? (
                 <div>
-                  <h2 className="mb-3 text-xl font-semibold text-[#143087] sm:text-2xl">
+                  <h2 className="mb-3 text-heading-sm font-bold text-brand">
                     {t("after")}
                   </h2>
                   <RichText html={offer.after_treatment} />
@@ -265,7 +283,7 @@ export default function OfferDetailsView({
 
           {!isRichTextEmpty(offer.benefits) ? (
             <section>
-              <h2 className="mb-3 text-xl font-semibold text-[#143087] sm:text-2xl">
+              <h2 className="mb-3 text-heading-sm font-bold text-brand">
                 {t("benefits")}
               </h2>
               <RichText html={offer.benefits} />
@@ -274,7 +292,7 @@ export default function OfferDetailsView({
 
           {!isRichTextEmpty(offer.description) ? (
             <section>
-              <h2 className="mb-3 text-xl font-semibold text-[#143087] sm:text-2xl">
+              <h2 className="mb-3 text-heading-sm font-bold text-brand">
                 {t("description")}
               </h2>
               <RichText html={offer.description} />
@@ -283,7 +301,7 @@ export default function OfferDetailsView({
 
           {!isRichTextEmpty(offer.terms_conditions) ? (
             <section>
-              <h2 className="mb-3 text-xl font-semibold text-[#143087] sm:text-2xl">
+              <h2 className="mb-3 text-heading-sm font-bold text-brand">
                 {t("terms")}
               </h2>
               <RichText html={offer.terms_conditions} />
@@ -298,15 +316,11 @@ export default function OfferDetailsView({
             <OfferReviews reviews={offer.reviews!} locale={locale} />
           ) : null}
 
-          <RelatedOffers
-            locale={locale}
-            offerId={offer.id}
-            embedded={offer.related_offers}
-          />
+          </div>
         </div>
 
-        <aside className="hidden lg:block">
-          <div className="sticky top-24 rounded-3xl border border-gray-100 bg-white p-6 shadow-sm">
+        <aside className="hidden w-full lg:sticky lg:top-28 lg:z-20 lg:flex lg:max-h-[calc(100dvh-7.5rem)] lg:flex-col lg:gap-4 lg:self-start lg:overflow-hidden">
+          <div className="shrink-0 rounded-[28px] border border-line-soft bg-white p-5 shadow-[0_18px_50px_rgba(20,48,135,0.08)]">
             <OfferSummary
               offer={offer}
               locale={locale}
@@ -320,8 +334,17 @@ export default function OfferDetailsView({
               canonicalUrl={canonicalUrl}
               ctaClass={ctaClass}
               showTitle
+              dense
             />
           </div>
+          <RelatedOffers
+            locale={locale}
+            offerId={offer.id}
+            embedded={offer.related_offers}
+            layout="sidebar"
+            sectionId="related-offers"
+            className="min-h-0 flex-1 overflow-y-auto"
+          />
         </aside>
       </div>
 
@@ -351,6 +374,7 @@ function OfferSummary({
   ctaClass,
   showTitle = true,
   isPageHeading = false,
+  dense = false,
 }: {
   offer: OfferDetails;
   locale: string;
@@ -365,14 +389,16 @@ function OfferSummary({
   ctaClass: string;
   showTitle?: boolean;
   isPageHeading?: boolean;
+  dense?: boolean;
 }) {
-  const titleClassName =
-    "break-words text-2xl font-bold text-[#1e1e1e] sm:text-3xl";
+  const titleClassName = dense
+    ? "line-clamp-2 break-words text-xl font-bold leading-tight text-brand"
+    : "break-words text-heading font-bold leading-tight text-brand";
 
   return (
-    <div className="relative flex flex-col gap-4">
+    <div className={`relative flex flex-col ${dense ? "gap-3" : "gap-4"}`}>
       {discount && discount > 0 ? (
-        <span className="w-fit rounded-full bg-[#143087] px-3 py-1 text-sm font-semibold text-white">
+        <span className="w-fit rounded-full bg-danger px-3 py-1 text-sm font-bold text-white shadow-soft">
           {t("off", { percent: Math.round(discount) })}
         </span>
       ) : null}
@@ -390,7 +416,7 @@ function OfferSummary({
           locale={locale}
         />
         {booked ? (
-          <span className="text-sm text-[#4a5568]">
+          <span className="text-sm text-ink-soft">
             {t("booked", { count: booked })}
           </span>
         ) : null}
@@ -414,7 +440,7 @@ function OfferSummary({
       ) : null}
       <div id="book" className="flex flex-wrap gap-3">
         {ended ? (
-          <span className={`${ctaClass} w-full bg-gray-100 text-[#4a5568] sm:w-auto`}>
+          <span className={`${ctaClass} w-full bg-surface-subtle text-ink-muted`}>
             {t("ended")}
           </span>
         ) : (
@@ -423,13 +449,13 @@ function OfferSummary({
             data-gtm-event="offer_book_click"
             data-gtm-location="offer_details"
             data-gtm-label={offer.name}
-            className={`${ctaClass} w-full bg-primary text-white sm:w-auto`}
+            className={`${ctaClass} w-full bg-brand text-white shadow-cta hover:bg-brand-950`}
           >
             {t("bookNow")}
           </a>
         )}
       </div>
-      <OfferShare url={canonicalUrl} title={offer.name} />
+      <OfferShare url={canonicalUrl} title={offer.name} compact={dense} />
     </div>
   );
 }

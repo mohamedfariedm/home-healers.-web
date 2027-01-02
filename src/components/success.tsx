@@ -232,129 +232,139 @@ export default function PaymentSuccess({ orderRef }: PaymentSuccessProps) {
 
   if (view === "checking" || view === "confirming") {
     return (
-      <div className="mx-auto flex min-h-screen max-w-lg flex-col items-center justify-center gap-4 px-4 text-center">
-        <Loader2 className="h-10 w-10 animate-spin text-[#143087]" />
-        <h1 className="text-xl font-semibold text-[#143087]">
-          {t("paymentReturn.confirmingTitle")}
-        </h1>
-        <p className="text-gray-600">{t("paymentReturn.confirmingMessage")}</p>
-        {view === "confirming" && (
-          <button
-            type="button"
-            onClick={() => void handleRefreshStatus()}
-            className="mt-2 rounded-lg border border-[#62a0f6] px-6 py-2 text-[#62a0f6] hover:bg-[#eff6fe]"
-          >
-            {t("paymentReturn.refreshStatus")}
-          </button>
-        )}
+      <div className="flex min-h-[80vh] items-center bg-ice-gradient px-4 py-16">
+        <div className="mx-auto flex w-full max-w-lg flex-col items-center gap-4 rounded-4xl border border-line-soft bg-white px-6 py-10 text-center shadow-card animate-fade-up sm:px-10">
+          <span className="inline-flex size-16 items-center justify-center rounded-full bg-brand-100 ring-8 ring-brand-50">
+            <Loader2 className="size-8 animate-spin text-brand" aria-hidden />
+          </span>
+          <h1 className="text-heading-sm font-bold text-brand" aria-live="polite">
+            {t("paymentReturn.confirmingTitle")}
+          </h1>
+          <p className="text-pretty text-ink-soft">{t("paymentReturn.confirmingMessage")}</p>
+          {view === "confirming" && (
+            <button
+              type="button"
+              onClick={() => void handleRefreshStatus()}
+              className="mt-2 inline-flex min-h-12 items-center justify-center rounded-2xl border border-line px-6 font-semibold text-brand transition hover:border-brand hover:bg-brand-50"
+            >
+              {t("paymentReturn.refreshStatus")}
+            </button>
+          )}
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8 px-4 py-12 sm:px-6" dir="rtl">
-      <div className="text-center py-12">
-        <div className="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-          <CheckCircle className="w-12 h-12 text-green-600" />
-        </div>
-        <h1 className="text-3xl font-bold text-green-800 mb-4">
-          {t("paymentReturn.successTitle")}
-        </h1>
-        <p className="text-lg text-gray-600 mb-6">
-          {t("paymentReturn.successMessage")}
-        </p>
-        <div className="inline-flex items-center gap-2 px-6 py-3 bg-green-50 border border-green-200 rounded-lg">
-          <span className="text-green-800 font-medium">{t("step6.reservationNumber")}:</span>
-          <span className="text-green-600 font-bold">HH-{reservationId}</span>
-        </div>
-        {orderRef && (
-          <p className="text-sm text-gray-500 mt-3">
-            {t("paymentReturn.orderRef")}: {orderRef}
+    <div className="bg-ice-gradient px-4 pb-20 pt-10 sm:px-6 sm:pt-16">
+      <div className="mx-auto max-w-4xl space-y-6">
+        <div className="relative overflow-hidden rounded-4xl border border-line-soft bg-white px-6 py-10 text-center shadow-card animate-fade-up sm:px-12 sm:py-12">
+          <div aria-hidden className="pointer-events-none absolute -top-24 start-1/2 size-72 -translate-x-1/2 rounded-full bg-success/10 blur-3xl rtl:translate-x-1/2" />
+          <span className="relative mx-auto mb-6 inline-flex size-20 items-center justify-center rounded-full bg-success-soft ring-8 ring-success/10">
+            <CheckCircle className="size-10 text-success" aria-hidden />
+          </span>
+          <h1 className="relative mb-3 text-balance text-heading font-bold text-brand sm:text-heading-lg">
+            {t("paymentReturn.successTitle")}
+          </h1>
+          <p className="relative mx-auto mb-6 max-w-lg text-pretty text-body-lg text-ink-soft">
+            {t("paymentReturn.successMessage")}
           </p>
-        )}
-      </div>
+          <div className="relative inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-success/25 bg-success-soft px-5 py-3">
+            <span className="font-medium text-success-strong">{t("step6.reservationNumber")}:</span>
+            <span dir="ltr" className="font-bold tracking-wide text-success-strong">HH-{reservationId}</span>
+          </div>
+          {orderRef && (
+            <p className="relative mt-3 text-sm text-ink-muted">
+              {t("paymentReturn.orderRef")}: <span dir="ltr">{orderRef}</span>
+            </p>
+          )}
+        </div>
 
-      {hasBookingDetails && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="bg-white rounded-2xl shadow-md p-6">
-            <h2 className="text-xl font-bold mb-6 flex items-center gap-2">
-              <User className="w-6 h-6 text-[#62a0f6]" />
-              {t("step6.bookingDetails")}
-            </h2>
-            <div className="space-y-4">
-              <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                <span className="font-medium">
+        {hasBookingDetails && (
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
+            <div className="rounded-3xl border border-line-soft bg-white p-5 shadow-soft sm:p-6">
+              <h2 className="mb-4 flex items-center gap-3 text-heading-sm font-bold text-brand">
+                <span className="inline-flex size-10 items-center justify-center rounded-2xl bg-sky-50 text-brand">
+                  <User className="size-5" aria-hidden />
+                </span>
+                {t("step6.bookingDetails")}
+              </h2>
+              <div className="flex items-center justify-between gap-4 rounded-2xl bg-surface-subtle p-3">
+                <span className="text-ink-soft">{t("step5.patientName")}</span>
+                <span className="text-end font-bold text-ink">
                   {bookingData.selectedPatients?.map((p) => p.name).join(", ")}
                 </span>
-                <span className="text-gray-600">{t("step5.patientName")}</span>
               </div>
             </div>
-          </div>
 
-          <div className="bg-white rounded-2xl shadow-md p-6">
-            <h2 className="text-xl font-bold mb-6 flex items-center gap-2">
-              <MapPin className="w-6 h-6 text-[#62a0f6]" />
-              {t("step6.locationAndSchedule")}
-            </h2>
-            <div className="space-y-4">
-              <div className="p-3 bg-gray-50 rounded-lg">
-                <p className="font-medium">
+            <div className="rounded-3xl border border-line-soft bg-white p-5 shadow-soft sm:p-6">
+              <h2 className="mb-4 flex items-center gap-3 text-heading-sm font-bold text-brand">
+                <span className="inline-flex size-10 items-center justify-center rounded-2xl bg-sky-50 text-brand">
+                  <MapPin className="size-5" aria-hidden />
+                </span>
+                {t("step6.locationAndSchedule")}
+              </h2>
+              <div className="space-y-3">
+                <p className="rounded-2xl bg-surface-subtle p-3 font-medium text-ink">
                   {bookingData.selectedLocation?.title || t("step5.notSpecified")}
                 </p>
-              </div>
-              <div className="space-y-2">
-                {bookingData.selectedDates?.map((dateTime, index) => (
-                  <div key={index} className="flex items-center gap-2 text-sm">
-                    <Calendar className="w-4 h-4 text-gray-500" />
-                    <span>{dateTime.date}</span>
-                    <span>-</span>
-                    <span>{dateTime.time}</span>
-                  </div>
-                ))}
+                <ul className="space-y-2">
+                  {bookingData.selectedDates?.map((dateTime, index) => (
+                    <li key={index} className="flex items-center gap-2 text-sm text-ink-soft">
+                      <Calendar className="size-4 shrink-0 text-sky-700" aria-hidden />
+                      <span>{dateTime.date}</span>
+                      <span aria-hidden>·</span>
+                      <span>{dateTime.time}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-          </div>
 
-          <div className="bg-white rounded-2xl shadow-md p-6 lg:col-span-2">
-            <h2 className="text-xl font-bold mb-6 flex items-center gap-2">
-              <CreditCard className="w-6 h-6 text-[#62a0f6]" />
-              {t("step6.paymentSummary")}
-            </h2>
-            <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
-              <p className="text-green-800 text-sm">
-                ✅ {t("step6.paymentSuccess")} {t("step6.via")}{" "}
-                {bookingData.paymentMethod === "tamara"
-                  ? t("step5.tamaraPayment")
-                  : t("step5.telrPayment")}
+            <div className="rounded-3xl border border-line-soft bg-white p-5 shadow-soft sm:p-6 lg:col-span-2">
+              <h2 className="mb-4 flex items-center gap-3 text-heading-sm font-bold text-brand">
+                <span className="inline-flex size-10 items-center justify-center rounded-2xl bg-sky-50 text-brand">
+                  <CreditCard className="size-5" aria-hidden />
+                </span>
+                {t("step6.paymentSummary")}
+              </h2>
+              <p className="flex items-center gap-2 rounded-2xl border border-success/25 bg-success-soft p-4 text-sm font-medium text-success-strong">
+                <CheckCircle className="size-5 shrink-0" aria-hidden />
+                <span>
+                  {t("step6.paymentSuccess")} {t("step6.via")}{" "}
+                  {bookingData.paymentMethod === "tamara"
+                    ? t("step5.tamaraPayment")
+                    : t("step5.telrPayment")}
+                </span>
               </p>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      <div className="flex flex-col sm:flex-row gap-4 justify-center">
-        {hasBookingDetails && (
+        <div className="flex flex-col justify-center gap-3 sm:flex-row">
+          {hasBookingDetails && (
+            <button
+              type="button"
+              onClick={handleDownloadReceipt}
+              data-gtm-event="receipt_download"
+              data-gtm-location="payment_success"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-line bg-white px-7 font-semibold text-brand transition hover:border-brand hover:bg-brand-50"
+            >
+              <Download className="size-5" aria-hidden />
+              {t("step6.downloadReceipt")}
+            </button>
+          )}
           <button
             type="button"
-            onClick={handleDownloadReceipt}
-            data-gtm-event="receipt_download"
+            onClick={handleGoHome}
+            data-gtm-event="go_home_click"
             data-gtm-location="payment_success"
-            className="flex items-center justify-center gap-2 px-8 py-3 border border-[#62a0f6] text-[#62a0f6] rounded-lg hover:bg-[#eff6fe] transition-colors"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-brand px-7 font-semibold text-white shadow-cta transition hover:bg-brand-950 active:scale-[0.98]"
           >
-            <Download className="w-5 h-5" />
-            {t("step6.downloadReceipt")}
+            <Home className="size-5" aria-hidden />
+            {t("step6.goHome")}
           </button>
-        )}
-        <button
-          type="button"
-          onClick={handleGoHome}
-          data-gtm-event="go_home_click"
-          data-gtm-location="payment_success"
-          className="flex items-center justify-center gap-2 px-8 py-3 bg-[#143087] text-white rounded-lg hover:bg-[#0f2470] transition-colors"
-        >
-          <Home className="w-5 h-5" />
-          {t("step6.goHome")}
-        </button>
+        </div>
       </div>
     </div>
   );

@@ -28,10 +28,10 @@ function BlogDetailsFooter({
           <AvatarFallback>{blog?.publisher?.name}</AvatarFallback>
         </Avatar>
         <div>
-          <h5 className="text-sm font-semibold leading-tight text-text-primary-900">
+          <h5 className="text-sm font-semibold leading-tight text-ink">
             {blog?.publisher?.name}
           </h5>
-          <h6 className="text-sm font-normal leading-tight  text-text-tertiary-600">
+          <h6 className="text-sm font-normal leading-tight  text-ink-muted">
             Product Designer, ADVIX
           </h6>
         </div>
@@ -42,7 +42,7 @@ function BlogDetailsFooter({
           //onClick={handleCopy}
           variant={"secondary"}
           size={"icon"}
-          className=" shrink-0 text-foreground-quinary-400"
+          className=" shrink-0 text-ink-subtle"
         >
           <FaXTwitter className="w-5 h-5 " />
         </Button>
@@ -50,7 +50,7 @@ function BlogDetailsFooter({
           //onClick={handleCopy}
           variant={"secondary"}
           size={"icon"}
-          className=" shrink-0 text-foreground-quinary-400"
+          className=" shrink-0 text-ink-subtle"
         >
           <FaFacebook className="w-5 h-5 " />
         </Button>
@@ -58,7 +58,7 @@ function BlogDetailsFooter({
           //onClick={handleCopy}
           variant={"secondary"}
           size={"icon"}
-          className=" shrink-0 text-foreground-quinary-400"
+          className=" shrink-0 text-ink-subtle"
         >
           <FaLinkedin className="w-5 h-5 " />
         </Button>

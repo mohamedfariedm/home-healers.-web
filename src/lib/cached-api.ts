@@ -3,9 +3,60 @@ import { unstable_cache } from "next/cache";
 import ClientAPI from "@/lib/api";
 import { filterPublishedBlogs, slimBlogForHome } from "@/lib/public-payload";
 
-export const getSettings = cache((locale: string) => ClientAPI.getSettings(locale));
-export const getHomeData = cache((locale: string) => ClientAPI.getHomeData(locale));
-export const getCategories = cache((locale: string) => ClientAPI.getCategories(locale));
+const settingsCached = (locale: string) =>
+  unstable_cache(
+    async () => {
+      const res = await ClientAPI.getSettings(locale);
+      if (!res) throw new Error("Failed to load settings");
+      return res;
+    },
+    ["settings", locale],
+    { revalidate: 300, tags: ["settings"] },
+  )();
+
+const homeCached = (locale: string) =>
+  unstable_cache(
+    async () => {
+      const res = await ClientAPI.getHomeData(locale);
+      if (!res) throw new Error("Failed to load home data");
+      return res;
+    },
+    ["home", locale],
+    { revalidate: 300, tags: ["home"] },
+  )();
+
+const categoriesCached = (locale: string) =>
+  unstable_cache(
+    async () => {
+      const res = await ClientAPI.getCategories(locale);
+      if (!res) throw new Error("Failed to load categories");
+      return res;
+    },
+    ["categories", locale],
+    { revalidate: 300, tags: ["categories"] },
+  )();
+
+export const getSettings = cache(async (locale: string) => {
+  try {
+    return await settingsCached(locale);
+  } catch {
+    return ClientAPI.getSettings(locale);
+  }
+});
+export const getHomeData = cache(async (locale: string) => {
+  try {
+    return await homeCached(locale);
+  } catch {
+    return ClientAPI.getHomeData(locale);
+  }
+});
+export const getCategories = cache(async (locale: string) => {
+  try {
+    return await categoriesCached(locale);
+  } catch {
+    return ClientAPI.getCategories(locale);
+  }
+});
 export const getCategory = cache((locale: string, key: string) => ClientAPI.getCategory(key, locale));
 export const getServiceBySlug = cache((locale: string, slug: string) => ClientAPI.getAllServicesSlug(locale, slug));
 export const getServices = cache((locale: string) => ClientAPI.getAllServices(locale));

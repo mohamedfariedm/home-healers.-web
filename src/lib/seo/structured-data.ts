@@ -77,6 +77,9 @@ export function createOrganizationSchema(
       "@type": "ContactPoint",
       ...options.contactPoint,
     };
+    if (options.contactPoint.telephone) {
+      schema.telephone = options.contactPoint.telephone;
+    }
   }
 
   if (options.address) {
@@ -198,21 +201,28 @@ export function createArticleSchema(options: {
   image?: string;
   datePublished?: string;
   dateModified?: string;
-  authorName?: string;
   url: string;
+  inLanguage?: string;
 }): object {
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
+    "@id": `${options.url}#article`,
     headline: options.headline,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": options.url,
     },
     url: options.url,
+    author: {
+      "@type": "Organization",
+      name: "Home Healers",
+      url: defaultOrganizationData.url,
+    },
     publisher: {
       "@type": "Organization",
       name: "Home Healers",
+      url: defaultOrganizationData.url,
       logo: {
         "@type": "ImageObject",
         url: defaultOrganizationData.logo,
@@ -226,13 +236,52 @@ export function createArticleSchema(options: {
   }
   if (options.datePublished) schema.datePublished = options.datePublished;
   if (options.dateModified) schema.dateModified = options.dateModified;
-  if (options.authorName) {
-    schema.author = {
-      "@type": "Person",
-      name: options.authorName,
-    };
-  }
+  if (options.inLanguage) schema.inLanguage = options.inLanguage;
+  schema.isPartOf = {
+    "@type": "WebSite",
+    name: "Home Healers",
+    url: defaultOrganizationData.url,
+  };
 
+  return schema;
+}
+
+export function createCollectionPageSchema(options: {
+  name: string;
+  url: string;
+  description?: string;
+}): object {
+  const schema: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: options.name,
+    url: options.url,
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Home Healers",
+      url: defaultOrganizationData.url,
+    },
+  };
+  if (options.description) schema.description = options.description;
+  return schema;
+}
+
+export function createWebPageSchema(
+  type: "AboutPage" | "ContactPage",
+  options: { name: string; url: string; description?: string },
+): object {
+  const schema: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": type,
+    name: options.name,
+    url: options.url,
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Home Healers",
+      url: defaultOrganizationData.url,
+    },
+  };
+  if (options.description) schema.description = options.description;
   return schema;
 }
 

@@ -13,6 +13,34 @@
     "step6": "التأكيد",
     "step6Desc": "(تأكيد الحجز)"
   },
+  "shell": {
+    "eyebrow": "زيارة منزلية",
+    "title": "احجز جلستك",
+    "subtitle": "يصل إليك أخصائي مرخّص في منزلك. اختر التخصص، ثم الطبيب، ثم الموعد، وأكّد الحجز.",
+    "stepOf": "الخطوة {{current}} من {{total}}",
+    "summaryTitle": "ملخص الحجز",
+    "summaryHint": "تتحدّث التفاصيل مع كل اختيار.",
+    "specialty": "التخصص",
+    "doctor": "الأخصائي",
+    "when": "الموعد",
+    "where": "العنوان",
+    "patient": "المريض",
+    "total": "الإجمالي",
+    "empty": "لم يُحدَّد بعد",
+    "points": [
+      "أخصائيون مرخّصون",
+      "الرعاية في منزلك",
+      "أنت تختار الموعد"
+    ],
+    "steps": {
+      "specialty": "التخصص",
+      "doctor": "الطبيب",
+      "visit": "الموعد",
+      "patient": "المريض",
+      "payment": "الدفع",
+      "done": "التأكيد"
+    }
+  },
   "step1": {
     "title": "اختيار التخصص أو الخدمة",
     "searchPlaceholder": "ابحث عن تخصص أو خدمة...",
@@ -56,6 +84,7 @@
     "selected": "تم اختيار",
     "category": "تخصص",
     "service": "خدمة",
+    "servicesCount": "{{count}} خدمة",
     "select": "اختر",
     "state": "المنطقة / الولاية",
     "painLocationPlaceholder": "مثال: أسفل الظهر – الركبة – الرقبة",
@@ -176,7 +205,17 @@
     "selectAtLeastOneAppointment": "يرجى اختيار موعد واحد على الأقل",
     "morning": "صباحاً",
     "afternoon": "مساءً",
-    "evening": "مساءً"
+    "evening": "مساءً",
+    "scheduleTitle": "اختيار المواعيد",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "otherDate": "تاريخ آخر",
+    "morningGroup": "الفترة الصباحية",
+    "afternoonGroup": "فترة الظهيرة",
+    "eveningGroup": "الفترة المسائية",
+    "appointmentsProgress": "{{count}} من {{total}} مواعيد",
+    "today": "اليوم",
+    "tomorrow": "غداً"
   },
   "step4": {
     "title": "بيانات المريض",
@@ -520,4 +559,3 @@
     "walletContinue": "المتابعة عبر {method}"
   }
 }
-

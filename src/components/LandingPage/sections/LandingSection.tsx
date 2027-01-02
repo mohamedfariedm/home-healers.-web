@@ -52,13 +52,13 @@ export default function LandingSection({
         {/* Image Section - Left or Top */}
         {image && typeof image === "string" && image.trim() !== "" && (
           <div className={`w-full ${image ? "lg:w-1/2" : ""} relative reveal`}>
-            <div className="w-full h-[400px] lg:h-[500px] relative rounded-lg overflow-hidden bg-gray-100">
+            <div className="w-full h-[400px] lg:h-[500px] relative rounded-xl overflow-hidden bg-brand-50">
               {!imageError ? (
                 <Image
                   src={image}
                   alt={title || "Section image"}
                   fill
-                  className="object-cover rounded-lg"
+                  className="object-cover rounded-xl"
                   sizes="(max-width: 768px) 100vw, 50vw"
                   unoptimized={image.startsWith("http")}
                   onError={() => {
@@ -69,7 +69,7 @@ export default function LandingSection({
                 <img
                   src={image}
                   alt={title || "Section image"}
-                  className="w-full h-full object-cover rounded-lg"
+                  className="w-full h-full object-cover rounded-xl"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.style.display = "none";
@@ -83,13 +83,13 @@ export default function LandingSection({
         {/* Content Section - Right or Bottom */}
         <div className={`flex flex-col gap-6 ${image ? "lg:w-1/2 text-start lg:text-start" : "text-center w-full"}`}>
           {title && (
-            <h2 className={`text-3xl sm:text-4xl font-semibold text-[#1e1e1e] ${image ? "" : "text-center"}`}>
+            <h2 className={`text-3xl sm:text-4xl font-semibold text-ink ${image ? "" : "text-center"}`}>
               {title}
             </h2>
           )}
 
           {content && (
-            <p className={`text-lg text-[#1e1e1e] leading-relaxed ${image ? "" : "max-w-3xl mx-auto"}`}>
+            <p className={`text-lg text-ink leading-relaxed ${image ? "" : "max-w-3xl mx-auto"}`}>
               {content}
             </p>
           )}
@@ -116,8 +116,8 @@ export default function LandingSection({
                   >
                     <div className={`flex items-center gap-3 px-5 py-3 rounded-2xl w-fit transition ${
                         isPrimary
-                          ? "bg-[#143087] hover:bg-[#0f245f] text-white"
-                          : "bg-transparent border-2 border-[#143087] text-[#143087] hover:bg-[#143087] hover:text-white"
+                          ? "bg-brand hover:bg-brand-950 text-white"
+                          : "bg-transparent border-2 border-brand text-brand hover:bg-brand hover:text-white"
                       } transition-transform duration-300 hover:scale-[1.03]`}>
                       <span className="text-base sm:text-lg font-medium">
                         {buttonText}

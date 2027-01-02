@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/client";
 
 type BookingStepNavProps = {
@@ -38,18 +39,19 @@ export default function BookingStepNav({
 
   return (
     <div
-      className={`sticky bottom-3 z-30 mt-8 sm:bottom-4 ${className}`}
+      className={`sticky bottom-3 z-30 mt-8 pb-safe sm:bottom-4 ${className}`}
       data-tour="booking-step-nav"
     >
-      <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#dbe7f8] bg-white/95 px-3 py-3 pe-16 shadow-[0_8px_24px_rgba(20,48,135,0.12)] backdrop-blur-md ring-1 ring-[#143087]/5 sm:px-5 sm:py-3.5 sm:pe-20">
+      <div className="hh-glass flex items-center justify-between gap-3 rounded-3xl p-2.5 sm:p-3">
         {showPrev ? (
           <button
             type="button"
             onClick={onPrev}
             disabled={prevDisabled || !onPrev}
-            className="min-w-[7.5rem] shrink-0 rounded-xl border border-gray-200 bg-white px-6 py-3 text-sm font-medium text-gray-700 transition-all duration-200 hover:border-gray-300 hover:bg-gray-50 hover:shadow-sm active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-12 min-w-[7.5rem] shrink-0 items-center justify-center gap-2 rounded-2xl border border-line bg-white px-5 text-sm font-semibold text-brand transition hover:border-sky hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky/30 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={prevLabel || t("step2.previous")}
           >
+            <ArrowRight className="hh-forward size-4" aria-hidden />
             {prevLabel || t("step2.previous")}
           </button>
         ) : (
@@ -61,16 +63,21 @@ export default function BookingStepNav({
             type="button"
             onClick={onNext}
             disabled={nextDisabled || !onNext}
-            className={`flex items-center justify-center gap-2 rounded-xl bg-[#143087] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#0f2470] hover:shadow-md active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-gray-300 disabled:shadow-none ${
+            className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-brand px-6 text-sm font-bold text-white shadow-cta transition hover:bg-brand-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky/40 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-line-strong disabled:shadow-none ${
               showPrev
-                ? "min-w-[7.5rem]"
-                : "w-full sm:ms-auto sm:w-auto sm:min-w-[10rem]"
+                ? "min-w-[7.5rem] flex-1 sm:flex-none sm:min-w-[11rem]"
+                : "w-full sm:ms-auto sm:w-auto sm:min-w-[12rem]"
             }`}
             aria-label={
               typeof nextLabel === "string" ? nextLabel : t("step2.next")
             }
           >
-            {nextContent ?? (nextLabel || t("step2.next"))}
+            {nextContent ?? (
+              <>
+                {nextLabel || t("step2.next")}
+                <ArrowLeft className="hh-forward size-4" aria-hidden />
+              </>
+            )}
           </button>
         ) : null}
       </div>
