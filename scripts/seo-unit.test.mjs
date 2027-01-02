@@ -22,8 +22,11 @@ import { createArticleSchema, createCollectionPageSchema, createFaqPageSchema, c
 import { blogSlugFromPath, clearBlogRedirectCache, resolveBlogRedirectDestination } from "../src/lib/seo/blog-redirect-lookup.ts";
 import { secretsMatch } from "../src/lib/timing-safe-secret.ts";
 import { decodeHeaderPath, encodeHeaderPath } from "../src/lib/seo/header-path.ts";
-import { internalNotFoundPath } from "../src/lib/seo/missing-resource.ts";
+import { internalNotFoundPath, missingPublicResource } from "../src/lib/seo/missing-resource.ts";
 import { fillRelatedBlogs } from "../src/lib/public-payload.ts";
+import { toSecureMediaUrl } from "../src/lib/image-url.ts";
+import { getInternalRenderOrigin } from "../src/lib/seo/internal-origin.ts";
+import { notFoundFallbackHtml } from "../src/lib/routing.ts";
 
 test("encodes Arabic pathnames so they can be stored in HTTP headers", () => {
   const arabicPath = "/categories/general-nursing/باقات-التمريض";
@@ -246,6 +249,77 @@ test("fails open and drops redirect loops when the CMS lookup is unsafe", async 
 test("renders confirmed missing pages through the internal 404 route", () => {
   assert.equal(internalNotFoundPath("ar"), "/hh-not-found");
   assert.equal(internalNotFoundPath("en"), "/en/hh-not-found");
+});
+
+test("percent-encodes Arabic media URLs without double encoding", () => {
+  const arabic = "https://development.home-healers.com/storage/196/العلاج-الطبيعي-الفيزيائي.jpeg";
+  const encoded = toSecureMediaUrl(arabic);
+  assert.equal(
+    encoded,
+    "https://development.home-healers.com/storage/196/%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D8%AC-%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A-%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A6%D9%8A.jpeg",
+  );
+  assert.equal(toSecureMediaUrl(encoded), encoded);
+  assert.equal(
+    toSecureMediaUrl("http://development.home-healers.com/storage/196/العلاج-الطبيعي-الفيزيائي.jpeg"),
+    encoded,
+  );
+  assert.equal(
+    toSecureMediaUrl("http://backend.home-healers.com/storage/196/العلاج-الطبيعي-الفيزيائي.jpeg").startsWith("https://backend.home-healers.com/"),
+    true,
+  );
+  assert.equal(toSecureMediaUrl("/storage/196/العلاج.jpeg").includes("%D8%A7"), true);
+  assert.doesNotThrow(() => new Headers({ Link: `<${encoded}>; rel=preload; as="image"` }));
+  assert.throws(() => new Headers({ Link: `<${arabic}>; rel=preload; as="image"` }));
+});
+
+test("keeps ASCII media URLs unchanged", () => {
+  const ascii = "https://backend.home-healers.com/storage/1497/hh_hero_physio.jpg";
+  assert.equal(toSecureMediaUrl(ascii), ascii);
+  assert.equal(toSecureMediaUrl("/assets/images/homehellers/hero.webp"), "/assets/images/homehellers/hero.webp");
+});
+
+test("uses a loopback HTTP origin for internal 404 renders", () => {
+  assert.equal(getInternalRenderOrigin({ PORT: "3001" }), "http://127.0.0.1:3001");
+  assert.equal(
+    getInternalRenderOrigin({ INTERNAL_RENDER_ORIGIN: "http://127.0.0.1:3005", PORT: "3001" }),
+    "http://127.0.0.1:3005",
+  );
+  assert.equal(
+    getInternalRenderOrigin({ INTERNAL_RENDER_ORIGIN: "https://home-healers.com", PORT: "3001" }),
+    "http://127.0.0.1:3001",
+  );
+  assert.equal(
+    getInternalRenderOrigin({ INTERNAL_RENDER_ORIGIN: "http://evil.example:3001", PORT: "3001" }),
+    "http://127.0.0.1:3001",
+  );
+  assert.equal(
+    getInternalRenderOrigin({ INTERNAL_RENDER_ORIGIN: "http://127.0.0.1:3001/ssrf", PORT: "3001" }),
+    "http://127.0.0.1:3001",
+  );
+});
+
+test("fails open when backend resource availability cannot be confirmed", async () => {
+  const originalFetch = globalThis.fetch;
+  process.env.NEXT_PUBLIC_API_URL = "https://backend.example.test/api";
+  globalThis.fetch = async () => {
+    throw new Error("network");
+  };
+  try {
+    assert.equal(await missingPublicResource("/blog/unavailable-article"), null);
+    assert.equal(await missingPublicResource("/categories/unavailable-category"), null);
+    assert.equal(await missingPublicResource("/offers/unavailable-offer"), null);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("fallback 404 HTML keeps locale and noindex semantics", () => {
+  const arabic = notFoundFallbackHtml("ar");
+  const english = notFoundFallbackHtml("en");
+  assert.match(arabic, /lang="ar-SA"/);
+  assert.match(arabic, /noindex, nofollow/);
+  assert.match(english, /lang="en-SA"/);
+  assert.match(english, /Page Not Found/);
 });
 
 test("fills related articles from the same category when editor picks are short", () => {

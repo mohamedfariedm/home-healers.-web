@@ -54,6 +54,25 @@ const INSECURE_MEDIA_HOSTS = [
   "development.home-healers.com",
 ];
 
+/**
+ * Percent-encode a media URL so path characters such as Arabic filenames are
+ * valid in HTTP Link headers. The URL parser leaves already-encoded URLs intact.
+ */
+function encodeMediaUrl(url: string): string {
+  try {
+    if (url.startsWith("/")) {
+      const parsed = new URL(url, "https://home-healers.com");
+      return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+    }
+    if (/^https?:\/\//i.test(url)) {
+      return new URL(url).href;
+    }
+  } catch {
+    return url;
+  }
+  return url;
+}
+
 /** Upgrade first-party media to HTTPS so Lighthouse does not flag mixed content. */
 export function toSecureMediaUrl(url?: string | null): string {
   if (!url) return "";
@@ -61,16 +80,17 @@ export function toSecureMediaUrl(url?: string | null): string {
     if (url.startsWith("//")) {
       return toSecureMediaUrl(`https:${url}`);
     }
-    if (!url.startsWith("http://")) return url;
-    const parsed = new URL(url);
-    if (INSECURE_MEDIA_HOSTS.includes(parsed.hostname)) {
-      parsed.protocol = "https:";
-      return parsed.toString();
+    if (url.startsWith("http://")) {
+      const parsed = new URL(url);
+      if (INSECURE_MEDIA_HOSTS.includes(parsed.hostname)) {
+        parsed.protocol = "https:";
+      }
+      return encodeMediaUrl(parsed.href);
     }
+    return encodeMediaUrl(url);
   } catch {
     return url;
   }
-  return url;
 }
 
 /** Prefer smaller variants for list cards; use getHeroImageUrls for hero. */

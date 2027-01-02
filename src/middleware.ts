@@ -1,9 +1,10 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { buildLegacyWebsitePath, getPublicOrigin, parseLegacyWebRequest } from "./lib/deep-link";
 import { buildMobileDeepLinkRedirectHtml, isMobileUserAgent, matchDeepLinkPath } from "./lib/deep-link-mobile-html";
-import { goneHtml, isGonePath } from "./lib/routing";
+import { goneHtml, isGonePath, notFoundFallbackHtml } from "./lib/routing";
 import { blogSlugFromPath, resolveBlogRedirectDestination } from "./lib/seo/blog-redirect-lookup";
 import { encodeHeaderPath } from "./lib/seo/header-path";
+import { getInternalRenderOrigin, INTERNAL_RENDER_TIMEOUT_MS } from "./lib/seo/internal-origin";
 import { internalNotFoundPath, missingPublicResource } from "./lib/seo/missing-resource";
 import { splitLocale } from "./lib/routing";
 
@@ -12,6 +13,50 @@ function withPathname(request: NextRequest, pathname: string) {
   requestHeaders.set("x-hh-pathname", encodeHeaderPath(pathname));
   requestHeaders.set("x-hh-search", encodeHeaderPath(request.nextUrl.search));
   return requestHeaders;
+}
+
+function notFoundResponse(html: string) {
+  return new NextResponse(html, {
+    status: 404,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "private, no-store",
+      "X-Robots-Tag": "noindex, nofollow",
+    },
+  });
+}
+
+async function renderInternalNotFound(
+  locale: "ar" | "en",
+  pathname: string,
+  search: string,
+  missing: string,
+): Promise<NextResponse> {
+  const renderUrl = new URL(internalNotFoundPath(locale), getInternalRenderOrigin());
+  const renderHeaders = new Headers();
+  renderHeaders.set("x-hh-pathname", encodeHeaderPath(pathname));
+  renderHeaders.set("x-hh-search", encodeHeaderPath(search));
+  renderHeaders.set("x-hh-not-found", missing);
+  renderHeaders.set("x-hh-internal-not-found", "1");
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), INTERNAL_RENDER_TIMEOUT_MS);
+  try {
+    const rendered = await fetch(renderUrl, {
+      headers: renderHeaders,
+      redirect: "manual",
+      signal: controller.signal,
+    });
+    const html = await rendered.text();
+    if (!rendered.ok || !html.trim()) {
+      return notFoundResponse(notFoundFallbackHtml(locale));
+    }
+    return notFoundResponse(html);
+  } catch {
+    return notFoundResponse(notFoundFallbackHtml(locale));
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 /**
@@ -90,27 +135,7 @@ export async function middleware(request: NextRequest) {
     }
   }
   if (missing) {
-    requestHeaders.set("x-hh-not-found", missing);
-    requestHeaders.set("x-hh-internal-not-found", "1");
-    const renderUrl = new URL(internalNotFoundPath(locale), request.url);
-    const renderHeaders = new Headers();
-    renderHeaders.set("x-hh-pathname", requestHeaders.get("x-hh-pathname") || encodeHeaderPath(pathname));
-    renderHeaders.set("x-hh-search", requestHeaders.get("x-hh-search") || "");
-    renderHeaders.set("x-hh-not-found", missing);
-    renderHeaders.set("x-hh-internal-not-found", "1");
-    const rendered = await fetch(renderUrl, {
-      headers: renderHeaders,
-      redirect: "manual",
-    });
-    const html = await rendered.text();
-    return new NextResponse(html, {
-      status: 404,
-      headers: {
-        "Content-Type": "text/html; charset=utf-8",
-        "Cache-Control": "private, no-store",
-        "X-Robots-Tag": "noindex, nofollow",
-      },
-    });
+    return renderInternalNotFound(locale, pathname, request.nextUrl.search, missing);
   }
 
   // English keeps its prefix; Arabic is rewritten to /ar/* (no redirect, no extra round trip)
