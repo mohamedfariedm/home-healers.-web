@@ -2,7 +2,7 @@ const RESERVATION_ID_KEY = "reservationId";
 const TELR_ATTEMPT_ID_KEY = "telrAttemptId";
 const PENDING_PAYMENT_KEY = "pendingPayment";
 
-export type PendingPaymentProvider = "telr" | "tamara";
+export type PendingPaymentProvider = "telr" | "tamara" | "mispay";
 
 /** Telr channel used for recovery / retry (not eligibility). */
 export type PendingTelrMethod = "card" | "tabby" | "apple_pay" | "hpp";
@@ -16,9 +16,9 @@ export type PendingPaymentState = {
    * `tabby` / `apple_pay` → method/pay; `hpp` → hosted pay; `card` → seamless (panel).
    */
   method?: PendingTelrMethod | null;
-  /** Tamara order id when known (same as return orderRef). */
+  /** Tamara order id or MisPay track id when known (same as return orderRef). */
   orderId?: string | null;
-  /** ISO expiry from Tamara pay response (session reuse window). */
+  /** ISO expiry from Tamara / MisPay pay response (session reuse window). */
   expiresAt?: string | null;
 };
 
@@ -78,7 +78,9 @@ export function getPersistedPendingPayment(): PendingPaymentState | null {
     if (!Number.isFinite(reservationId)) return null;
 
     const provider = parsed.provider;
-    if (provider !== "telr" && provider !== "tamara") return null;
+    if (provider !== "telr" && provider !== "tamara" && provider !== "mispay") {
+      return null;
+    }
 
     const attemptRaw = parsed.attemptId;
     const attemptId =

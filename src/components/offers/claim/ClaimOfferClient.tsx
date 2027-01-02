@@ -69,6 +69,11 @@ import {
   startTamaraCheckoutRedirect,
   TamaraAlreadyPaidError,
 } from "@/lib/tamara";
+import {
+  mapMispayStartError,
+  startMispayCheckoutRedirect,
+  MispayAlreadyPaidError,
+} from "@/lib/mispay";
 import { applyReservationPricingFromApi } from "@/lib/reservation-pricing";
 import { GTM_EVENTS, trackEvent } from "@/lib/gtm";
 import { resolveNationalityId, sortSaudiFirst } from "@/lib/saudi-nationality";
@@ -1017,6 +1022,46 @@ export default function ClaimOfferClient({
     }
   };
 
+  const startMispayPay = async () => {
+    if (!reservationId) return;
+    persistReservationId(reservationId);
+    persistCheckoutBooking(bookingData);
+    try {
+      trackEvent(GTM_EVENTS.RESERVATION_PAYMENT, {
+        reservation_id: reservationId,
+        payment_method: "mispay",
+        source: "claim_offer",
+        checkout: "mispay",
+      });
+      await startMispayCheckoutRedirect({
+        reservationId,
+        locale,
+        customerEmail: guest.email.trim() || undefined,
+      });
+    } catch (error: unknown) {
+      if (error instanceof MispayAlreadyPaidError) {
+        router.push(
+          `/${locale}/success/${encodeURIComponent(String(reservationId))}`,
+        );
+        return;
+      }
+      throw new Error(
+        mapMispayStartError(error, {
+          alreadyPaid: t("mispay.alreadyPaid", { ns: "booking" }),
+          inProgress: t("mispay.paymentInProgress", { ns: "booking" }),
+          rejected:
+            (isClientApiError(error) && error.message) ||
+            t("mispay.rejected", { ns: "booking" }),
+          unavailable: t("mispay.unavailable", { ns: "booking" }),
+          outOfRange:
+            (isClientApiError(error) && error.message) ||
+            t("mispay.outOfRange", { ns: "booking" }),
+          fallback: t("messages.paymentFailed", { ns: "booking" }),
+        }),
+      );
+    }
+  };
+
   const handleSeamlessPaid = (meta: {
     paymentId?: string | null;
     reservationId: number;
@@ -1070,6 +1115,8 @@ export default function ClaimOfferClient({
         });
       } else if (bookingData.paymentMethod === "tamara") {
         await startTamaraPay();
+      } else if (bookingData.paymentMethod === "mispay") {
+        await startMispayPay();
       } else {
         await startHostedTelrPay();
       }
@@ -1342,6 +1389,20 @@ export default function ClaimOfferClient({
               setPaying(true);
               try {
                 await startTamaraPay();
+              } catch (error: unknown) {
+                toast.error(
+                  error instanceof Error
+                    ? error.message
+                    : t("booking.errors.paymentFailed"),
+                );
+              } finally {
+                setPaying(false);
+              }
+            }}
+            onMispayPay={async () => {
+              setPaying(true);
+              try {
+                await startMispayPay();
               } catch (error: unknown) {
                 toast.error(
                   error instanceof Error

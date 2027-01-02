@@ -26,6 +26,11 @@ import {
   resolveTamaraCheckoutContext,
   tamaraResultPath,
 } from "@/lib/tamara";
+import {
+  pollMispayOutcome,
+  resolveMispayCheckoutContext,
+  mispayResultPath,
+} from "@/lib/mispay";
 import { pollTelrReturnOutcome } from "@/lib/telr-seamless";
 import { useTranslation } from "@/lib/i18n/client";
 
@@ -36,7 +41,7 @@ type PaymentSuccessProps = {
 const POLL_ATTEMPTS = 12;
 const POLL_MS = 2500;
 
-type ViewState = "checking" | "confirming" | "paid";
+type ViewState = "checking" | "confirming" | "paid" | "review";
 
 export default function PaymentSuccess({ orderRef }: PaymentSuccessProps) {
   const router = useRouter();
@@ -50,6 +55,7 @@ export default function PaymentSuccess({ orderRef }: PaymentSuccessProps) {
     const verifyPayment = async () => {
       const { reservationId: persistedId, pending, isTamara } =
         resolveTamaraCheckoutContext();
+      const { isMispay } = resolveMispayCheckoutContext();
       const fallbackId = persistedId ?? getPersistedReservationId();
       if (!fallbackId) {
         toast.error(t("messages.reservationIdMissing"));
@@ -60,6 +66,53 @@ export default function PaymentSuccess({ orderRef }: PaymentSuccessProps) {
       setReservationId(fallbackId);
 
       try {
+        if (isMispay || pending?.provider === "mispay") {
+          const result = await pollMispayOutcome({
+            reservationId: fallbackId,
+            locale,
+            attemptId: pending?.attemptId,
+            attempts: POLL_ATTEMPTS,
+            intervalMs: POLL_MS,
+            stopOnTerminal: true,
+          });
+
+          if (result.outcome === "paid") {
+            setView(result.verify?.needs_review ? "review" : "paid");
+            clearPendingPayment();
+            clearCheckoutStorage();
+            return;
+          }
+
+          if (result.outcome === "cancelled") {
+            router.replace(
+              mispayResultPath(
+                locale,
+                "canceled",
+                orderRef ?? pending?.orderId ?? String(fallbackId)
+              )
+            );
+            return;
+          }
+
+          if (
+            result.outcome === "failed" ||
+            result.outcome === "expired"
+          ) {
+            router.replace(
+              mispayResultPath(
+                locale,
+                "failed",
+                orderRef ?? pending?.orderId ?? String(fallbackId)
+              )
+            );
+            return;
+          }
+
+          setView("confirming");
+          toast.message(t("paymentReturn.confirmingMessage"));
+          return;
+        }
+
         if (isTamara || pending?.provider === "tamara") {
           const result = await pollTamaraOutcome({
             reservationId: fallbackId,
@@ -166,6 +219,38 @@ export default function PaymentSuccess({ orderRef }: PaymentSuccessProps) {
     if (!id) return;
     setView("checking");
     try {
+      if (pending?.provider === "mispay") {
+        const result = await pollMispayOutcome({
+          reservationId: id,
+          locale,
+          attemptId: pending?.attemptId,
+          attempts: 4,
+          intervalMs: POLL_MS,
+          stopOnTerminal: true,
+        });
+        if (result.outcome === "paid") {
+          setView(result.verify?.needs_review ? "review" : "paid");
+          clearPendingPayment();
+          clearCheckoutStorage();
+          return;
+        }
+        if (result.outcome === "cancelled") {
+          router.replace(
+            mispayResultPath(locale, "canceled", orderRef ?? pending?.orderId)
+          );
+          return;
+        }
+        if (result.outcome === "failed" || result.outcome === "expired") {
+          router.replace(
+            mispayResultPath(locale, "failed", orderRef ?? pending?.orderId)
+          );
+          return;
+        }
+        setView("confirming");
+        toast.message(t("paymentReturn.confirmingMessage"));
+        return;
+      }
+
       if (pending?.provider === "tamara") {
         const result = await pollTamaraOutcome({
           reservationId: id,
@@ -229,6 +314,45 @@ export default function PaymentSuccess({ orderRef }: PaymentSuccessProps) {
     bookingData &&
     Object.keys(bookingData).length > 0 &&
     bookingData.selectedPatients?.length;
+
+  if (view === "review") {
+    return (
+      <div className="bg-ice-gradient px-4 pb-20 pt-10 sm:px-6 sm:pt-16">
+        <div className="mx-auto max-w-lg space-y-6">
+          <div className="rounded-4xl border border-line-soft bg-white px-6 py-10 text-center shadow-card animate-fade-up sm:px-12 sm:py-12">
+            <span className="mx-auto mb-6 inline-flex size-20 items-center justify-center rounded-full bg-warning-soft ring-8 ring-warning/10">
+              <CheckCircle className="size-10 text-warning" aria-hidden />
+            </span>
+            <h1 className="mb-3 text-balance text-heading font-bold text-brand sm:text-heading-lg">
+              {t("mispay.underReviewTitle")}
+            </h1>
+            <p className="mx-auto mb-6 max-w-lg text-pretty text-body-lg text-ink-soft">
+              {t("mispay.underReviewMessage")}
+            </p>
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-warning/25 bg-warning-soft px-5 py-3">
+              <span className="font-medium text-warning-strong">{t("step6.reservationNumber")}:</span>
+              <span dir="ltr" className="font-bold tracking-wide text-warning-strong">HH-{reservationId}</span>
+            </div>
+            {orderRef && (
+              <p className="mt-3 text-sm text-ink-muted">
+                {t("paymentReturn.orderRef")}: <span dir="ltr">{orderRef}</span>
+              </p>
+            )}
+          </div>
+          <div className="flex justify-center">
+            <button
+              type="button"
+              onClick={handleGoHome}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-brand px-7 font-semibold text-white shadow-cta transition hover:bg-brand-950 active:scale-[0.98]"
+            >
+              <Home className="size-5" aria-hidden />
+              {t("step6.goHome")}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (view === "checking" || view === "confirming") {
     return (
@@ -334,7 +458,9 @@ export default function PaymentSuccess({ orderRef }: PaymentSuccessProps) {
                   {t("step6.paymentSuccess")} {t("step6.via")}{" "}
                   {bookingData.paymentMethod === "tamara"
                     ? t("step5.tamaraPayment")
-                    : t("step5.telrPayment")}
+                    : bookingData.paymentMethod === "mispay"
+                      ? t("step5.mispayPayment")
+                      : t("step5.telrPayment")}
                 </span>
               </p>
             </div>

@@ -40,6 +40,11 @@ import {
   TamaraAlreadyPaidError,
 } from "@/lib/tamara";
 import {
+  mapMispayStartError,
+  startMispayCheckoutRedirect,
+  MispayAlreadyPaidError,
+} from "@/lib/mispay";
+import {
   resolveNationalityId,
   sortSaudiFirst,
 } from "@/lib/saudi-nationality";
@@ -1223,6 +1228,49 @@ export default function BookingFlow({
     }
   };
 
+  const startMispayPay = async () => {
+    if (!reservationId) {
+      throw new Error(t("messages.reservationIdMissing"));
+    }
+
+    const customerEmail =
+      bookingData.selectedPatients?.find((p) => p.email?.trim())?.email ||
+      undefined;
+
+    try {
+      trackEvent(GTM_EVENTS.RESERVATION_PAYMENT, {
+        reservation_id: reservationId,
+        payment_method: "mispay",
+        source: "booking_flow",
+        checkout: "mispay",
+      });
+      await startMispayCheckoutRedirect({
+        reservationId,
+        locale,
+        customerEmail,
+      });
+    } catch (error: unknown) {
+      if (error instanceof MispayAlreadyPaidError) {
+        route.push(
+          `/${locale}/success/${encodeURIComponent(String(reservationId))}`
+        );
+        return;
+      }
+      throw new Error(
+        mapMispayStartError(error, {
+          alreadyPaid: t("mispay.alreadyPaid"),
+          inProgress: t("mispay.paymentInProgress"),
+          rejected:
+            (isClientApiError(error) && error.message) || t("mispay.rejected"),
+          unavailable: t("mispay.unavailable"),
+          outOfRange:
+            (isClientApiError(error) && error.message) || t("mispay.outOfRange"),
+          fallback: t("messages.paymentFailed"),
+        })
+      );
+    }
+  };
+
   const handleSeamlessPaid = (meta: {
     paymentId?: string | null;
     reservationId: number;
@@ -1284,6 +1332,8 @@ export default function BookingFlow({
         setCurrentStep(6);
       } else if (bookingData.paymentMethod === "tamara") {
         await startTamaraPay();
+      } else if (bookingData.paymentMethod === "mispay") {
+        await startMispayPay();
       } else {
         await startHostedTelrPay();
       }
@@ -1412,6 +1462,21 @@ export default function BookingFlow({
               try {
                 setIsLoading(true);
                 await startTamaraPay();
+              } catch (error: unknown) {
+                const message =
+                  error instanceof Error
+                    ? error.message
+                    : t("messages.paymentFailed");
+                setError(message);
+                toast.error(message);
+              } finally {
+                setIsLoading(false);
+              }
+            }}
+            onMispayPay={async () => {
+              try {
+                setIsLoading(true);
+                await startMispayPay();
               } catch (error: unknown) {
                 const message =
                   error instanceof Error

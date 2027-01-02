@@ -23,6 +23,14 @@ import {
   TamaraAlreadyPaidError,
 } from "@/lib/tamara";
 import {
+  mapMispayStartError,
+  pollMispayOutcome,
+  resolveMispayCheckoutContext,
+  startMispayCheckoutRedirect,
+  mispayResultPath,
+  MispayAlreadyPaidError,
+} from "@/lib/mispay";
+import {
   isPaymentInProgressError,
   isTelrAlreadyPaidError,
   isTelrReservationNotPayableError,
@@ -48,6 +56,7 @@ export default function PaymentFail({ orderRef }: PaymentFailProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [view, setView] = useState<ViewState>("checking");
   const [isTamaraFlow, setIsTamaraFlow] = useState(false);
+  const [isMispayFlow, setIsMispayFlow] = useState(false);
   const [isTelrTabbyFlow, setIsTelrTabbyFlow] = useState(false);
   const [retryBlocked, setRetryBlocked] = useState(false);
 
@@ -55,6 +64,7 @@ export default function PaymentFail({ orderRef }: PaymentFailProps) {
     const checkMaybePaid = async () => {
       const { reservationId: persistedId, pending, isTamara } =
         resolveTamaraCheckoutContext();
+      const { isMispay } = resolveMispayCheckoutContext();
       const id = persistedId ?? getPersistedReservationId();
       if (!id) {
         toast.error(t("messages.reservationIdMissing"));
@@ -63,9 +73,58 @@ export default function PaymentFail({ orderRef }: PaymentFailProps) {
       }
       setReservationId(id);
       setIsTamaraFlow(isTamara);
+      setIsMispayFlow(isMispay);
       setIsTelrTabbyFlow(pending?.provider === "telr" && pending?.method === "tabby");
 
       try {
+        if (isMispay) {
+          const result = await pollMispayOutcome({
+            reservationId: id,
+            locale,
+            attemptId: pending?.attemptId,
+            attempts: 3,
+            intervalMs: 2000,
+            stopOnTerminal: true,
+          });
+
+          if (result.outcome === "paid") {
+            clearPendingPayment();
+            router.replace(
+              mispayResultPath(
+                locale,
+                "success",
+                orderRef ?? pending?.orderId ?? String(id)
+              )
+            );
+            return;
+          }
+
+          if (result.outcome === "cancelled") {
+            router.replace(
+              mispayResultPath(
+                locale,
+                "canceled",
+                orderRef ?? pending?.orderId ?? String(id)
+              )
+            );
+            return;
+          }
+
+          if (
+            result.outcome === "pending" ||
+            result.outcome === "unavailable" ||
+            result.outcome === "unknown"
+          ) {
+            setView("confirming");
+            setRetryBlocked(true);
+            toast.message(t("paymentReturn.confirmingMessage"));
+            return;
+          }
+
+          setView("failed");
+          return;
+        }
+
         if (isTamara) {
           const result = await pollTamaraOutcome({
             reservationId: id,
@@ -153,6 +212,50 @@ export default function PaymentFail({ orderRef }: PaymentFailProps) {
     const pending = getPersistedPendingPayment();
     setView("checking");
     try {
+      if (pending?.provider === "mispay" || isMispayFlow) {
+        const result = await pollMispayOutcome({
+          reservationId,
+          locale,
+          attemptId: pending?.attemptId,
+          attempts: 4,
+          intervalMs: 2000,
+          stopOnTerminal: true,
+        });
+        if (result.outcome === "paid") {
+          clearPendingPayment();
+          router.replace(
+            mispayResultPath(
+              locale,
+              "success",
+              orderRef ?? pending?.orderId ?? String(reservationId)
+            )
+          );
+          return;
+        }
+        if (result.outcome === "cancelled") {
+          router.replace(
+            mispayResultPath(
+              locale,
+              "canceled",
+              orderRef ?? pending?.orderId ?? String(reservationId)
+            )
+          );
+          return;
+        }
+        if (
+          result.outcome === "pending" ||
+          result.outcome === "unavailable" ||
+          result.outcome === "unknown"
+        ) {
+          setRetryBlocked(true);
+          setView("confirming");
+          return;
+        }
+        setRetryBlocked(false);
+        setView("failed");
+        return;
+      }
+
       if (pending?.provider === "tamara" || isTamaraFlow) {
         const result = await pollTamaraOutcome({
           reservationId,
@@ -256,6 +359,14 @@ export default function PaymentFail({ orderRef }: PaymentFailProps) {
 
       await ClientAPI.getPaymentSummary(reservationId, locale);
       const pending = getPersistedPendingPayment();
+      if (isMispayFlow || pending?.provider === "mispay") {
+        await startMispayCheckoutRedirect({
+          reservationId,
+          locale,
+        });
+        return;
+      }
+
       if (isTamaraFlow || pending?.provider === "tamara") {
         await startTamaraCheckoutRedirect({
           reservationId,
@@ -289,6 +400,7 @@ export default function PaymentFail({ orderRef }: PaymentFailProps) {
       console.error("Retry Payment Error:", error);
       if (
         error instanceof TamaraAlreadyPaidError ||
+        error instanceof MispayAlreadyPaidError ||
         isTelrAlreadyPaidError(error)
       ) {
         router.replace(
@@ -308,6 +420,18 @@ export default function PaymentFail({ orderRef }: PaymentFailProps) {
       }
       if (isTelrReservationNotPayableError(error)) {
         toast.error(t("messages.reservationWithoutClient"));
+        return;
+      }
+      if (isMispayFlow || getPersistedPendingPayment()?.provider === "mispay") {
+        const message = mapMispayStartError(error, {
+          alreadyPaid: t("mispay.alreadyPaid"),
+          inProgress: t("mispay.paymentInProgress"),
+          rejected: t("mispay.rejected"),
+          unavailable: t("mispay.unavailable"),
+          outOfRange: t("mispay.outOfRange"),
+          fallback: t("messages.paymentFailed"),
+        });
+        toast.error(message);
         return;
       }
       if (isTamaraFlow || getPersistedPendingPayment()?.provider === "tamara") {

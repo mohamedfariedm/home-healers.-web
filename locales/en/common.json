@@ -15,6 +15,11 @@
   "servic": "Our Services",
   "specialties": "Our Specialties",
   "offers": "Offers",
+  "promoBar": {
+    "label": "Offers",
+    "viewAll": "View all",
+    "aria": "Current offers"
+  },
   "products": "Medical Products",
   "blogs": "Blog",
   "contact": "Contact Us",

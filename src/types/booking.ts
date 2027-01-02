@@ -224,6 +224,8 @@ export interface BookingData {
     total: number
     available?: boolean
     insufficient_balance?: boolean
+    min_amount?: number | null
+    max_amount?: number | null
   }>
   pricing: {
     subTotal: number

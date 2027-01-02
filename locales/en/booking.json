@@ -329,6 +329,10 @@
     "tamaraPayment": "Tamara",
     "tamaraDesc": "Buy now, pay later in instalments",
     "payWithTamara": "Pay with Tamara",
+    "mispayPayment": "MisPay",
+    "mispayDesc": "Buy now, pay later in instalments",
+    "payWithMispay": "Pay with MisPay",
+    "mispayMinAmount": "MisPay is available for orders from {{min}} SAR",
     "wallet": "Wallet",
     "walletDesc": "Pay from your Home Healers wallet balance",
     "walletInsufficient": "Insufficient wallet balance",
@@ -497,6 +501,15 @@
     "rejected": "Tamara could not accept this order. Try another amount or payment method.",
     "unavailable": "Tamara is temporarily unavailable. Please try another payment method.",
     "alreadyPaid": "This reservation is already paid."
+  },
+  "mispay": {
+    "paymentInProgress": "A MisPay payment is already in progress. Please wait a moment and try again.",
+    "rejected": "MisPay could not accept this order. Try another amount or payment method.",
+    "unavailable": "MisPay is temporarily unavailable. Please try another payment method.",
+    "alreadyPaid": "This reservation is already paid.",
+    "outOfRange": "This order is outside MisPay's amount limits. Please choose another payment method.",
+    "underReviewTitle": "Payment received and under review",
+    "underReviewMessage": "Payment received and under review, our team will contact you."
   },
   "seamless": {
     "title": "Secure checkout",

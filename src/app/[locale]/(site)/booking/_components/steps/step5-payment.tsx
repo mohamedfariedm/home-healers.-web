@@ -7,9 +7,11 @@ import { toast } from "sonner";
 import ClientAPI from "@/lib/api";
 import AcceptedCardBrands from "@/components/payments/AcceptedCardBrands";
 import TamaraLogo from "@/components/payments/TamaraLogo";
+import MispayLogo from "@/components/payments/MispayLogo";
 import TabbyLogo from "@/components/payments/TabbyLogo";
 import TelrSeamlessPanel from "@/components/payments/TelrSeamlessPanel";
 import { parseTamaraConfig } from "@/lib/tamara";
+import { parseMispayConfig } from "@/lib/mispay";
 import {
   isTelrAlreadyPaidError,
   isTelrReservationNotPayableError,
@@ -42,6 +44,8 @@ interface Step5Props {
   onHostedTelrPay?: () => void | Promise<void>;
   /** Start Tamara BNPL checkout (full-page redirect) */
   onTamaraPay?: () => void | Promise<void>;
+  /** Start MisPay BNPL checkout (full-page redirect) */
+  onMispayPay?: () => void | Promise<void>;
   /** After Seamless pay is backend-verified as paid */
   onSeamlessPaid?: (meta: {
     paymentId?: string | null;
@@ -58,6 +62,7 @@ export default function Step5Payment({
   isLoading,
   onHostedTelrPay,
   onTamaraPay,
+  onMispayPay,
   onSeamlessPaid,
 }: Step5Props) {
   const { t, i18n } = useTranslation("booking");
@@ -72,6 +77,8 @@ export default function Step5Payment({
   const [isSummaryLoading, setIsSummaryLoading] = useState(false);
   const [seamlessOpen, setSeamlessOpen] = useState(false);
   const [tamaraEnabled, setTamaraEnabled] = useState(false);
+  const [mispayEnabled, setMispayEnabled] = useState(false);
+  const [mispayMinAmount, setMispayMinAmount] = useState<number | null>(145);
   const [tabbyBusy, setTabbyBusy] = useState(false);
 
   const locale = i18n.language?.startsWith("en") ? "en" : "ar";
@@ -86,10 +93,15 @@ export default function Step5Payment({
     Boolean(reservationId) && selectedPaymentMethod === "apple_pay";
   const showTamaraCheckout =
     Boolean(reservationId) && selectedPaymentMethod === "tamara";
+  const showMispayCheckout =
+    Boolean(reservationId) && selectedPaymentMethod === "mispay";
 
   const summaryHasTamara =
     !bookingData.paymentSummaryMethods?.length ||
     bookingData.paymentSummaryMethods.some((m) => m.type === "tamara");
+  const summaryHasMispay =
+    !bookingData.paymentSummaryMethods?.length ||
+    bookingData.paymentSummaryMethods.some((m) => m.type === "mispay");
 
   const paymentMethods = [
     {
@@ -125,6 +137,16 @@ export default function Step5Payment({
           },
         ]
       : []),
+    ...(mispayEnabled && summaryHasMispay
+      ? [
+          {
+            id: "mispay",
+            name: t("step5.mispayPayment"),
+            icon: <MispayLogo className="rounded-lg" />,
+            description: t("step5.mispayDesc"),
+          },
+        ]
+      : []),
     {
       id: "cash",
       name: t("step5.cash"),
@@ -140,6 +162,8 @@ export default function Step5Payment({
     total: method.total,
     available: method.available,
     insufficient_balance: method.insufficient_balance,
+    min_amount: method.min_amount,
+    max_amount: method.max_amount,
   }));
 
   const isMethodSelectable = (methodId: string) => {
@@ -156,6 +180,12 @@ export default function Step5Payment({
       methodId
     );
     if (insufficientBalance) return t("step5.walletInsufficient");
+    if (!available && methodId === "mispay") {
+      const summaryMin = summaryMethods?.find((m) => m.type === "mispay")
+        ?.min_amount;
+      const min = summaryMin ?? mispayMinAmount ?? 145;
+      return t("step5.mispayMinAmount", { min });
+    }
     if (!available) return t("step5.methodUnavailable");
     return "";
   };
@@ -220,6 +250,26 @@ export default function Step5Payment({
       }
     };
     void loadTamara();
+    return () => {
+      cancelled = true;
+    };
+  }, [locale]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const loadMispay = async () => {
+      try {
+        const response = await ClientAPI.getMispayConfig(locale);
+        const config = parseMispayConfig(response);
+        if (!cancelled) {
+          setMispayEnabled(Boolean(config?.enabled));
+          if (config?.min_amount != null) setMispayMinAmount(config.min_amount);
+        }
+      } catch {
+        if (!cancelled) setMispayEnabled(false);
+      }
+    };
+    void loadMispay();
     return () => {
       cancelled = true;
     };
@@ -853,6 +903,10 @@ export default function Step5Payment({
           void onTamaraPay();
           return;
         }
+        if (showMispayCheckout && onMispayPay) {
+          void onMispayPay();
+          return;
+        }
         onNext();
       }}
       prevDisabled={isLoading || couponBusy || tabbyBusy}
@@ -879,6 +933,11 @@ export default function Step5Payment({
             <>
               <TamaraLogo light />
               {t("step5.payWithTamara")}
+            </>
+          ) : showMispayCheckout ? (
+            <>
+              <MispayLogo light />
+              {t("step5.payWithMispay")}
             </>
           ) : showTabbyCheckout ? (
             <>
@@ -909,6 +968,8 @@ export default function Step5Payment({
             ? t("step5.confirmCash")
             : showTamaraCheckout
               ? t("step5.payWithTamara")
+              : showMispayCheckout
+                ? t("step5.payWithMispay")
               : showTabbyCheckout
                 ? t("step5.payWithTabby")
                 : showApplePayCheckout

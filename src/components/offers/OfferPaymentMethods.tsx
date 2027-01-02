@@ -1,8 +1,12 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Banknote } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/client";
 import { cn } from "@/lib/utils";
+import ClientAPI from "@/lib/api";
+import MispayLogo from "@/components/payments/MispayLogo";
+import { parseMispayConfig } from "@/lib/mispay";
 
 const LOGO_BASE = "/assets/images/payments";
 
@@ -13,10 +17,29 @@ type OfferPaymentMethodsProps = {
 /** Accepted offer checkout methods, shown with the official brand marks. */
 export default function OfferPaymentMethods({ className }: OfferPaymentMethodsProps) {
   const { t, i18n } = useTranslation("offers");
+  const locale = i18n.language?.startsWith("en") ? "en" : "ar";
+  const [mispayEnabled, setMispayEnabled] = useState(false);
   const tamaraSrc =
     i18n.language === "ar"
       ? `${LOGO_BASE}/tamara-badge-ar.svg`
       : `${LOGO_BASE}/tamara-badge-en.svg`;
+
+  useEffect(() => {
+    let cancelled = false;
+    const loadMispay = async () => {
+      try {
+        const response = await ClientAPI.getMispayConfig(locale);
+        const config = parseMispayConfig(response);
+        if (!cancelled) setMispayEnabled(Boolean(config?.enabled));
+      } catch {
+        if (!cancelled) setMispayEnabled(false);
+      }
+    };
+    void loadMispay();
+    return () => {
+      cancelled = true;
+    };
+  }, [locale]);
 
   const logos = [
     {
@@ -81,6 +104,12 @@ export default function OfferPaymentMethods({ className }: OfferPaymentMethodsPr
             />
           </li>
         ))}
+        {mispayEnabled ? (
+          <li className="inline-flex h-12 min-w-[4.75rem] items-center justify-center rounded-2xl border border-line-soft bg-white px-3">
+            <MispayLogo />
+            <span className="sr-only">{t("acceptedPayments.mispay")}</span>
+          </li>
+        ) : null}
         <li className="inline-flex h-12 items-center gap-2 rounded-2xl border border-line-soft bg-white px-3 text-sm font-semibold text-ink">
           <Banknote className="size-5 text-brand" aria-hidden />
           <span>{t("acceptedPayments.cash")}</span>

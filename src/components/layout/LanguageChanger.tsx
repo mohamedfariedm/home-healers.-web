@@ -1,12 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Check, Globe } from "lucide-react";
 import { GTM_EVENTS, trackEvent } from "@/lib/gtm";
+import {
+  fallbackLanguageHrefs,
+  languageHrefsMatchPage,
+  needsTranslatedLocalePath,
+} from "@/lib/seo/language-path";
 
 type LanguageHrefs = { ar: string; en: string };
 
-export default function LanguageChanger({
+function livePath(pathname: string, search: string) {
+  return search ? `${pathname}?${search}` : pathname;
+}
+
+function LanguageChangerView({
   locale,
   hrefs,
 }: {
@@ -79,5 +89,70 @@ export default function LanguageChanger({
         {other === "ar" ? "العربية" : "English"}
       </a>
     </div>
+  );
+}
+
+function LanguageChangerLive({
+  locale,
+  hrefs: serverHrefs,
+}: {
+  locale: string;
+  hrefs: LanguageHrefs;
+}) {
+  const pathname = usePathname() || "/";
+  const searchParams = useSearchParams();
+  const search = searchParams?.toString() ?? "";
+  const currentPath = livePath(pathname, search);
+  const [ready, setReady] = useState(false);
+  const [translated, setTranslated] = useState<{ path: string; hrefs: LanguageHrefs } | null>(null);
+
+  useEffect(() => {
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    if (!needsTranslatedLocalePath(pathname)) {
+      setTranslated(null);
+      return;
+    }
+
+    let cancelled = false;
+    const params = new URLSearchParams({ locale, path: currentPath });
+    fetch(`/api/language-hrefs?${params.toString()}`)
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: LanguageHrefs | null) => {
+        if (cancelled || !data?.ar || !data?.en) return;
+        setTranslated({ path: currentPath, hrefs: { ar: data.ar, en: data.en } });
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, [ready, locale, pathname, currentPath]);
+
+  const hrefs = !ready
+    ? serverHrefs
+    : translated?.path === currentPath
+      ? translated.hrefs
+      : languageHrefsMatchPage(serverHrefs, locale, currentPath)
+        ? serverHrefs
+        : fallbackLanguageHrefs(currentPath);
+
+  return <LanguageChangerView locale={locale} hrefs={hrefs} />;
+}
+
+export default function LanguageChanger({
+  locale,
+  hrefs,
+}: {
+  locale: string;
+  hrefs: LanguageHrefs;
+}) {
+  return (
+    <Suspense fallback={<LanguageChangerView locale={locale} hrefs={hrefs} />}>
+      <LanguageChangerLive locale={locale} hrefs={hrefs} />
+    </Suspense>
   );
 }

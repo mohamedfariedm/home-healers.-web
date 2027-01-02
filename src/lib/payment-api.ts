@@ -6,6 +6,12 @@ import {
   type TamaraVerifyData,
 } from "@/lib/tamara";
 import {
+  parseMispayPayData,
+  parseMispayVerifyData,
+  type MispayPayData,
+  type MispayVerifyData,
+} from "@/lib/mispay";
+import {
   parseTelrMethodPayData,
   parseTelrSeamlessPayData,
   parseTelrSeamlessVerifyData,
@@ -60,6 +66,14 @@ export function extractTamaraPayResult(response: unknown): TamaraPayData {
 
 export function extractTamaraVerifyResult(response: unknown): TamaraVerifyData {
   return parseTamaraVerifyData(response);
+}
+
+export function extractMispayPayResult(response: unknown): MispayPayData {
+  return parseMispayPayData(response);
+}
+
+export function extractMispayVerifyResult(response: unknown): MispayVerifyData {
+  return parseMispayVerifyData(response);
 }
 
 export type ReservationPaymentState = {

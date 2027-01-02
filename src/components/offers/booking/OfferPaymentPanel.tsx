@@ -6,6 +6,7 @@ import { useTranslation } from "@/lib/i18n/client";
 import ClientAPI from "@/lib/api";
 import AcceptedCardBrands from "@/components/payments/AcceptedCardBrands";
 import TamaraLogo from "@/components/payments/TamaraLogo";
+import MispayLogo from "@/components/payments/MispayLogo";
 import TabbyLogo from "@/components/payments/TabbyLogo";
 import TelrSeamlessPanel from "@/components/payments/TelrSeamlessPanel";
 import type { BookingData } from "@/types/booking";
@@ -28,6 +29,7 @@ import {
   startTabbyHostedRedirect,
 } from "@/lib/telr-seamless";
 import { parseTamaraConfig } from "@/lib/tamara";
+import { parseMispayConfig } from "@/lib/mispay";
 import { formatOfferPrice, localizedName } from "@/lib/offers";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -45,6 +47,7 @@ type OfferPaymentPanelProps = {
   isPaying: boolean;
   onHostedTelrPay?: () => void | Promise<void>;
   onTamaraPay?: () => void | Promise<void>;
+  onMispayPay?: () => void | Promise<void>;
   onSeamlessPaid?: (meta: {
     paymentId?: string | null;
     reservationId: number;
@@ -63,6 +66,7 @@ export default function OfferPaymentPanel({
   isPaying,
   onHostedTelrPay,
   onTamaraPay,
+  onMispayPay,
   onSeamlessPaid,
   customerEmail,
   offerTitle,
@@ -71,6 +75,8 @@ export default function OfferPaymentPanel({
   const [isSummaryLoading, setIsSummaryLoading] = useState(false);
   const [seamlessOpen, setSeamlessOpen] = useState(false);
   const [tamaraEnabled, setTamaraEnabled] = useState(false);
+  const [mispayEnabled, setMispayEnabled] = useState(false);
+  const [mispayMinAmount, setMispayMinAmount] = useState<number | null>(145);
   const [tabbyBusy, setTabbyBusy] = useState(false);
   const [paymentBlockedReason, setPaymentBlockedReason] = useState<string | null>(
     null,
@@ -83,6 +89,7 @@ export default function OfferPaymentPanel({
   const showTabbyCheckout = selectedPaymentMethod === "tabby";
   const showApplePayCheckout = selectedPaymentMethod === "apple_pay";
   const showTamaraCheckout = selectedPaymentMethod === "tamara";
+  const showMispayCheckout = selectedPaymentMethod === "mispay";
   const paymentsBlocked = Boolean(paymentBlockedReason);
 
   const refreshPaymentSummary = useCallback(async () => {
@@ -155,9 +162,32 @@ export default function OfferPaymentPanel({
     };
   }, [locale]);
 
+  useEffect(() => {
+    let cancelled = false;
+    const loadMispay = async () => {
+      try {
+        const response = await ClientAPI.getMispayConfig(locale);
+        const config = parseMispayConfig(response);
+        if (!cancelled) {
+          setMispayEnabled(Boolean(config?.enabled));
+          if (config?.min_amount != null) setMispayMinAmount(config.min_amount);
+        }
+      } catch {
+        if (!cancelled) setMispayEnabled(false);
+      }
+    };
+    void loadMispay();
+    return () => {
+      cancelled = true;
+    };
+  }, [locale]);
+
   const summaryHasTamara =
     !bookingData.paymentSummaryMethods?.length ||
     bookingData.paymentSummaryMethods.some((m) => m.type === "tamara");
+  const summaryHasMispay =
+    !bookingData.paymentSummaryMethods?.length ||
+    bookingData.paymentSummaryMethods.some((m) => m.type === "mispay");
 
   const methods = [
     {
@@ -193,6 +223,16 @@ export default function OfferPaymentPanel({
           },
         ]
       : []),
+    ...(mispayEnabled && summaryHasMispay
+      ? [
+          {
+            id: "mispay",
+            name: t("step5.mispayPayment", { ns: "booking" }),
+            icon: <MispayLogo />,
+            description: t("step5.mispayDesc", { ns: "booking" }),
+          },
+        ]
+      : []),
     {
       id: "cash",
       name: t("step5.cash", { ns: "booking" }),
@@ -208,6 +248,8 @@ export default function OfferPaymentPanel({
     total: method.total,
     available: method.available,
     insufficient_balance: method.insufficient_balance,
+    min_amount: method.min_amount,
+    max_amount: method.max_amount,
   }));
 
   const isMethodSelectable = (methodId: string) => {
@@ -216,6 +258,24 @@ export default function OfferPaymentPanel({
       methodId,
     );
     return available && !insufficientBalance;
+  };
+
+  const getMethodDisabledReason = (methodId: string) => {
+    const { available, insufficientBalance } = getPaymentMethodAvailability(
+      summaryMethods,
+      methodId,
+    );
+    if (insufficientBalance) {
+      return t("step5.walletInsufficient", { ns: "booking" });
+    }
+    if (!available && methodId === "mispay") {
+      const summaryMin = summaryMethods?.find((m) => m.type === "mispay")
+        ?.min_amount;
+      const min = summaryMin ?? mispayMinAmount ?? 145;
+      return t("step5.mispayMinAmount", { ns: "booking", min });
+    }
+    if (!available) return t("step5.methodUnavailable", { ns: "booking" });
+    return "";
   };
 
   useEffect(() => {
@@ -280,6 +340,7 @@ export default function OfferPaymentPanel({
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {methods.map((method) => {
             const selectable = isMethodSelectable(method.id);
+            const disabledReason = getMethodDisabledReason(method.id);
             const active = selectedPaymentMethod === method.id;
             return (
               <button
@@ -324,6 +385,16 @@ export default function OfferPaymentPanel({
                   >
                     {method.description}
                   </span>
+                  {!selectable && disabledReason ? (
+                    <span
+                      className={cn(
+                        "mt-0.5 block text-xs",
+                        active ? "text-white/80" : "text-danger",
+                      )}
+                    >
+                      {disabledReason}
+                    </span>
+                  ) : null}
                 </span>
               </button>
             );
@@ -463,6 +534,10 @@ export default function OfferPaymentPanel({
             void onTamaraPay();
             return;
           }
+          if (showMispayCheckout && onMispayPay) {
+            void onMispayPay();
+            return;
+          }
           onPay();
         }}
         disabled={
@@ -484,6 +559,11 @@ export default function OfferPaymentPanel({
           <>
             <TamaraLogo light />
             {t("step5.payWithTamara", { ns: "booking" })}
+          </>
+        ) : showMispayCheckout ? (
+          <>
+            <MispayLogo light />
+            {t("step5.payWithMispay", { ns: "booking" })}
           </>
         ) : showTabbyCheckout ? (
           <>

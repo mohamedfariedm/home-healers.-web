@@ -99,6 +99,15 @@ const ClientAPI = {
   },
   verifyTamaraPayment: (payload: { reservation_id: number; attempt_id?: number }, l: string) =>
     fetchData("client/payment/tamara/verify", l, { method: "POST", body: payload, ...strict }),
+  getMispayConfig: (l: string) => fetchData("client/payment/mispay/config", l, strict),
+  payReservationWithMispay: (id: number, l: string, options?: { customerEmail?: string }) => {
+    const body: Record<string, unknown> = { reservation_id: id, method: "web", locale: payLocale(l) };
+    const email = options?.customerEmail?.trim();
+    if (email) body.customer_email = email;
+    return fetchData("client/payment/mispay/pay", l, { method: "POST", body, ...strict });
+  },
+  verifyMispayPayment: (payload: { reservation_id: number; attempt_id?: number }, l: string) =>
+    fetchData("client/payment/mispay/verify", l, { method: "POST", body: payload, ...strict }),
 
   // ---- Attachments / doctors ----
   getAttachments: (l: string) => fetchData("attachments", l),

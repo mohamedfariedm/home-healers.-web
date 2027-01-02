@@ -7,6 +7,8 @@ export type PaymentSummaryMethod = {
   total: number;
   available?: boolean;
   insufficient_balance?: boolean;
+  min_amount?: number | null;
+  max_amount?: number | null;
 };
 
 export type PaymentSummaryData = {
@@ -42,6 +44,7 @@ export function resolvePaymentSummaryMethodType(
 ): string {
   if (paymentMethod === "cash") return "cash";
   if (paymentMethod === "tamara") return "tamara";
+  if (paymentMethod === "mispay") return "mispay";
   if (paymentMethod === "wallet") return "wallet";
   // Card / Tabby / Apple Pay / legacy umbrella Telr all price as Telr.
   if (
@@ -131,6 +134,8 @@ export function applyPaymentSummaryToBooking(
       total: toNumber(m.total),
       available: m.available,
       insufficient_balance: m.insufficient_balance,
+      min_amount: m.min_amount == null ? null : toNumber(m.min_amount),
+      max_amount: m.max_amount == null ? null : toNumber(m.max_amount),
     })),
     pricing: {
       ...prev.pricing,
