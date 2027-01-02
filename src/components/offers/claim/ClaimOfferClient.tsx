@@ -63,13 +63,7 @@ import {
   getPersistedReservationId,
   persistPendingPayment,
   persistReservationId,
-  persistBookingAccess,
 } from "@/lib/checkout-storage";
-import {
-  extractGuestIdentityError,
-  identityValidationMessage,
-  validateIdentity,
-} from "@/lib/booking-identity";
 import {
   mapTamaraStartError,
   startTamaraCheckoutRedirect,
@@ -213,10 +207,7 @@ export default function ClaimOfferClient({
     nationalityId: undefined,
     gender: "male",
     birthDate: "",
-    nationalId: "",
-    identityType: undefined,
   });
-  const [identityError, setIdentityError] = useState<string | null>(null);
   const [selectedAddressId, setSelectedAddressId] = useState<number | null>(
     null,
   );
@@ -341,8 +332,6 @@ export default function ClaimOfferClient({
         nationalityId: draft.guest.nationalityId,
         gender: draft.guest.gender || "male",
         birthDate: draft.guest.birthDate || "",
-        nationalId: draft.guest.nationalId || "",
-        identityType: draft.guest.identityType as OfferGuestForm["identityType"],
       });
       setSelectedCategoryId(draft.selectedCategoryId);
       setSelectedDoctorId(draft.selectedDoctorId);
@@ -630,19 +619,10 @@ export default function ClaimOfferClient({
     const nationalityId =
       guest.nationalityId ??
       resolveNationalityId(guest.nationality, nationalityOptions);
-    const identityCode = validateIdentity({
-      nationalityId,
-      nationalityName: guest.nationality,
-      identityType: guest.identityType,
-      nationalId: guest.nationalId,
-    });
     const error = validateOfferBooking({
       name: guest.name,
       phone: guest.phone,
       nationality: guest.nationality,
-      nationalityId,
-      identityType: guest.identityType,
-      nationalId: guest.nationalId,
       birthDate: guest.birthDate,
       requireBirthDate: true,
       address: selectedAddress,
@@ -655,22 +635,11 @@ export default function ClaimOfferClient({
         !selectedAddress ? "address" : !dateKey ? "date" : "time"
       );
       setErrorField(field);
-      if (error === "id_required") {
-        const message =
-          identityValidationMessage(identityCode, (key) =>
-            t(key, { ns: "booking" }),
-          ) || t("booking.errors.id_required");
-        setIdentityError(message);
-        toast.error(message);
-      } else {
-        setIdentityError(null);
-        toast.error(validationMessage(error));
-      }
+      toast.error(validationMessage(error));
       scrollToOfferBookingError(error ?? field);
       return;
     }
     setErrorField(null);
-    setIdentityError(null);
 
     submittingRef.current = true;
     setSubmitting(true);
@@ -699,22 +668,12 @@ export default function ClaimOfferClient({
           email: guest.email,
           nationality: guest.nationality,
           nationalityId,
-          identityType: guest.identityType,
-          nationalId: guest.nationalId,
           gender: guest.gender,
           birthDate: guest.birthDate,
         },
       });
 
       const response = await ClientAPI.createReservation(payload, locale);
-      const fieldError = extractGuestIdentityError(response);
-      if (fieldError) {
-        setErrorField("idNumber");
-        setIdentityError(fieldError);
-        toast.error(fieldError);
-        scrollToOfferBookingError("idNumber");
-        return;
-      }
       const created = Array.isArray(response?.data)
         ? response.data[0]
         : response?.data;
@@ -733,8 +692,7 @@ export default function ClaimOfferClient({
         relationship: undefined,
         nationality: guest.nationality,
         nationality_id: nationalityId,
-        idNumber: guest.nationalId.trim(),
-        identityType: guest.identityType,
+        idNumber: "",
         phone: guest.phone.trim(),
         email: guest.email.trim(),
         gender: guest.gender,
@@ -744,7 +702,7 @@ export default function ClaimOfferClient({
       // Persist reservation immediately so refresh can resume payment even if
       // coupon apply needs a retry.
       setReservationId(created.id);
-      persistBookingAccess(created);
+      persistReservationId(created.id);
       saveClaimCheckout({
         reservationId: created.id,
         phase: "payment",
@@ -889,14 +847,6 @@ export default function ClaimOfferClient({
           : t("claim.createdWithCoupon"),
       );
     } catch (error: unknown) {
-      const fieldError = extractGuestIdentityError(error);
-      if (fieldError) {
-        setErrorField("idNumber");
-        setIdentityError(fieldError);
-        toast.error(fieldError);
-        scrollToOfferBookingError("idNumber");
-        return;
-      }
       const message =
         (isClientApiError(error) && error.message) ||
         (error instanceof Error
@@ -948,10 +898,6 @@ export default function ClaimOfferClient({
           nationalityId: draft.guest.nationalityId ?? guest.nationalityId,
           gender: draft.guest.gender || guest.gender,
           birthDate: draft.guest.birthDate || guest.birthDate,
-          nationalId: draft.guest.nationalId || guest.nationalId,
-          identityType:
-            (draft.guest.identityType as OfferGuestForm["identityType"]) ||
-            guest.identityType,
         }
       : {
           name: patient?.name || guest.name || nextClaim.name,
@@ -961,8 +907,6 @@ export default function ClaimOfferClient({
           nationalityId: patient?.nationality_id ?? guest.nationalityId,
           gender: patient?.gender || guest.gender,
           birthDate: patient?.birthDate || guest.birthDate,
-          nationalId: patient?.idNumber || guest.nationalId,
-          identityType: patient?.identityType || guest.identityType,
         };
 
     const nextCategoryId =
@@ -1307,17 +1251,8 @@ export default function ClaimOfferClient({
                   return null;
                 }
                 if (prev === "birthDate" && "birthDate" in updates) return null;
-                if (
-                  prev === "idNumber" &&
-                  ("nationalId" in updates || "identityType" in updates)
-                ) {
-                  return null;
-                }
                 return prev;
               });
-              if ("nationalId" in updates || "identityType" in updates) {
-                setIdentityError(null);
-              }
             }}
             nationalityOptions={nationalityOptions}
             addresses={savedLocations}
@@ -1348,7 +1283,6 @@ export default function ClaimOfferClient({
             clockOffset={0}
             disabled={submitting}
             errorField={errorField}
-            identityError={identityError}
           />
         </>
       ) : reservationId ? (

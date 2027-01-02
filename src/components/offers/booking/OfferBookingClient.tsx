@@ -73,14 +73,8 @@ import {
 import {
   persistReservationId,
   persistPendingPayment,
-  persistBookingAccess,
   clearCheckoutStorage,
 } from "@/lib/checkout-storage";
-import {
-  extractGuestIdentityError,
-  identityValidationMessage,
-  validateIdentity,
-} from "@/lib/booking-identity";
 import {
   mapTamaraStartError,
   startTamaraCheckoutRedirect,
@@ -220,10 +214,7 @@ export default function OfferBookingClient({
     nationalityId: undefined,
     gender: "male",
     birthDate: "",
-    nationalId: "",
-    identityType: undefined,
   });
-  const [identityError, setIdentityError] = useState<string | null>(null);
   const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null);
   const [dateKey, setDateKey] = useState<string | null>(null);
   const [time, setTime] = useState<string | null>(null);
@@ -259,10 +250,6 @@ export default function OfferBookingClient({
         gender: draft?.guest_gender || fromPatient.guest_gender || "male",
         birthDate:
           draft?.guest_birth_date || fromPatient.guest_birth_date || "",
-        nationalId:
-          draft?.guest_national_id || fromPatient.guest_national_id || "",
-        identityType: (draft?.guest_identity_type ||
-          fromPatient.guest_identity_type) as OfferGuestForm["identityType"],
       });
     }
     if (draft?.address_id) setSelectedAddressId(draft.address_id);
@@ -323,8 +310,6 @@ export default function OfferBookingClient({
       guest_nationality_id: guest.nationalityId,
       guest_gender: guest.gender,
       guest_birth_date: guest.birthDate,
-      guest_national_id: guest.nationalId,
-      guest_identity_type: guest.identityType,
     };
     writeJson(draftStorageKey(offer.id), draft);
   }, [
@@ -404,19 +389,10 @@ export default function OfferBookingClient({
     const nationalityId =
       guest.nationalityId ??
       resolveNationalityId(guest.nationality, nationalityOptions);
-    const identityCode = validateIdentity({
-      nationalityId,
-      nationalityName: guest.nationality,
-      identityType: guest.identityType,
-      nationalId: guest.nationalId,
-    });
     const error = validateOfferBooking({
       name: guest.name,
       phone: guest.phone,
       nationality: guest.nationality,
-      nationalityId,
-      identityType: guest.identityType,
-      nationalId: guest.nationalId,
       birthDate: guest.birthDate,
       requireBirthDate: true,
       address: selectedAddress,
@@ -429,22 +405,11 @@ export default function OfferBookingClient({
         !selectedAddress ? "address" : !dateKey ? "date" : "time"
       );
       setErrorField(field);
-      if (error === "id_required") {
-        const message =
-          identityValidationMessage(identityCode, (key) =>
-            t(key, { ns: "booking" }),
-          ) || t("booking.errors.id_required");
-        setIdentityError(message);
-        toast.error(message);
-      } else {
-        setIdentityError(null);
-        toast.error(validationMessage(error));
-      }
+      toast.error(validationMessage(error));
       scrollToOfferBookingError(error ?? field);
       return;
     }
     setErrorField(null);
-    setIdentityError(null);
 
     submittingRef.current = true;
     setSubmitting(true);
@@ -462,8 +427,6 @@ export default function OfferBookingClient({
           email: guest.email,
           nationality: guest.nationality,
           nationalityId,
-          identityType: guest.identityType,
-          nationalId: guest.nationalId,
           gender: guest.gender,
           birthDate: guest.birthDate,
         },
@@ -490,8 +453,7 @@ export default function OfferBookingClient({
         relationship: undefined,
         nationality: guest.nationality,
         nationality_id: nationalityId,
-        idNumber: guest.nationalId.trim(),
-        identityType: guest.identityType,
+        idNumber: "",
         phone: guest.phone.trim(),
         email: guest.email.trim(),
         gender: guest.gender,
@@ -524,7 +486,7 @@ export default function OfferBookingClient({
       setBookingData(nextBooking);
       persistCheckoutBooking(nextBooking);
       setReservationId(created.id);
-      persistBookingAccess(created);
+      persistReservationId(created.id);
       writeJson(checkoutStorageKey(offer.id), {
         reservationId: created.id,
         phase: "payment",
@@ -576,14 +538,6 @@ export default function OfferBookingClient({
     } catch (error: unknown) {
       if (isClientApiError(error) && error.isPackageOutOfStock()) {
         setOutOfStock(true);
-        return;
-      }
-      const fieldError = extractGuestIdentityError(error);
-      if (fieldError) {
-        setErrorField("idNumber");
-        setIdentityError(fieldError);
-        toast.error(fieldError);
-        scrollToOfferBookingError("idNumber");
         return;
       }
       const message =
@@ -841,17 +795,8 @@ export default function OfferBookingClient({
                 return null;
               }
               if (prev === "birthDate" && "birthDate" in updates) return null;
-              if (
-                prev === "idNumber" &&
-                ("nationalId" in updates || "identityType" in updates)
-              ) {
-                return null;
-              }
               return prev;
             });
-            if ("nationalId" in updates || "identityType" in updates) {
-              setIdentityError(null);
-            }
           }}
           nationalityOptions={nationalityOptions}
           addresses={savedLocations}
@@ -882,7 +827,6 @@ export default function OfferBookingClient({
           clockOffset={clockOffset}
           disabled={submitting}
           errorField={errorField}
-          identityError={identityError}
         />
       ) : reservationId ? (
         <OfferPaymentPanel

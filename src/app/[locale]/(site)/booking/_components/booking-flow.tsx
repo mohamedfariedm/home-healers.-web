@@ -32,14 +32,8 @@ import { extractTelrRedirectUrl } from "@/lib/payment-api";
 import {
   persistReservationId,
   persistPendingPayment,
-  persistBookingAccess,
   clearCheckoutStorage,
 } from "@/lib/checkout-storage";
-import {
-  extractGuestIdentityError,
-  guestIdentityPayload,
-  patientHasUsableIdentity,
-} from "@/lib/booking-identity";
 import {
   mapTamaraStartError,
   startTamaraCheckoutRedirect,
@@ -134,7 +128,6 @@ export default function BookingFlow({
   const [error, setError] = useState<string | null>(null);
   const [profileDoctor, setProfileDoctor] = useState<Doctor | null>(null);
   const [editingPatient, setEditingPatient] = useState<Patient | null>(null);
-  const [identityError, setIdentityError] = useState<string | null>(null);
   const [editingLocation, setEditingLocation] = useState<Location | null>(null);
   const [reservationId, setReservationId] = useState<number | null>(null); // Store reservation ID
   const [tourActive, setTourActive] = useState(false);
@@ -815,7 +808,6 @@ export default function BookingFlow({
     }
     if (modalName === "addPatient") {
       setEditingPatient(null);
-      setIdentityError(null);
     }
     if (modalName === "locationPicker") {
       setEditingLocation(null);
@@ -954,19 +946,6 @@ export default function BookingFlow({
           toast.error(t("validation.selectAtLeastOnePatient"));
           return false;
         }
-        {
-          const patientMissingId = data.selectedPatients.find(
-            (patient) => !patientHasUsableIdentity(patient),
-          );
-          if (patientMissingId) {
-            setError(t("validation.patientIdRequired"));
-            toast.error(t("identity.missingOnPatient"));
-            setEditingPatient(patientMissingId);
-            setIdentityError(t("identity.errors.required"));
-            setModals((prev) => ({ ...prev, addPatient: true }));
-            return false;
-          }
-        }
         if (!data.healthInfo.painLocation.trim()) {
           setError(t("validation.specifyPainLocation"));
           toast.error(t("validation.specifyPainLocation"));
@@ -1090,12 +1069,7 @@ export default function BookingFlow({
             : {}),
           date_of_birth: guest.birthDate,
           gender: guest.gender,
-          ...guestIdentityPayload({
-            nationalityId: resolvedNationalityId,
-            nationalityName: guest.nationality,
-            identityType: guest.identityType,
-            nationalId: guest.idNumber,
-          }),
+          national_id: guest.idNumber?.trim() || "",
           blood_group: guest.bloodType || "",
           languages_spoken: "ar",
         };
@@ -1125,14 +1099,6 @@ export default function BookingFlow({
         ? await ClientAPI.createReservationWithPackage(reservationData, locale)
         : await ClientAPI.createReservation(reservationData, locale);
       
-      const fieldError = extractGuestIdentityError(response);
-      if (fieldError) {
-        const patient = bookingData.selectedPatients?.[0] ?? null;
-        setIdentityError(fieldError);
-        setEditingPatient(patient);
-        setModals((prev) => ({ ...prev, addPatient: true }));
-        throw new Error(fieldError);
-      }
       const created = Array.isArray(response?.data)
         ? response.data[0]
         : response?.data;
@@ -1143,7 +1109,7 @@ export default function BookingFlow({
         throw new Error(t("messages.reservationWithoutClient"));
       }
       setReservationId(created.id);
-      persistBookingAccess(created);
+      persistReservationId(created.id);
       setBookingData((prev) => applyReservationPricingFromApi(prev, created));
       trackEvent(GTM_EVENTS.RESERVATION_CREATED, {
         reservation_id: created.id,
@@ -1174,16 +1140,6 @@ export default function BookingFlow({
       console.error(error);
       if (isClientApiError(error) && error.isPackageOutOfStock()) {
         setOutOfStock(true);
-        return;
-      }
-      const fieldError = extractGuestIdentityError(error);
-      if (fieldError) {
-        const patient = bookingData.selectedPatients?.[0] ?? null;
-        setIdentityError(fieldError);
-        setEditingPatient(patient);
-        setModals((prev) => ({ ...prev, addPatient: true }));
-        setError(fieldError);
-        toast.error(fieldError);
         return;
       }
       const message =
@@ -1425,11 +1381,6 @@ export default function BookingFlow({
             onOpenAddPatient={(patient?: Patient) => {
               setModals((prev) => ({ ...prev, addPatient: true }));
               setEditingPatient(patient || null);
-              setIdentityError(
-                patient && !patientHasUsableIdentity(patient)
-                  ? t("identity.errors.required")
-                  : null,
-              );
             }}
           />
         );
@@ -1643,13 +1594,9 @@ export default function BookingFlow({
       <AddPatientModal
         isOpen={modals.addPatient}
         onClose={() => closeModal("addPatient")}
-        onSave={(patient, isEditing) => {
-          setIdentityError(null);
-          savePatient(patient, isEditing);
-        }}
+        onSave={savePatient}
         patient={editingPatient}
         nationalityOptions={nationalityOptions}
-        identityError={identityError}
       />
       <LocationPickerModal
         isOpen={modals.locationPicker}

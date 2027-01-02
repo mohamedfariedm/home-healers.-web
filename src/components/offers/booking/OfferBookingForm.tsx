@@ -32,11 +32,6 @@ import {
 } from "@/lib/offer-booking";
 import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
-import IdentityFields from "@/components/booking/IdentityFields";
-import {
-  defaultIdentityType,
-  type IdentityType,
-} from "@/lib/booking-identity";
 
 export type OfferGuestForm = {
   name: string;
@@ -46,8 +41,6 @@ export type OfferGuestForm = {
   nationalityId?: number;
   gender: "male" | "female";
   birthDate: string;
-  nationalId: string;
-  identityType?: IdentityType;
 };
 
 type OfferBookingFormProps = {
@@ -69,7 +62,6 @@ type OfferBookingFormProps = {
   disabled?: boolean;
   /** Highlights the field that failed validation (matches `data-offer-field`). */
   errorField?: string | null;
-  identityError?: string | null;
 };
 
 const fieldClass =
@@ -165,10 +157,8 @@ export default function OfferBookingForm({
   clockOffset,
   disabled = false,
   errorField = null,
-  identityError = null,
 }: OfferBookingFormProps) {
   const { t } = useTranslation("offers");
-  const { t: tBooking } = useTranslation("booking");
   const isRtl = locale === "ar";
   const today = startOfLocalDay(new Date());
   const maxDate = addDays(today, 365);
@@ -270,7 +260,6 @@ export default function OfferBookingForm({
                 onGuestChange({
                   nationalityId: selected?.id,
                   nationality: selected?.name ?? "",
-                  identityType: defaultIdentityType(selected?.id, selected?.name),
                 });
               }}
               className={cn(fieldClass, errorField === "nationality" && errorRing)}
@@ -284,35 +273,6 @@ export default function OfferBookingForm({
               ))}
             </select>
           </label>
-          <div className="sm:col-span-2">
-            <IdentityFields
-              nationalityId={guest.nationalityId}
-              nationalityName={guest.nationality}
-              identityType={guest.identityType}
-              nationalId={guest.nationalId}
-              onIdentityTypeChange={(type) => onGuestChange({ identityType: type })}
-              onNationalIdChange={(value) => onGuestChange({ nationalId: value })}
-              error={
-                identityError ||
-                (errorField === "idNumber" ? t("booking.errors.id_required") : null)
-              }
-              dataField="idNumber"
-              labels={{
-                type: t("booking.identityType"),
-                number: t("booking.idNumber"),
-                numberPlaceholder: t("booking.idNumberPlaceholder"),
-                types: {
-                  national_id: tBooking("identity.types.national_id"),
-                  iqama: tBooking("identity.types.iqama"),
-                  gcc_id: tBooking("identity.types.gcc_id"),
-                  passport: tBooking("identity.types.passport"),
-                },
-              }}
-              labelClassName="text-sm font-medium text-ink"
-              inputClassName={cn(fieldClass, errorField === "idNumber" && errorRing)}
-              selectClassName={fieldClass}
-            />
-          </div>
           <label className="flex scroll-mt-28 flex-col gap-1.5 text-sm font-medium text-ink">
             {t("booking.birthDate")}
             <input

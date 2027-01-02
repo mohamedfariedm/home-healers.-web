@@ -26,7 +26,6 @@ export type QuickBookingCheckoutState = {
     date_of_birth: string;
     gender: "male" | "female";
     national_id: string;
-    identity_type?: string;
     blood_group: string;
   };
   location: {
@@ -143,7 +142,6 @@ export function bookingDataFromQuickCheckout(
     nationality: state.guest.nationality,
     nationality_id: state.guest.nationality_id,
     idNumber: state.guest.national_id,
-    identityType: state.guest.identity_type as Patient["identityType"],
     phone: state.guest.mobile,
     email: state.guest.email,
     gender: state.guest.gender,

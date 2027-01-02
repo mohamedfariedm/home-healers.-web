@@ -68,7 +68,7 @@
     "gender": "Gender",
     "male": "Male",
     "female": "Female",
-    "nationalId": "ID number",
+    "nationalId": "National ID / Residence",
     "bloodGroup": "Blood Group",
     "selectBloodGroup": "Select Blood Group",
     "languagesSpoken": "Languages Spoken",
@@ -101,7 +101,7 @@
     "selectCityFirst": "Select city first",
     "noCitiesAvailable": "No cities available",
     "noStatesAvailable": "No areas available",
-    "nationalIdPlaceholder": "Enter the ID number",
+    "nationalIdPlaceholder": "Enter national ID or residence number",
     "submitting": "Sending...",
     "submit": "Submit Request"
   },
@@ -377,8 +377,6 @@
       "nationality": "Nationality",
       "nationalityRequired": "Nationality is required",
       "idNumber": "ID Number",
-      "idNumberRequired": "ID number is required",
-      "identityType": "ID type",
       "phone": "Phone Number",
       "phoneRequired": "Phone number is required",
       "phoneInvalid": "Invalid phone number",
@@ -436,29 +434,7 @@
     "selectAtLeastOneAppointment": "Please select at least one appointment",
     "selectAtLeastOnePatient": "Please select at least one patient",
     "specifyPainLocation": "Please specify pain location or health issue",
-    "selectPaymentMethod": "Please select a payment method",
-    "patientIdRequired": "Enter the patient's ID number before booking"
-  },
-  "identity": {
-    "type": "ID type",
-    "number": "ID number",
-    "numberPlaceholder": "Enter the ID number",
-    "missingOnPatient": "This saved patient has no ID number. Add it before booking.",
-    "types": {
-      "national_id": "National ID",
-      "iqama": "Iqama",
-      "gcc_id": "GCC ID",
-      "passport": "Passport"
-    },
-    "errors": {
-      "required": "ID number is required",
-      "type_required": "Select an ID type",
-      "saudi_format": "Saudi national ID must be 10 digits starting with 1",
-      "iqama_format": "Iqama must be 10 digits starting with 2",
-      "gcc_format": "GCC ID must be 6 to 15 digits",
-      "passport_format": "Passport must be 5 to 20 letters and digits, with at least one digit",
-      "placeholder": "Enter a real ID number"
-    }
+    "selectPaymentMethod": "Please select a payment method"
   },
   "tour": {
     "badge": "Booking guide",

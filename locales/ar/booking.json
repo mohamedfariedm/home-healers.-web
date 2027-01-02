@@ -68,7 +68,7 @@
     "gender": "الجنس",
     "male": "ذكر",
     "female": "أنثى",
-    "nationalId": "رقم الهوية",
+    "nationalId": "رقم الهوية / الإقامة",
     "bloodGroup": "فصيلة الدم",
     "selectBloodGroup": "اختر فصيلة الدم",
     "languagesSpoken": "اللغات المتحدثة",
@@ -101,7 +101,7 @@
     "selectCityFirst": "اختر المدينة أولاً",
     "noCitiesAvailable": "لا توجد مدن متاحة",
     "noStatesAvailable": "لا توجد مناطق متاحة",
-    "nationalIdPlaceholder": "أدخل رقم الهوية",
+    "nationalIdPlaceholder": "أدخل رقم الهوية أو الإقامة",
     "submitting": "جاري الإرسال...",
     "submit": "إرسال الطلب"
   },
@@ -377,8 +377,6 @@
       "nationality": "الجنسية",
       "nationalityRequired": "الجنسية مطلوبة",
       "idNumber": "رقم الهوية",
-      "idNumberRequired": "رقم الهوية مطلوب",
-      "identityType": "نوع الهوية",
       "phone": "رقم الهاتف",
       "phoneRequired": "رقم الهاتف مطلوب",
       "phoneInvalid": "رقم الهاتف غير صحيح",
@@ -436,29 +434,7 @@
     "selectAtLeastOneAppointment": "يرجى اختيار موعد واحد على الأقل",
     "selectAtLeastOnePatient": "يرجى اختيار مريض واحد على الأقل",
     "specifyPainLocation": "يرجى تحديد مكان الألم أو المشكلة الصحية",
-    "selectPaymentMethod": "يرجى اختيار طريقة الدفع",
-    "patientIdRequired": "أدخل رقم هوية المريض قبل إتمام الحجز"
-  },
-  "identity": {
-    "type": "نوع الهوية",
-    "number": "رقم الهوية",
-    "numberPlaceholder": "أدخل رقم الهوية",
-    "missingOnPatient": "هذا المريض المحفوظ بلا رقم هوية. أضفه قبل الحجز.",
-    "types": {
-      "national_id": "هوية وطنية",
-      "iqama": "إقامة",
-      "gcc_id": "هوية خليجية",
-      "passport": "جواز سفر"
-    },
-    "errors": {
-      "required": "رقم الهوية مطلوب",
-      "type_required": "اختر نوع الهوية",
-      "saudi_format": "رقم الهوية الوطنية السعودية 10 أرقام ويبدأ بـ 1",
-      "iqama_format": "رقم الإقامة 10 أرقام ويبدأ بـ 2",
-      "gcc_format": "رقم الهوية الخليجية من 6 إلى 15 رقماً",
-      "passport_format": "رقم الجواز من 5 إلى 20 حرفاً ورقماً، ويتضمن رقماً واحداً على الأقل",
-      "placeholder": "أدخل رقم هوية حقيقي"
-    }
+    "selectPaymentMethod": "يرجى اختيار طريقة الدفع"
   },
   "tour": {
     "badge": "دليل الحجز",

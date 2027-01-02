@@ -1,8 +1,4 @@
 import type { Location, Patient } from "@/types/booking";
-import {
-  guestIdentityPayload,
-  validateIdentity,
-} from "@/lib/booking-identity";
 
 export const OFFER_TIME_SLOTS = ["09:00", "11:30", "14:00", "16:30", "18:00"] as const;
 
@@ -36,8 +32,6 @@ export type OfferBookingDraft = {
   guest_nationality_id?: number;
   guest_gender?: "male" | "female";
   guest_birth_date?: string;
-  guest_national_id?: string;
-  guest_identity_type?: string;
 };
 
 export type OfferCheckoutState = {
@@ -49,7 +43,6 @@ export type OfferBookingValidationCode =
   | "name_required"
   | "phone_required"
   | "nationality_required"
-  | "id_required"
   | "birth_date_required"
   | "address_required"
   | "date_required"
@@ -64,7 +57,6 @@ export type OfferBookingFieldKey =
   | "name"
   | "phone"
   | "nationality"
-  | "idNumber"
   | "birthDate"
   | "address"
   | "date"
@@ -84,7 +76,6 @@ const OFFER_BOOKING_FIELD_BY_ERROR: Record<
   name_required: "name",
   phone_required: "phone",
   nationality_required: "nationality",
-  id_required: "idNumber",
   birth_date_required: "birthDate",
   address_required: "address",
   date_required: "date",
@@ -241,9 +232,6 @@ export function validateOfferBooking(input: {
   name: string;
   phone: string;
   nationality: string;
-  nationalityId?: number;
-  identityType?: string;
-  nationalId?: string;
   birthDate?: string;
   requireBirthDate?: boolean;
   address: Location | null;
@@ -254,16 +242,6 @@ export function validateOfferBooking(input: {
   if (!input.name.trim()) return "name_required";
   if (!input.phone.trim()) return "phone_required";
   if (!input.nationality.trim()) return "nationality_required";
-  if (
-    validateIdentity({
-      nationalityId: input.nationalityId,
-      nationalityName: input.nationality,
-      identityType: input.identityType,
-      nationalId: input.nationalId,
-    })
-  ) {
-    return "id_required";
-  }
   if (input.requireBirthDate !== false && !String(input.birthDate || "").trim()) {
     return "birth_date_required";
   }
@@ -294,8 +272,6 @@ export function buildOfferReservationPayload(input: {
     email?: string;
     nationality: string;
     nationalityId?: number;
-    identityType?: string;
-    nationalId?: string;
     gender: "male" | "female";
     birthDate?: string;
   };
@@ -336,12 +312,7 @@ export function buildOfferReservationPayload(input: {
         : {}),
       date_of_birth: String(input.guest.birthDate || "").trim(),
       gender: input.guest.gender,
-      ...guestIdentityPayload({
-        nationalityId,
-        nationalityName: input.guest.nationality,
-        identityType: input.guest.identityType,
-        nationalId: input.guest.nationalId,
-      }),
+      national_id: "",
       blood_group: "",
       languages_spoken: "ar",
     },
@@ -361,8 +332,6 @@ export function guestFromPatient(patient?: Patient | null): Pick<
   | "guest_nationality_id"
   | "guest_gender"
   | "guest_birth_date"
-  | "guest_national_id"
-  | "guest_identity_type"
 > {
   if (!patient) return {};
   return {
@@ -373,8 +342,6 @@ export function guestFromPatient(patient?: Patient | null): Pick<
     guest_nationality_id: patient.nationality_id,
     guest_gender: patient.gender,
     guest_birth_date: patient.birthDate,
-    guest_national_id: patient.idNumber,
-    guest_identity_type: patient.identityType,
   };
 }
 
